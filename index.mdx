@@ -25,9 +25,9 @@ mode: "custom"
     <div className="ins-code">
       <div className="ins-dots"><i></i><i></i><i></i></div>
       <div><span className="c"># Weekly productivity for a team</span></div>
-      <div><span className="k">curl</span> https://api.insightful.io/v1/productivity/summary &#92;</div>
-      <div>&nbsp;&nbsp;-G -d <span className="s">teamId=team_8fK2mQ</span> -d <span className="s">groupBy=week</span> &#92;</div>
-      <div>&nbsp;&nbsp;-H <span className="s">"Authorization: Bearer $INSIGHTFUL_API_TOKEN"</span></div>
+      <div><span className="k">curl</span> -G api.insightful.io/v1/productivity/summary &#92;</div>
+      <div>&nbsp;&nbsp;-d <span className="s">teamId=team_8fK2mQ</span> -d <span className="s">groupBy=week</span> &#92;</div>
+      <div>&nbsp;&nbsp;-H <span className="s">"Authorization: Bearer $TOKEN"</span></div>
       <br />
       <div>{"{"}</div>
       <div>&nbsp;&nbsp;<span className="s">"totals"</span>: {"{"}</div>
