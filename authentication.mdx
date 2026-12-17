@@ -1,0 +1,46 @@
+---
+title: "Authentication"
+description: "Authenticate every request with a bearer token."
+---
+
+The Insightful API uses API tokens. Send the token in the `Authorization` header of every request:
+
+```bash
+Authorization: Bearer ins_live_2f9c...
+```
+
+## Token types
+
+| Prefix | Environment | Use it for |
+| --- | --- | --- |
+| `ins_live_` | Production | Real organization data |
+| `ins_test_` | Sandbox | Development and CI, with generated sample data |
+
+## Scopes
+
+<ResponseField name="read" type="scope">
+  Read employees, teams, projects, time entries, activity and reports.
+</ResponseField>
+<ResponseField name="write" type="scope">
+  Create and update employees, teams, projects, tasks and manual time entries.
+</ResponseField>
+<ResponseField name="screenshots" type="scope">
+  Access screenshot URLs. Grant it only to systems that need it.
+</ResponseField>
+<ResponseField name="webhooks" type="scope">
+  Manage webhook endpoints.
+</ResponseField>
+
+## Keep tokens safe
+
+<AccordionGroup>
+  <Accordion title="Rotate tokens regularly" icon="rotate">
+    Create a new token, deploy it, then revoke the old one in **Settings → API**. Both tokens work during the overlap.
+  </Accordion>
+  <Accordion title="Never call the API from a browser" icon="shield-halved">
+    Tokens give access to sensitive workforce data. Call the API from your backend only.
+  </Accordion>
+  <Accordion title="Use the narrowest scope" icon="lock">
+    A reporting job needs only `read`. Avoid `screenshots` unless you display them.
+  </Accordion>
+</AccordionGroup>

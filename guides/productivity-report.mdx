@@ -1,0 +1,64 @@
+---
+title: "Build a weekly productivity report"
+description: "Combine the productivity summary and app usage endpoints into a report for each team."
+---
+
+In this guide you build a script that emails each team lead a weekly summary: productive hours, productivity score and top apps.
+
+<Steps>
+  <Step title="Get the teams">
+    Call [List teams](/api-reference/introduction) to get each team and its managers.
+  </Step>
+  <Step title="Get a summary for each team">
+    ```bash
+    curl "https://api.insightful.io/v1/productivity/summary?teamId=team_8fK2mQ&from=2026-12-07T00:00:00Z&to=2026-12-14T00:00:00Z&groupBy=employee" \
+      -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN"
+    ```
+  </Step>
+  <Step title="Add the top apps">
+    Call `GET /activity/apps` with the same range and keep the five apps with the most time.
+  </Step>
+  <Step title="Send it">
+    Format the result and send it with your email or Slack integration.
+  </Step>
+</Steps>
+
+## Full example
+
+<Tabs>
+  <Tab title="Python">
+    ```python
+    import os, requests
+    from datetime import datetime, timedelta, timezone
+
+    API = "https://api.insightful.io/v1"
+    H = {"Authorization": f"Bearer {os.environ['INSIGHTFUL_API_TOKEN']}"}
+    to = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    frm = to - timedelta(days=7)
+    rng = {"from": frm.isoformat(), "to": to.isoformat()}
+
+    for team in requests.get(f"{API}/teams", headers=H).json()["data"]:
+        s = requests.get(f"{API}/productivity/summary", headers=H,
+                         params={**rng, "teamId": team["id"]}).json()["totals"]
+        print(f"{team['name']}: {s['productiveSeconds'] / 3600:.1f} h productive, "
+              f"score {s['productivityScore']:.0%}")
+    ```
+  </Tab>
+  <Tab title="Node.js">
+    ```javascript
+    const API = "https://api.insightful.io/v1";
+    const H = { Authorization: `Bearer ${process.env.INSIGHTFUL_API_TOKEN}` };
+    const to = new Date(); to.setUTCHours(0, 0, 0, 0);
+    const from = new Date(to - 7 * 864e5);
+
+    const { data: teams } = await (await fetch(`${API}/teams`, { headers: H })).json();
+    for (const team of teams) {
+      const q = new URLSearchParams({ from: from.toISOString(), to: to.toISOString(), teamId: team.id });
+      const { totals } = await (await fetch(`${API}/productivity/summary?${q}`, { headers: H })).json();
+      console.log(`${team.name}: ${(totals.productiveSeconds / 3600).toFixed(1)} h, ${Math.round(totals.productivityScore * 100)}%`);
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Check>Schedule the script every Monday at 08:00 and your team leads get the report before standup.</Check>

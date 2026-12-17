@@ -1,47 +1,73 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+description: "Make your first Insightful API call in under five minutes."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
-
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Create an API token">
+    In the Insightful app, open **Settings → API** and click **Create token**. Give it a name, choose the **Read** scope, and copy the token.
 
-    ```bash inline
-    npm install your-package
+    <Warning>The token is shown only once. Store it in a secret manager, never in source control.</Warning>
+  </Step>
+  <Step title="Save the token as an environment variable">
+    ```bash
+    export INSIGHTFUL_API_TOKEN="ins_live_..."
     ```
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash inline
-    your-cli init
+  <Step title="List your employees">
+    <CodeGroup>
+    ```bash cURL
+    curl https://api.insightful.io/v1/employees?limit=5 \
+      -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN"
     ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash inline
-    your-cli start
+    ```python Python
+    import os, requests
+
+    resp = requests.get(
+        "https://api.insightful.io/v1/employees",
+        params={"limit": 5},
+        headers={"Authorization": f"Bearer {os.environ['INSIGHTFUL_API_TOKEN']}"},
+    )
+    resp.raise_for_status()
+    for employee in resp.json()["data"]:
+        print(employee["name"], employee["status"])
+    ```
+
+    ```javascript Node.js
+    const res = await fetch("https://api.insightful.io/v1/employees?limit=5", {
+      headers: { Authorization: `Bearer ${process.env.INSIGHTFUL_API_TOKEN}` },
+    });
+    const { data } = await res.json();
+    data.forEach((e) => console.log(e.name, e.status));
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Check the response">
+    ```json
+    {
+      "data": [
+        {
+          "id": "emp_5tR7wX",
+          "name": "Ana Petrović",
+          "email": "ana.petrovic@acme.com",
+          "teamId": "team_8fK2mQ",
+          "status": "active",
+          "trackingMode": "automatic"
+        }
+      ],
+      "hasMore": true,
+      "nextCursor": "eyJpZCI6ImVtcF81dFI3d1gifQ"
+    }
     ```
   </Step>
 </Steps>
 
-<Check>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+<Tip>Prefer clicking to coding? Open any endpoint in the [API reference](/api-reference/introduction) and press **Try it** to call it from your browser.</Tip>
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Check>
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Build a weekly productivity report" icon="chart-pie" href="/guides/productivity-report" />
+  <Card title="Receive events with webhooks" icon="webhook" href="/guides/webhooks" />
+</CardGroup>

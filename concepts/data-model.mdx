@@ -1,0 +1,25 @@
+---
+title: "Data model"
+description: "How employees, teams, projects and activity relate."
+---
+
+```mermaid
+erDiagram
+  TEAM ||--o{ EMPLOYEE : has
+  EMPLOYEE ||--o{ TIME_ENTRY : logs
+  PROJECT ||--o{ TASK : contains
+  TASK ||--o{ TIME_ENTRY : "is tracked in"
+  EMPLOYEE ||--o{ APP_USAGE : generates
+  EMPLOYEE ||--o{ SCREENSHOT : "is captured in"
+```
+
+| Object | ID prefix | Description |
+| --- | --- | --- |
+| Employee | `emp_` | A person tracked by the Insightful agent |
+| Team | `team_` | A group with shared settings and managers |
+| Project | `proj_` | Work that time can be logged against |
+| Task | `task_` | A unit of work inside a project |
+| Time entry | `te_` | A tracked or manual work session |
+| Screenshot | `ss_` | An image captured during a session |
+
+All timestamps are ISO 8601 in UTC. Durations are in seconds.

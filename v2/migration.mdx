@@ -1,0 +1,17 @@
+---
+title: "Migrate from v1"
+description: "v1 keeps working. Adopt v2 endpoints one by one."
+---
+
+| | v1 | v2 |
+| --- | --- | --- |
+| Base URL | `/v1` | `/v2` |
+| Auth | Bearer token | Same token, new `insights` scope |
+| Pagination | Cursor | Cursor |
+| Status | Stable | Beta |
+
+<Steps>
+  <Step title="Add the insights scope to your token" />
+  <Step title="Call v2 endpoints next to your existing v1 calls" />
+  <Step title="Watch the changelog for GA" />
+</Steps>

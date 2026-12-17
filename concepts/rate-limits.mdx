@@ -1,0 +1,18 @@
+---
+title: "Rate limits"
+description: "Limits per token, and how to stay under them."
+---
+
+| Plan | Requests per minute | Burst |
+| --- | --- | --- |
+| Productivity | 120 | 20 |
+| Time tracking | 300 | 50 |
+| Enterprise | 1,000 | 200 |
+
+Every response includes these headers:
+
+<ResponseField name="X-RateLimit-Limit" type="integer">Requests allowed per minute.</ResponseField>
+<ResponseField name="X-RateLimit-Remaining" type="integer">Requests left in the current window.</ResponseField>
+<ResponseField name="Retry-After" type="integer">Seconds to wait. Sent only with `429`.</ResponseField>
+
+<Tip>For bulk exports, use `limit=200` and the productivity summary endpoint instead of many small calls.</Tip>

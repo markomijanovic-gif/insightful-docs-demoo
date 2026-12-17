@@ -1,0 +1,33 @@
+---
+title: "Changelog"
+description: "New features and changes to the Insightful API."
+rss: true
+---
+
+<Update label="December 2026" tags={["New", "Beta"]}>
+  ## API v2 beta: Insights
+
+  - New `GET /insights` returns AI-generated observations about team workload.
+  - New `GET /insights/burnout-risk` flags employees with sustained overtime.
+  - New `POST /insights/ask` answers questions about your data in plain language.
+
+  [Read the v2 overview](/v2/index)
+</Update>
+
+<Update label="November 2026" tags={["New"]}>
+  ## Webhook signatures
+
+  Every webhook now includes an `Insightful-Signature` header. See [Webhooks](/guides/webhooks).
+</Update>
+
+<Update label="October 2026" tags={["Improvement"]}>
+  ## Higher page size
+
+  List endpoints accept `limit` up to 200 (was 100).
+</Update>
+
+<Update label="September 2026" tags={["Deprecation"]}>
+  ## `GET /activity/websites` is deprecated
+
+  Use `GET /activity/apps?type=website`. The old endpoint stops working on March 1, 2027.
+</Update>

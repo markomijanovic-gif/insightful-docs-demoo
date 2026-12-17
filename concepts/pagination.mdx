@@ -1,0 +1,40 @@
+---
+title: "Pagination"
+description: "List endpoints use cursor-based pagination."
+---
+
+List endpoints return up to `limit` items (default 50, maximum 200) plus a cursor for the next page.
+
+```json
+{ "data": [ ... ], "hasMore": true, "nextCursor": "eyJpZCI6ImVtcF81dFI3d1gifQ" }
+```
+
+Pass `nextCursor` as `cursor` to get the next page, until `hasMore` is `false`.
+
+<CodeGroup>
+```python Python
+def all_employees(session):
+    cursor = None
+    while True:
+        params = {"limit": 200, **({"cursor": cursor} if cursor else {})}
+        page = session.get("https://api.insightful.io/v1/employees", params=params).json()
+        yield from page["data"]
+        if not page["hasMore"]:
+            break
+        cursor = page["nextCursor"]
+```
+
+```javascript Node.js
+async function* allEmployees(token) {
+  let cursor;
+  do {
+    const url = new URL("https://api.insightful.io/v1/employees");
+    url.searchParams.set("limit", "200");
+    if (cursor) url.searchParams.set("cursor", cursor);
+    const page = await (await fetch(url, { headers: { Authorization: `Bearer ${token}` } })).json();
+    yield* page.data;
+    cursor = page.hasMore ? page.nextCursor : undefined;
+  } while (cursor);
+}
+```
+</CodeGroup>

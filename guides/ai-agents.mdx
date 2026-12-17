@@ -1,0 +1,29 @@
+---
+title: "Build with AI agents"
+description: "Give Claude, Cursor or ChatGPT direct access to these docs."
+---
+
+These docs are built for AI tools as well as people.
+
+<CardGroup cols={2}>
+  <Card title="MCP server" icon="plug">
+    Connect your AI tool to the docs' MCP server so it can search and read every page while it writes your integration.
+  </Card>
+  <Card title="llms.txt" icon="file-lines" href="/llms.txt">
+    A machine-readable index of every page. `llms-full.txt` contains the full text.
+  </Card>
+  <Card title="Copy as Markdown" icon="copy">
+    Use the menu at the top of any page to copy it as Markdown or open it in ChatGPT or Claude.
+  </Card>
+  <Card title="Ask the assistant" icon="sparkles">
+    Ask a question in the search bar and get an answer with links to the sources.
+  </Card>
+</CardGroup>
+
+## Connect Claude Code
+
+```bash
+claude mcp add --transport http insightful-docs https://<your-docs-domain>/mcp
+```
+
+Then ask: *"Write a Python script that exports last week's time entries to CSV using the Insightful API."*

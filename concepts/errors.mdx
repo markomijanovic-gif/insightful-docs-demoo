@@ -1,0 +1,27 @@
+---
+title: "Errors"
+description: "Every error has the same shape and a stable code."
+---
+
+```json
+{
+  "error": {
+    "type": "invalid_request",
+    "code": "parameter_invalid",
+    "message": "`to` must be after `from`.",
+    "param": "to"
+  }
+}
+```
+
+| Status | Type | What to do |
+| --- | --- | --- |
+| `400` | `invalid_request` | Fix the parameter named in `param` |
+| `401` | `authentication_error` | Check the token and its environment |
+| `403` | `permission_error` | The token lacks the required scope |
+| `404` | `not_found` | Check the ID, or the object was deleted |
+| `409` | `conflict` | The object already exists |
+| `429` | `rate_limit` | Wait for `Retry-After` seconds, then retry |
+| `5xx` | `api_error` | Retry with exponential backoff |
+
+<Info>Branch on `code`, not on `message`. Messages can change; codes are stable.</Info>

@@ -1,0 +1,54 @@
+---
+title: "Webhooks"
+description: "Get notified in real time when something happens in your organization."
+---
+
+## Events
+
+| Event | Sent when |
+| --- | --- |
+| `employee.clocked_in` | An employee starts a work session |
+| `employee.clocked_out` | An employee ends a work session |
+| `employee.created` | An employee is invited |
+| `time_entry.created` | A tracked or manual time entry is saved |
+| `productivity.daily_report` | The daily productivity report is ready |
+
+## Set up an endpoint
+
+<Steps>
+  <Step title="Create the endpoint">
+    ```bash
+    curl -X POST https://api.insightful.io/v1/webhooks \
+      -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"url":"https://example.com/insightful/webhooks","events":["employee.clocked_in"]}'
+    ```
+    Save the `secret` from the response. It is shown only once.
+  </Step>
+  <Step title="Verify the signature">
+    Each request has an `Insightful-Signature` header: an HMAC-SHA256 of the raw body, signed with your secret.
+
+    ```javascript
+    import crypto from "node:crypto";
+
+    export function isValid(rawBody, header, secret) {
+      const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
+      return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(header));
+    }
+    ```
+  </Step>
+  <Step title="Respond quickly">
+    Return any `2xx` within 10 seconds. Insightful retries failed deliveries for up to 24 hours with exponential backoff.
+  </Step>
+</Steps>
+
+## Example payload
+
+```json
+{
+  "id": "evt_0Qa9Rk",
+  "type": "employee.clocked_in",
+  "createdAt": "2026-12-07T08:58:02Z",
+  "data": { "employeeId": "emp_5tR7wX", "timestamp": "2026-12-07T08:58:00Z" }
+}
+```
