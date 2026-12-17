@@ -1,59 +1,97 @@
 ---
-title: "Insightful API"
-description: "Build on top of Insightful workforce analytics: employees, tracked time, app activity and productivity, available through a REST API and real-time webhooks."
-mode: "wide"
+title: "Insightful Developers"
+description: "Build on Insightful Work Intelligence: employees, time, activity and productivity data through a REST API and real-time webhooks."
+mode: "custom"
 ---
 
-<Note>
-  This is a **demo** of Insightful developer documentation built on Mintlify. All endpoints and data are mocked.
-</Note>
+<div className="ins-landing">
 
-## What you can build
+  <div className="ins-hero">
+    <div>
+      <span className="ins-eyebrow">Insightful Developer Platform</span>
+      <h1>Build on the data that shows how work actually happens</h1>
+      <p className="ins-lead">The Insightful API gives you employees, tracked time, app activity and productivity insights, ready for your HRIS, BI stack, payroll or AI agents.</p>
+      <div className="ins-cta">
+        <a className="ins-btn ins-btn-primary" href="/quickstart">Start building →</a>
+        <a className="ins-btn ins-btn-ghost" href="/api-reference/introduction">Explore the API</a>
+      </div>
+      <div className="ins-logos">
+        <span>⭐ <b>4.7</b> on G2</span>
+        <span><b>REST</b> + Webhooks</span>
+        <span><b>MCP</b> ready</span>
+        <span><b>SOC 2</b> Type II</span>
+      </div>
+    </div>
+    <div className="ins-code">
+      <div className="ins-dots"><i></i><i></i><i></i></div>
+      <div><span className="c"># Weekly productivity for a team</span></div>
+      <div><span className="k">curl</span> https://api.insightful.io/v1/productivity/summary &#92;</div>
+      <div>&nbsp;&nbsp;-G -d <span className="s">teamId=team_8fK2mQ</span> -d <span className="s">groupBy=week</span> &#92;</div>
+      <div>&nbsp;&nbsp;-H <span className="s">"Authorization: Bearer $INSIGHTFUL_API_TOKEN"</span></div>
+      <br />
+      <div>{"{"}</div>
+      <div>&nbsp;&nbsp;<span className="s">"totals"</span>: {"{"}</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"productiveSeconds"</span>: <span className="n">24120</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"idleSeconds"</span>: <span className="n">1310</span>,</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"productivityScore"</span>: <span className="n">0.82</span></div>
+      <div>&nbsp;&nbsp;{"}"}</div>
+      <div>{"}"}</div>
+    </div>
+  </div>
 
-<CardGroup cols={3}>
-  <Card title="HR and payroll sync" icon="users">
-    Keep employees and teams in sync with your HRIS and export tracked hours to payroll.
-  </Card>
-  <Card title="Custom BI dashboards" icon="chart-line">
-    Pull productivity summaries into Looker, Power BI or your own data warehouse.
-  </Card>
-  <Card title="Real-time automations" icon="bolt">
-    React to clock-ins, new time entries and daily reports with webhooks.
-  </Card>
-</CardGroup>
+  <div className="ins-section">
+    <span className="ins-eyebrow">Work Intelligence API</span>
+    <h2>One API for every layer of work data</h2>
+    <p>The same three pillars as the Insightful platform, available programmatically.</p>
+    <div className="ins-pillars">
+      <a className="ins-pillar" href="/api-reference/introduction">
+        <div className="ins-ico blue">📊</div>
+        <h3>Workforce Analytics</h3><small>Where time goes</small>
+        <p>Tracked time, idle time, app and website usage for every employee and team.</p>
+        <span className="ins-more">Time & activity endpoints →</span>
+      </a>
+      <a className="ins-pillar" href="/v2/index">
+        <div className="ins-ico pink">👥</div>
+        <h3>People Intelligence</h3><small>How people work</small>
+        <p>Productivity scores, focus time and burnout-risk signals, powered by Insights v2.</p>
+        <span className="ins-more">Insights API (beta) →</span>
+      </a>
+      <a className="ins-pillar" href="/guides/webhooks">
+        <div className="ins-ico amber">🔀</div>
+        <h3>Process Intelligence</h3><small>How work flows</small>
+        <p>Real-time events for clock-ins, new time entries and daily reports to automate your workflows.</p>
+        <span className="ins-more">Webhooks guide →</span>
+      </a>
+    </div>
+  </div>
 
-## Start here
+  <div className="ins-section">
+    <span className="ins-eyebrow">Get started</span>
+    <h2>Popular starting points</h2>
+    <p>From first request to production integration.</p>
+    <div className="ins-grid">
+      <a className="ins-tile" href="/quickstart"><span className="m">5 MIN</span><h4>Quickstart</h4><span className="d">Create a token and make your first call.</span></a>
+      <a className="ins-tile" href="/authentication"><span className="m">AUTH</span><h4>Authentication</h4><span className="d">Bearer tokens, scopes and rotation.</span></a>
+      <a className="ins-tile" href="/guides/productivity-report"><span className="m">GUIDE</span><h4>Weekly report</h4><span className="d">Email each team lead a productivity summary.</span></a>
+      <a className="ins-tile" href="/changelog"><span className="m">NEW</span><h4>Changelog</h4><span className="d">v2 beta adds AI-powered Insights.</span></a>
+    </div>
+  </div>
 
-<CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Make your first API call in under five minutes.
-  </Card>
-  <Card title="Authentication" icon="key" href="/authentication">
-    Create an API token and keep it secure.
-  </Card>
-  <Card title="API reference" icon="code" href="/api-reference/introduction">
-    Every endpoint, with a live playground and code samples in six languages.
-  </Card>
-  <Card title="Build with AI agents" icon="robot" href="/guides/ai-agents">
-    Connect Claude, Cursor or ChatGPT to these docs through MCP and llms.txt.
-  </Card>
-</CardGroup>
+  <div className="ins-band">
+    <div>
+      <span className="ins-eyebrow">AI-native docs</span>
+      <h2>Your AI agent already speaks Insightful</h2>
+      <p>Connect Claude, Cursor or ChatGPT to these docs through MCP, or ask the built-in assistant anything about the API.</p>
+      <div className="ins-cta" style={{marginTop: "24px"}}>
+        <a className="ins-btn ins-btn-primary" href="/guides/ai-agents">Build with AI agents →</a>
+      </div>
+    </div>
+    <ul>
+      <li><b>MCP</b> server for every page</li>
+      <li><b>llms.txt</b> and Markdown export</li>
+      <li><b>Ask AI</b> assistant with cited answers</li>
+      <li><b>Open in</b> Claude, ChatGPT and Cursor</li>
+    </ul>
+  </div>
 
-## How the data flows
-
-```mermaid
-flowchart LR
-  A[Insightful agent<br/>on employee devices] --> B[(Insightful<br/>platform)]
-  B --> C[REST API v1]
-  B --> D[Webhooks]
-  C --> E[Your HRIS / BI / payroll]
-  D --> E
-```
-
-## Base URL
-
-```bash
-https://api.insightful.io/v1
-```
-
-Use `https://sandbox.api.insightful.io/v1` with a sandbox token to test without touching production data.
+</div>

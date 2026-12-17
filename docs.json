@@ -4,9 +4,9 @@
   "name": "Insightful Developers",
   "description": "Build on Insightful workforce analytics: employees, time tracking, activity and productivity data through a REST API and webhooks.",
   "colors": {
-    "primary": "#746FFF",
+    "primary": "#6B58FD",
     "light": "#9D99FF",
-    "dark": "#5A54F0"
+    "dark": "#5A47E6"
   },
   "favicon": "/favicon.svg",
   "logo": {
@@ -15,13 +15,16 @@
     "href": "/"
   },
   "fonts": {
-    "family": "Inter"
+    "heading": {
+      "family": "Source Sans 3",
+      "weight": 700
+    },
+    "body": {
+      "family": "Source Sans 3"
+    }
   },
   "appearance": {
     "default": "light"
-  },
-  "background": {
-    "decoration": "gradient"
   },
   "banner": {
     "content": "**New:** API v2 (beta) adds AI-powered Insights endpoints. [See what's new →](/changelog)",
@@ -34,14 +37,14 @@
         "href": "https://status.insightful.io"
       },
       {
-        "label": "Support",
-        "href": "mailto:support@insightful.io"
+        "label": "Log In",
+        "href": "https://app.insightful.io"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Get an API token",
-      "href": "https://app.insightful.io"
+      "label": "Book a Demo",
+      "href": "https://www.insightful.io/demo"
     }
   },
   "navigation": {
@@ -293,5 +296,9 @@
         ]
       }
     ]
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs",
+    "codeblocks": "system"
   }
 }
