@@ -1,0 +1,30 @@
+---
+title: "E-Commerce API"
+description: "Primer API-ja za porudžbine sa detaljno opisanim ulaznim i povratnim tipovima i podtipovima."
+---
+
+<Info>Mokovana specifikacija za demo. Bazni URL: `https://api.primer.rs/v1`</Info>
+
+<CardGroup cols={2}>
+  <Card title="Kreiranje porudžbine" icon="cart-plus">
+    `POST /orders`: kreira porudžbinu, rezerviše zalihe i obračunava cenu sa dostavom.
+  </Card>
+  <Card title="Detalji porudžbine" icon="receipt">
+    `GET /orders/{orderId}`: vraća stavke, status i finansijski obračun.
+  </Card>
+</CardGroup>
+
+## Model podataka
+
+```mermaid
+classDiagram
+  CreateOrderInput --> CustomerInfo
+  CreateOrderInput --> Address
+  CreateOrderInput --> OrderItemInput
+  Address --> GeoCoordinates
+  OrderOutput --> CustomerInfo
+  OrderOutput --> Address
+  OrderOutput --> OrderItemOutput
+  OrderOutput --> PricingBreakdown
+  OrderOutput --> OrderStatus
+```

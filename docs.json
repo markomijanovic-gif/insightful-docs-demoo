@@ -29,8 +29,14 @@
   },
   "navbar": {
     "links": [
-      { "label": "Status", "href": "https://status.insightful.io" },
-      { "label": "Support", "href": "mailto:support@insightful.io" }
+      {
+        "label": "Status",
+        "href": "https://status.insightful.io"
+      },
+      {
+        "label": "Support",
+        "href": "mailto:support@insightful.io"
+      }
     ],
     "primary": {
       "type": "button",
@@ -50,15 +56,28 @@
             "groups": [
               {
                 "group": "Get started",
-                "pages": ["index", "quickstart", "authentication"]
+                "pages": [
+                  "index",
+                  "quickstart",
+                  "authentication"
+                ]
               },
               {
                 "group": "Core concepts",
-                "pages": ["concepts/data-model", "concepts/pagination", "concepts/errors", "concepts/rate-limits"]
+                "pages": [
+                  "concepts/data-model",
+                  "concepts/pagination",
+                  "concepts/errors",
+                  "concepts/rate-limits"
+                ]
               },
               {
                 "group": "Guides",
-                "pages": ["guides/productivity-report", "guides/webhooks", "guides/ai-agents"]
+                "pages": [
+                  "guides/productivity-report",
+                  "guides/webhooks",
+                  "guides/ai-agents"
+                ]
               }
             ]
           },
@@ -69,38 +88,89 @@
             "groups": [
               {
                 "group": "Overview",
-                "pages": ["api-reference/introduction"]
+                "pages": [
+                  "api-reference/introduction"
+                ]
               },
               {
                 "group": "Employees",
-                "pages": ["GET /employees", "POST /employees", "GET /employees/{employeeId}", "PATCH /employees/{employeeId}", "DELETE /employees/{employeeId}"]
+                "pages": [
+                  "GET /employees",
+                  "POST /employees",
+                  "GET /employees/{employeeId}",
+                  "PATCH /employees/{employeeId}",
+                  "DELETE /employees/{employeeId}"
+                ]
               },
               {
                 "group": "Teams",
-                "pages": ["GET /teams", "POST /teams", "GET /teams/{teamId}"]
+                "pages": [
+                  "GET /teams",
+                  "POST /teams",
+                  "GET /teams/{teamId}"
+                ]
               },
               {
                 "group": "Projects",
-                "pages": ["GET /projects", "POST /projects", "GET /projects/{projectId}/tasks", "POST /projects/{projectId}/tasks"]
+                "pages": [
+                  "GET /projects",
+                  "POST /projects",
+                  "GET /projects/{projectId}/tasks",
+                  "POST /projects/{projectId}/tasks"
+                ]
               },
               {
                 "group": "Time tracking",
-                "pages": ["GET /time-entries", "POST /time-entries"]
+                "pages": [
+                  "GET /time-entries",
+                  "POST /time-entries"
+                ]
               },
               {
                 "group": "Activity & productivity",
-                "pages": ["GET /activity/apps", "GET /productivity/summary", "GET /screenshots"]
+                "pages": [
+                  "GET /activity/apps",
+                  "GET /productivity/summary",
+                  "GET /screenshots"
+                ]
               },
               {
                 "group": "Webhooks",
-                "pages": ["GET /webhooks", "POST /webhooks", "DELETE /webhooks/{webhookId}", "WEBHOOK employee.clocked_in"]
+                "pages": [
+                  "GET /webhooks",
+                  "POST /webhooks",
+                  "DELETE /webhooks/{webhookId}",
+                  "WEBHOOK employee.clocked_in"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "E-Commerce API",
+            "icon": "cart-shopping",
+            "openapi": "api-reference/ecommerce/openapi.json",
+            "groups": [
+              {
+                "group": "Pregled",
+                "pages": [
+                  "api-reference/ecommerce/index"
+                ]
+              },
+              {
+                "group": "Porudžbine",
+                "pages": [
+                  "POST /orders",
+                  "GET /orders/{orderId}"
+                ]
               }
             ]
           },
           {
             "tab": "Changelog",
             "icon": "clock-rotate-left",
-            "pages": ["changelog"]
+            "pages": [
+              "changelog"
+            ]
           }
         ]
       },
@@ -114,7 +184,10 @@
             "groups": [
               {
                 "group": "What's new in v2",
-                "pages": ["v2/index", "v2/migration"]
+                "pages": [
+                  "v2/index",
+                  "v2/migration"
+                ]
               }
             ]
           },
@@ -125,7 +198,11 @@
             "groups": [
               {
                 "group": "Insights",
-                "pages": ["GET /insights", "GET /insights/burnout-risk", "POST /insights/ask"]
+                "pages": [
+                  "GET /insights",
+                  "GET /insights/burnout-risk",
+                  "POST /insights/ask"
+                ]
               }
             ]
           }
@@ -134,22 +211,50 @@
     ],
     "global": {
       "anchors": [
-        { "anchor": "Help center", "href": "https://help.insightful.io", "icon": "life-ring" },
-        { "anchor": "Insightful.io", "href": "https://www.insightful.io", "icon": "globe" }
+        {
+          "anchor": "Help center",
+          "href": "https://help.insightful.io",
+          "icon": "life-ring"
+        },
+        {
+          "anchor": "Insightful.io",
+          "href": "https://www.insightful.io",
+          "icon": "globe"
+        }
       ]
     }
   },
   "api": {
-    "playground": { "display": "interactive" },
+    "playground": {
+      "display": "interactive"
+    },
     "examples": {
-      "languages": ["curl", "python", "javascript", "go", "php", "java"],
+      "languages": [
+        "curl",
+        "python",
+        "javascript",
+        "go",
+        "php",
+        "java"
+      ],
       "defaults": "required",
       "prefill": true
     },
-    "params": { "expanded": "all" }
+    "params": {
+      "expanded": "all"
+    }
   },
   "contextual": {
-    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "seo": {
     "indexing": "all"
@@ -164,15 +269,27 @@
       {
         "header": "Product",
         "items": [
-          { "label": "Insightful.io", "href": "https://www.insightful.io" },
-          { "label": "Help center", "href": "https://help.insightful.io" }
+          {
+            "label": "Insightful.io",
+            "href": "https://www.insightful.io"
+          },
+          {
+            "label": "Help center",
+            "href": "https://help.insightful.io"
+          }
         ]
       },
       {
         "header": "Developers",
         "items": [
-          { "label": "API reference", "href": "/api-reference/introduction" },
-          { "label": "Changelog", "href": "/changelog" }
+          {
+            "label": "API reference",
+            "href": "/api-reference/introduction"
+          },
+          {
+            "label": "Changelog",
+            "href": "/changelog"
+          }
         ]
       }
     ]

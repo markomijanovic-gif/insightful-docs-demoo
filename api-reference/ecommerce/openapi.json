@@ -1,0 +1,524 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mock E-Commerce API",
+    "version": "1.0.0",
+    "description": "Primer API specifikacije sa detaljno opisanim ulaznim tipovima, povratnim tipovima, podtipovima i opcionim napomenama po ruti."
+  },
+  "servers": [
+    {
+      "url": "https://api.primer.rs/v1",
+      "description": "Produkciono API okruženje"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Porudžbine",
+      "description": "Operacije za kreiranje i pregled porudžbina kupaca."
+    }
+  ],
+  "paths": {
+    "/orders": {
+      "post": {
+        "tags": [
+          "Porudžbine"
+        ],
+        "operationId": "createOrder",
+        "summary": "Kreiranje nove porudžbine",
+        "description": "Kreira novu porudžbinu u sistemu, rezerviše zalihe za sve prosleđene artikle i vrši obračun ukupne cene sa dostavom.\n\n> **Napomena:** Ruta je idempotentna ukoliko pošaljete zaglavlje `Idempotency-Key`. U testnom (sandbox) okruženju platne kartice se ne terete.",
+        "x-note": "Ruta je idempotentna ukoliko pošaljete zaglavlje Idempotency-Key. U testnom (sandbox) okruženju platne kartice se ne terete.",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "description": "Opcioni jedinstveni ključ zahteva. Ponovljeni zahtev sa istim ključem vraća istu porudžbinu umesto da kreira novu.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "b6f1c2d4-7a1e-4c0b-9d5e-2f3a8c9e1a77"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "Podaci neophodni za kreiranje nove porudžbine.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Porudžbina je uspešno kreirana i evidentirana.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validaciona greška u prosleđenim ulaznim podacima.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderId}": {
+      "get": {
+        "tags": [
+          "Porudžbine"
+        ],
+        "operationId": "getOrderById",
+        "summary": "Preuzimanje detalja porudžbine",
+        "description": "Vraća kompletne podatke o postojećoj porudžbini na osnovu njenog jedinstvenog identifikatora, uključujući stavke i finansijski obračun.",
+        "parameters": [
+          {
+            "name": "orderId",
+            "in": "path",
+            "required": true,
+            "description": "Jedinstveni UUID identifikator tražene porudžbine.",
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "UUID v4 string identifikator porudžbine.",
+              "examples": [
+                "550e8400-e29b-41d4-a716-446655440000"
+              ]
+            }
+          },
+          {
+            "name": "includePricingDetails",
+            "in": "query",
+            "required": false,
+            "description": "Određuje da li odgovor treba da uključi prošireni prikaz obračuna cene.",
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "description": "Logička zastavica za uključivanje detalja o ceni."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Uspešno pronađena porudžbina.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderOutput"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Porudžbina sa prosleđenim identifikatorom ne postoji.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorOutput"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrderInput": {
+        "type": "object",
+        "description": "Glavni ulazni tip za kreiranje porudžbine sa podacima o kupcu, adresi isporuke i naručenim stavkama.",
+        "required": [
+          "customer",
+          "shippingAddress",
+          "items"
+        ],
+        "properties": {
+          "customer": {
+            "$ref": "#/components/schemas/CustomerInfo",
+            "description": "Identifikacioni i kontakt podaci kupca."
+          },
+          "shippingAddress": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Adresa na koju kurirska služba isporučuje pošiljku."
+          },
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Lista proizvoda koje kupac naručuje.",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemInput"
+            }
+          },
+          "couponCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Opcioni promotivni kod za obračun popusta.",
+            "examples": [
+              "JESEN15"
+            ]
+          }
+        }
+      },
+      "CustomerInfo": {
+        "type": "object",
+        "description": "Podtip koji sadrži osnovne podatke o kupcu.",
+        "required": [
+          "fullName",
+          "email"
+        ],
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "description": "Puno ime i prezime kupca.",
+            "examples": [
+              "Jelena Jovanović"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email adresa na koju stižu potvrda porudžbine i fiskalni račun.",
+            "examples": [
+              "jelena@primer.rs"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "description": "Broj telefona za kontakt prilikom dostave u međunarodnom E.164 formatu.",
+            "examples": [
+              "+381641112233"
+            ]
+          }
+        }
+      },
+      "Address": {
+        "type": "object",
+        "description": "Podtip za fizičku poštansku adresu sa opcionim GPS koordinatama.",
+        "required": [
+          "street",
+          "city",
+          "postalCode",
+          "countryCode"
+        ],
+        "properties": {
+          "street": {
+            "type": "string",
+            "description": "Naziv ulice i kućni broj.",
+            "examples": [
+              "Kralja Petra 24"
+            ]
+          },
+          "city": {
+            "type": "string",
+            "description": "Naziv grada ili mesta isporuke.",
+            "examples": [
+              "Beograd"
+            ]
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "Poštanski broj mesta.",
+            "examples": [
+              "11000"
+            ]
+          },
+          "countryCode": {
+            "type": "string",
+            "description": "Dvoslovni ISO 3166-1 alpha-2 kod države.",
+            "examples": [
+              "RS"
+            ]
+          },
+          "coordinates": {
+            "$ref": "#/components/schemas/GeoCoordinates",
+            "description": "Opcione geografske koordinate tačne lokacije za dostavu."
+          }
+        }
+      },
+      "GeoCoordinates": {
+        "type": "object",
+        "description": "Podtip unutar adrese koji predstavlja WGS84 GPS koordinate.",
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "properties": {
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "description": "Geografska širina izražena u decimalnim stepenima.",
+            "examples": [
+              44.8186
+            ]
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "description": "Geografska dužina izražena u decimalnim stepenima.",
+            "examples": [
+              20.4549
+            ]
+          }
+        }
+      },
+      "OrderItemInput": {
+        "type": "object",
+        "description": "Podtip koji opisuje jedan naručeni proizvod i traženu količinu u ulaznom zahtevu.",
+        "required": [
+          "productId",
+          "quantity"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "description": "Jedinstveni kataloški identifikator (SKU) proizvoda.",
+            "examples": [
+              "SKU-KB-402"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Broj naručenih komada datog proizvoda.",
+            "examples": [
+              2
+            ]
+          }
+        }
+      },
+      "OrderOutput": {
+        "type": "object",
+        "description": "Glavni povratni tip koji predstavlja sačuvanu porudžbinu sa statusom, artiklima i obračunom cene.",
+        "required": [
+          "id",
+          "status",
+          "createdAt",
+          "customer",
+          "shippingAddress",
+          "items",
+          "pricing"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Jedinstveni UUID identifikator kreirane porudžbine.",
+            "examples": [
+              "550e8400-e29b-41d4-a716-446655440000"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus",
+            "description": "Trenutni status obrade i isporuke porudžbine."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Datum i vreme kreiranja porudžbine u ISO 8601 formatu.",
+            "examples": [
+              "2026-12-17T14:35:00Z"
+            ]
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerInfo",
+            "description": "Podaci o kupcu vezani za porudžbinu."
+          },
+          "shippingAddress": {
+            "$ref": "#/components/schemas/Address",
+            "description": "Adresa na koju se porudžbina šalje."
+          },
+          "items": {
+            "type": "array",
+            "description": "Potvrđene stavke porudžbine sa cenama u trenutku kupovine.",
+            "items": {
+              "$ref": "#/components/schemas/OrderItemOutput"
+            }
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/PricingBreakdown",
+            "description": "Finansijski obračun porudžbine."
+          }
+        }
+      },
+      "OrderItemOutput": {
+        "type": "object",
+        "description": "Podtip koji opisuje jednu potvrđenu stavku porudžbine.",
+        "required": [
+          "productId",
+          "name",
+          "quantity",
+          "unitPrice",
+          "lineTotal"
+        ],
+        "properties": {
+          "productId": {
+            "type": "string",
+            "description": "Kataloški identifikator (SKU) proizvoda.",
+            "examples": [
+              "SKU-KB-402"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Naziv proizvoda u trenutku kupovine.",
+            "examples": [
+              "Mehanička tastatura K2"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Broj naručenih komada.",
+            "examples": [
+              2
+            ]
+          },
+          "unitPrice": {
+            "type": "number",
+            "description": "Jedinična cena u valuti porudžbine.",
+            "examples": [
+              8990.0
+            ]
+          },
+          "lineTotal": {
+            "type": "number",
+            "description": "Ukupna cena stavke (količina × jedinična cena).",
+            "examples": [
+              17980.0
+            ]
+          }
+        }
+      },
+      "PricingBreakdown": {
+        "type": "object",
+        "description": "Podtip sa finansijskim obračunom porudžbine.",
+        "required": [
+          "currency",
+          "subtotal",
+          "total"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Troslovni ISO 4217 kod valute.",
+            "examples": [
+              "RSD"
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "description": "Zbir svih stavki pre popusta i dostave.",
+            "examples": [
+              17980.0
+            ]
+          },
+          "discount": {
+            "type": "number",
+            "description": "Iznos popusta na osnovu kupona.",
+            "examples": [
+              2697.0
+            ]
+          },
+          "shipping": {
+            "type": "number",
+            "description": "Cena dostave.",
+            "examples": [
+              450.0
+            ]
+          },
+          "tax": {
+            "type": "number",
+            "description": "Iznos PDV-a uključen u ukupnu cenu.",
+            "examples": [
+              2622.17
+            ]
+          },
+          "total": {
+            "type": "number",
+            "description": "Ukupan iznos za naplatu.",
+            "examples": [
+              15733.0
+            ]
+          }
+        }
+      },
+      "OrderStatus": {
+        "type": "string",
+        "description": "Status obrade porudžbine.",
+        "enum": [
+          "pending",
+          "confirmed",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ],
+        "examples": [
+          "confirmed"
+        ]
+      },
+      "ApiErrorOutput": {
+        "type": "object",
+        "description": "Standardni povratni tip za greške.",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Mašinski čitljiv kod greške.",
+            "examples": [
+              "VALIDATION_ERROR"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "Opis greške čitljiv za ljude.",
+            "examples": [
+              "Polje items mora sadržati bar jednu stavku."
+            ]
+          },
+          "details": {
+            "type": "array",
+            "description": "Opcioni spisak grešaka po poljima.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "examples": [
+                    "items"
+                  ]
+                },
+                "issue": {
+                  "type": "string",
+                  "examples": [
+                    "minItems"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
