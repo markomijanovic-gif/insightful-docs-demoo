@@ -155,3 +155,9 @@ a.card:hover, [class*="card"][href]:hover { border-color: rgba(107,88,253,.55) !
   .ins-band { padding: 32px 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .ins-glow, .ins-bars i, .ins-hero > div, .ins-codewrap, .ins-dot { animation: none !important; } }
+
+/* AI card spans full row with two-column layout */
+.ins-bento .ins-dark { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; column-gap: 24px; align-items: center; }
+.ins-bento .ins-dark .ins-ico { margin: 0; grid-row: span 3; width: 52px; height: 52px; }
+.ins-bento .ins-dark .ins-chips { grid-column: 3; grid-row: 1 / span 3; margin: 0; max-width: 260px; justify-content: flex-end; }
+@media (max-width: 1000px) { .ins-bento .ins-dark { display: block; } .ins-bento .ins-dark .ins-ico { margin-bottom: 18px; } .ins-bento .ins-dark .ins-chips { margin-top: 18px; justify-content: flex-start; max-width: none; } }
