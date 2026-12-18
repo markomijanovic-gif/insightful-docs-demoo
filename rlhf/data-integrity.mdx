@@ -1,0 +1,41 @@
+---
+title: "Data integrity"
+description: "Prove to AI-lab clients that human data was produced by humans."
+---
+
+AI labs pay for human judgment. If an annotator pastes a model's answer into a "human-written" task, the data is contaminated. Insightful app usage makes this visible.
+
+## Detect AI-tool use during human-only tasks
+
+```python
+AI_TOOLS = {"ChatGPT", "chat.openai.com", "Claude", "claude.ai", "Gemini", "DeepL", "Perplexity"}
+
+usage = requests.get(f"{API}/activity/apps", headers=H, params={
+    "from": batch_start, "to": batch_end, "employeeId": annotator_id,
+}).json()["data"]
+
+flagged = [u for u in usage if u["name"] in AI_TOOLS and u["seconds"] > 30]
+if flagged:
+    hold_batch_for_review(batch_id, reason=flagged)
+```
+
+<Warning>Check your client contract first. Some campaigns allow AI tools for research but not for writing answers. Keep the allow-list per project.</Warning>
+
+## Evidence for audits
+
+<CardGroup cols={2}>
+  <Card title="Screenshots" icon="image">
+    `GET /screenshots` returns signed URLs for the session, valid for 15 minutes. Enable blur for privacy-sensitive teams.
+  </Card>
+  <Card title="Time entries" icon="clock">
+    `GET /time-entries` shows `source: agent` vs `source: manual`, so auditors see what was tracked automatically.
+  </Card>
+</CardGroup>
+
+## Example integrity report sent to a client
+
+| Batch | Annotators | Verified hours | AI-tool flags | Status |
+| --- | --- | --- | --- | --- |
+| 0410 | 38 | 412.5 | 0 | Delivered |
+| 0411 | 41 | 455.0 | 2 | 2 tasks re-labeled, delivered |
+| 0412 | 40 | 437.25 | 0 | Delivered |

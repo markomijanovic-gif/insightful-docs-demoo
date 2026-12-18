@@ -1,0 +1,32 @@
+---
+title: "Reference architecture"
+description: "How RLHF vendors wire Insightful into their labeling stack."
+---
+
+```mermaid
+flowchart TB
+  subgraph Annotators
+    A1[Insightful agent<br/>on rater devices]
+  end
+  subgraph Insightful
+    P[(Platform)] --> API[REST API]
+    P --> WH[Webhooks]
+  end
+  A1 --> P
+  WH -->|employee.clocked_in<br/>time_entry.created| LP[Labeling platform]
+  API -->|nightly export| DW[(Data warehouse)]
+  LP -->|accepted labels| DW
+  DW --> BI[Client portal and BI]
+  DW --> BILL[Billing]
+  DW --> QA[Integrity review queue]
+```
+
+| Flow | Trigger | Insightful API |
+| --- | --- | --- |
+| Start labeling session | Annotator clocks in | Webhook `employee.clocked_in` |
+| Attribute time to batch | Batch assigned | `POST /projects/{projectId}/tasks` |
+| Nightly export | Scheduler | `GET /time-entries`, `GET /productivity/summary` |
+| Integrity check | Batch submitted | `GET /activity/apps`, `GET /screenshots` |
+| Invoice | Month end | `GET /time-entries` per billable project |
+
+<Info>Use a sandbox token (`ins_test_`) to build the whole pipeline against generated data before you connect production.</Info>

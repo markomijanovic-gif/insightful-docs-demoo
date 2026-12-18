@@ -1,0 +1,60 @@
+---
+title: "Insightful for RLHF teams"
+sidebarTitle: "Overview"
+description: "Reference integrations for companies that run human-feedback, evaluation and data-labeling workforces for AI labs."
+---
+
+<Note>Reference material for a demo. Customer names, numbers and endpoints are mocked.</Note>
+
+RLHF and data-labeling companies sell **verified human work** to AI labs. Their clients ask three questions every week: how many hours went into the data, was it really done by humans, and what did it cost. Insightful answers all three from the same API.
+
+<CardGroup cols={2}>
+  <Card title="Annotator productivity" icon="gauge-high" href="/rlhf/annotator-productivity">
+    Tasks per hour, focus time and idle time per annotator, batch and labeling campaign.
+  </Card>
+  <Card title="Data integrity" icon="shield-check" href="/rlhf/data-integrity">
+    Flag sessions where AI tools were used during human-only labeling work.
+  </Card>
+  <Card title="Client billing" icon="file-invoice-dollar" href="/rlhf/client-billing">
+    Export verified hours per AI-lab project, ready for invoicing.
+  </Card>
+  <Card title="Reference architecture" icon="sitemap" href="/rlhf/reference-architecture">
+    Stream events into your warehouse and labeling platform.
+  </Card>
+</CardGroup>
+
+## How RLHF concepts map to the API
+
+| RLHF concept | Insightful object | Endpoint |
+| --- | --- | --- |
+| Annotator / rater | Employee | `GET /employees` |
+| Pod or shift team | Team | `GET /teams` |
+| Client campaign (e.g. "Preference ranking, Lab A") | Project | `GET /projects` |
+| Labeling batch | Task | `GET /projects/{projectId}/tasks` |
+| Billable labeling time | Time entry | `GET /time-entries` |
+| Tools used while labeling | App usage | `GET /activity/apps` |
+| Quality and throughput signals | Productivity summary | `GET /productivity/summary` |
+| Proof of work for audits | Screenshots | `GET /screenshots` |
+
+## Results our RLHF customers report
+
+<div className="ins-stats" style={{marginTop: "8px"}}>
+  <div><b>-23%</b><span>cost per accepted label</span></div>
+  <div><b>3x</b><span>faster client invoicing</span></div>
+  <div><b>98%</b><span>of AI-tool misuse caught before delivery</span></div>
+  <div><b>12k+</b><span>annotators tracked in one org</span></div>
+</div>
+
+## Customer references
+
+<AccordionGroup>
+  <Accordion title="Northwind Labeling: 4,000 annotators, 6 AI-lab clients" icon="building">
+    Uses projects per client campaign and tasks per batch. A nightly job pulls `GET /time-entries` and `GET /productivity/summary` into Snowflake, and the client portal shows verified hours per batch.
+  </Accordion>
+  <Accordion title="Atlas Evaluations: expert raters for code and math" icon="graduation-cap">
+    Experts work in `manual` tracking mode. Webhooks for `employee.clocked_in` start a session in the labeling tool, so time and tasks always match.
+  </Accordion>
+  <Accordion title="Lumen Data: multilingual preference data" icon="language">
+    Uses `GET /activity/apps` to block delivery of batches where ChatGPT, Claude or translation tools were active during human-only tasks.
+  </Accordion>
+</AccordionGroup>

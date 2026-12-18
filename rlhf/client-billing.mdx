@@ -1,0 +1,30 @@
+---
+title: "Client billing"
+description: "Turn verified hours into invoices per AI-lab client."
+---
+
+<Steps>
+  <Step title="List billable projects for the client">
+    `GET /projects` and keep projects where `billable` is `true` and `clientName` matches.
+  </Step>
+  <Step title="Sum time entries per project">
+    ```javascript
+    const entries = await paginate(`/time-entries?projectId=${project.id}&from=${from}&to=${to}`);
+    const hours = entries.reduce((s, e) => s + e.durationSeconds - e.idleSeconds, 0) / 3600;
+    ```
+  </Step>
+  <Step title="Apply the rate card and export">
+    Multiply by the campaign rate (for example expert coding raters vs general raters) and export CSV or push to your billing system.
+  </Step>
+</Steps>
+
+## Example output
+
+```csv
+client,project,annotators,verified_hours,rate_usd,amount_usd
+Lab A,Preference ranking,40,1304.75,38,49580.50
+Lab A,Red-teaming,12,288.00,65,18720.00
+Lab B,Code evaluation (experts),9,214.50,95,20377.50
+```
+
+<Check>Billing on verified, non-idle hours is the number one reason RLHF vendors give for choosing Insightful: clients trust the invoice.</Check>

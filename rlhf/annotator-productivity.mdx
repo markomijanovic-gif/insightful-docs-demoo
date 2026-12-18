@@ -1,0 +1,53 @@
+---
+title: "Annotator productivity"
+description: "Measure throughput and focus per annotator, batch and client campaign."
+---
+
+## The metric that matters: accepted labels per productive hour
+
+Combine your labeling platform's accepted-label counts with Insightful's productive time:
+
+```mermaid
+flowchart LR
+  A[Labeling platform<br/>accepted labels per batch] --> C{Join on<br/>employee + task}
+  B[Insightful API<br/>productive seconds per task] --> C
+  C --> D[Labels per productive hour]
+  D --> E[Dashboard / payouts / coaching]
+```
+
+<Steps>
+  <Step title="Create one project per client campaign">
+    ```bash
+    curl -X POST https://api.insightful.io/v1/projects \
+      -H "Authorization: Bearer $INSIGHTFUL_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"name":"Preference ranking - Lab A","clientName":"Lab A","billable":true}'
+    ```
+  </Step>
+  <Step title="Create a task for each labeling batch">
+    ```bash
+    curl -X POST https://api.insightful.io/v1/projects/proj_3Hq9Zt/tasks \
+      -H "Authorization: Bearer $INSIGHTFUL_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '{"name":"Batch 0412 - 2,000 comparisons","assigneeIds":["emp_5tR7wX"]}'
+    ```
+  </Step>
+  <Step title="Pull productive time per annotator">
+    ```python
+    summary = requests.get(f"{API}/productivity/summary", headers=H, params={
+        "from": "2026-12-07T00:00:00Z", "to": "2026-12-14T00:00:00Z",
+        "teamId": "team_raters_eu", "groupBy": "employee",
+    }).json()
+    ```
+  </Step>
+  <Step title="Join with accepted labels">
+    ```python
+    for row in summary["breakdown"]:
+        hours = row["productiveSeconds"] / 3600
+        accepted = labels_by_annotator[row["key"]]
+        print(row["key"], round(accepted / hours, 1), "labels / productive hour")
+    ```
+  </Step>
+</Steps>
+
+<Tip>Track idle time separately. In RLHF work, long idle gaps inside a task often mean the annotator is stuck on unclear guidelines, not slacking.</Tip>

@@ -169,6 +169,22 @@
             ]
           },
           {
+            "tab": "RLHF References",
+            "icon": "brain",
+            "groups": [
+              {
+                "group": "RLHF References",
+                "pages": [
+                  "rlhf/overview",
+                  "rlhf/annotator-productivity",
+                  "rlhf/data-integrity",
+                  "rlhf/client-billing",
+                  "rlhf/reference-architecture"
+                ]
+              }
+            ]
+          },
+          {
             "tab": "Changelog",
             "icon": "clock-rotate-left",
             "pages": [
