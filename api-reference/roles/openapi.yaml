@@ -94,7 +94,7 @@ paths:
           description: Your productivity summary.
           content:
             application/json:
-              schema: { $ref: "#/components/schemas/ProductivityBucket" }
+              schema: { $ref: "#/components/schemas/ProductivityReport" }
         "401": { $ref: "#/components/responses/Unauthorized" }
 
   /me/screenshots:
@@ -216,13 +216,15 @@ paths:
               schema: { $ref: "#/components/schemas/TimeRequest" }
               example:
                 id: treq_2Hd8Kq
-                employeeId: emp_5tR7wX
-                start: "2026-12-17T14:00:00Z"
-                end: "2026-12-17T15:30:00Z"
+                employee: { id: emp_5tR7wX, name: Ana Petrović, email: ana.petrovic@acme.com, team: { id: team_8fK2mQ, name: Product Design } }
+                period: { start: "2026-12-17T14:00:00Z", end: "2026-12-17T15:30:00Z", timezone: Europe/Belgrade }
+                project: { id: proj_3Hq9Zt, name: Website redesign, client: { id: cli_9Ab3Cd, name: Acme Corp }, task: null }
                 reason: Client workshop at Acme HQ
-                status: approved
-                reviewedBy: emp_2Lm4Np
-                reviewComment: Approved, thanks for logging the client call.
+                review:
+                  status: approved
+                  reviewer: { id: emp_2Lm4Np, name: Marko Ilić }
+                  comment: Approved, thanks for logging the client call.
+                  reviewedAt: "2026-12-18T09:12:00Z"
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
         "409":
@@ -314,7 +316,7 @@ components:
         application/json:
           schema: { $ref: "#/components/schemas/Error" }
           example:
-            error: { type: invalid_request, code: overlaps_tracked_time, message: The requested time overlaps with time already tracked., param: start }
+            error: { type: invalid_request, code: overlaps_tracked_time, message: The requested time overlaps with time already tracked., param: period.start }
     Unauthorized:
       description: The token is missing or invalid.
       content:
@@ -339,97 +341,327 @@ components:
   schemas:
     Error:
       type: object
+      description: Standard error envelope.
       properties:
         error:
           type: object
+          description: Error details.
           properties:
-            type: { type: string }
-            code: { type: string }
+            type: { type: string, example: permission_error }
+            code: { type: string, example: manager_role_required }
             message: { type: string }
             param: { type: string }
+
+    # ---------- Shared subtypes ----------
+    EmployeeRef:
+      type: object
+      description: Short reference to an employee.
+      properties:
+        id: { type: string, example: emp_5tR7wX }
+        name: { type: string, example: Ana Petrović }
+        email: { type: string, format: email, example: ana.petrovic@acme.com }
+    TeamRef:
+      type: object
+      description: Short reference to a team.
+      properties:
+        id: { type: string, example: team_8fK2mQ }
+        name: { type: string, example: Product Design }
+    ProjectRef:
+      type: object
+      description: Project and client the time belongs to.
+      properties:
+        id: { type: string, example: proj_3Hq9Zt }
+        name: { type: string, example: Website redesign }
+        client:
+          type: object
+          description: Client the project is billed to.
+          properties:
+            id: { type: string, example: cli_9Ab3Cd }
+            name: { type: string, example: Acme Corp }
+        task:
+          type: [object, "null"]
+          description: Optional task inside the project.
+          properties:
+            id: { type: string, example: task_7Yu1Ke }
+            name: { type: string, example: Design checkout flow }
+    Period:
+      type: object
+      description: A time range in UTC with the employee's local time zone.
+      required: [start, end]
+      properties:
+        start: { type: string, format: date-time, example: "2026-12-17T14:00:00Z" }
+        end: { type: string, format: date-time, example: "2026-12-17T15:30:00Z" }
+        timezone: { type: string, example: Europe/Belgrade }
+    AppUsage:
+      type: object
+      description: Time spent in one app or website.
+      properties:
+        name: { type: string, example: Figma }
+        category: { type: string, example: Design }
+        productivity: { type: string, enum: [productive, unproductive, neutral], example: productive }
+        seconds: { type: integer, example: 9360 }
+
+    # ---------- Employee API ----------
     MyProfile:
       type: object
+      description: The signed-in employee with team, manager, settings and devices.
       properties:
         id: { type: string, example: emp_5tR7wX }
         name: { type: string, example: Ana Petrović }
         email: { type: string, format: email, example: ana.petrovic@acme.com }
         role: { type: string, enum: [employee, manager, admin], example: employee }
-        team: { type: object, properties: { id: { type: string, example: team_8fK2mQ }, name: { type: string, example: Product Design } } }
-        manager: { type: object, properties: { id: { type: string, example: emp_2Lm4Np }, name: { type: string, example: Marko Ilić } } }
-        trackingMode: { type: string, enum: [automatic, manual, project_based], example: automatic }
-        screenshotsPerHour: { type: integer, example: 3, description: Set by your team settings. }
+        team:
+          allOf:
+            - $ref: "#/components/schemas/TeamRef"
+            - type: object
+              properties:
+                settings:
+                  type: object
+                  description: Settings inherited from the team.
+                  properties:
+                    tracking:
+                      type: object
+                      description: How the agent tracks work.
+                      properties:
+                        mode: { type: string, enum: [automatic, manual, project_based], example: automatic }
+                        screenshotsPerHour: { type: integer, example: 3 }
+                        blurScreenshots: { type: boolean, example: false }
+                    workSchedule:
+                      type: object
+                      description: Expected working hours.
+                      properties:
+                        timezone: { type: string, example: Europe/Belgrade }
+                        days:
+                          type: array
+                          items: { type: string, enum: [mon, tue, wed, thu, fri, sat, sun] }
+                          example: [mon, tue, wed, thu, fri]
+                        start: { type: string, example: "09:00" }
+                        end: { type: string, example: "17:00" }
+        manager: { $ref: "#/components/schemas/EmployeeRef", description: Your direct manager. }
+        devices:
+          type: array
+          description: Computers with the Insightful agent installed.
+          items:
+            type: object
+            properties:
+              id: { type: string, example: dev_4Lk8Pz }
+              os: { type: string, enum: [windows, macos, linux], example: macos }
+              agentVersion: { type: string, example: "9.4.2" }
+              lastSeenAt: { type: string, format: date-time, example: "2026-12-18T15:58:10Z" }
+
     TimeEntry:
       type: object
+      description: One work session with project and activity breakdown.
       properties:
         id: { type: string, example: te_4Pz8Lq }
-        projectId: { type: [string, "null"], example: proj_3Hq9Zt }
         source: { type: string, enum: [agent, manual], example: agent }
-        start: { type: string, format: date-time, example: "2026-12-17T08:58:00Z" }
-        end: { type: string, format: date-time, example: "2026-12-17T12:31:00Z" }
-        durationSeconds: { type: integer, example: 12780 }
-        idleSeconds: { type: integer, example: 640 }
+        period: { $ref: "#/components/schemas/Period" }
+        project: { $ref: "#/components/schemas/ProjectRef" }
+        breakdown:
+          type: object
+          description: What happened during the session.
+          properties:
+            activeSeconds: { type: integer, example: 12140 }
+            idleSeconds: { type: integer, example: 640 }
+            apps:
+              type: array
+              description: Top apps used in the session.
+              items: { $ref: "#/components/schemas/AppUsage" }
+
     TimeRequestCreate:
       type: object
-      required: [start, end, reason]
+      description: Manual time you ask your manager to approve.
+      required: [period, reason]
       properties:
-        start: { type: string, format: date-time, example: "2026-12-17T14:00:00Z" }
-        end: { type: string, format: date-time, example: "2026-12-17T15:30:00Z" }
-        projectId: { type: string, example: proj_3Hq9Zt }
+        period: { $ref: "#/components/schemas/Period" }
+        project:
+          type: object
+          description: Optional project and task to log the time against.
+          properties:
+            projectId: { type: string, example: proj_3Hq9Zt }
+            taskId: { type: string, example: task_7Yu1Ke }
         reason: { type: string, maxLength: 280, example: Client workshop at Acme HQ }
+        attachments:
+          type: array
+          description: Optional evidence, such as a calendar invite.
+          items:
+            type: object
+            required: [name, url]
+            properties:
+              name: { type: string, example: workshop-invite.ics }
+              url: { type: string, format: uri, example: "https://files.acme.com/workshop-invite.ics" }
+
     TimeRequest:
       type: object
+      description: A manual time request and its review.
       properties:
         id: { type: string, example: treq_2Hd8Kq }
-        employeeId: { type: string, example: emp_5tR7wX }
-        start: { type: string, format: date-time, example: "2026-12-17T14:00:00Z" }
-        end: { type: string, format: date-time, example: "2026-12-17T15:30:00Z" }
+        employee:
+          allOf:
+            - $ref: "#/components/schemas/EmployeeRef"
+            - type: object
+              properties:
+                team: { $ref: "#/components/schemas/TeamRef" }
+        period: { $ref: "#/components/schemas/Period" }
+        project: { $ref: "#/components/schemas/ProjectRef" }
         reason: { type: string, example: Client workshop at Acme HQ }
-        status: { type: string, enum: [pending, approved, rejected], example: pending }
-        reviewedBy: { type: [string, "null"], example: null }
-        reviewComment: { type: [string, "null"], example: null }
+        review:
+          type: object
+          description: Approval state.
+          properties:
+            status: { type: string, enum: [pending, approved, rejected], example: pending }
+            reviewer:
+              type: [object, "null"]
+              description: Manager who reviewed the request.
+              properties:
+                id: { type: string, example: emp_2Lm4Np }
+                name: { type: string, example: Marko Ilić }
+            comment: { type: [string, "null"], example: null }
+            reviewedAt: { type: [string, "null"], format: date-time, example: null }
+
+    ProductivityReport:
+      type: object
+      description: Productivity with totals, categories, top apps and trend.
+      properties:
+        period: { $ref: "#/components/schemas/Period" }
+        totals: { $ref: "#/components/schemas/ProductivityBucket" }
+        byCategory:
+          type: array
+          description: Time per app category.
+          items:
+            type: object
+            properties:
+              category: { type: string, example: Design }
+              productivity: { type: string, enum: [productive, unproductive, neutral], example: productive }
+              seconds: { type: integer, example: 15840 }
+        topApps:
+          type: array
+          items: { $ref: "#/components/schemas/AppUsage" }
+        trend:
+          type: object
+          description: Comparison with the previous period of the same length.
+          properties:
+            previousScore: { type: number, example: 0.78 }
+            change: { type: number, example: 0.04 }
+            direction: { type: string, enum: [up, down, flat], example: up }
     ProductivityBucket:
       type: object
+      description: Seconds by productivity label.
       properties:
         productiveSeconds: { type: integer, example: 24120 }
         unproductiveSeconds: { type: integer, example: 1980 }
         neutralSeconds: { type: integer, example: 3240 }
         idleSeconds: { type: integer, example: 1310 }
         productivityScore: { type: number, example: 0.82 }
+
     Screenshot:
       type: object
+      description: A captured screenshot with context.
       properties:
         id: { type: string, example: ss_6Wn3Vb }
         takenAt: { type: string, format: date-time, example: "2026-12-17T10:14:33Z" }
-        app: { type: string, example: Figma }
-        url: { type: string, format: uri, example: "https://cdn.insightful.io/s/ss_6Wn3Vb.webp" }
-        blurred: { type: boolean, example: false }
+        context:
+          type: object
+          description: What was on screen.
+          properties:
+            app: { $ref: "#/components/schemas/AppUsage" }
+            windowTitle: { type: string, example: "Checkout flow v3 – Figma" }
+            device:
+              type: object
+              properties:
+                id: { type: string, example: dev_4Lk8Pz }
+                os: { type: string, example: macos }
+        image:
+          type: object
+          description: Signed image URLs. Valid for 15 minutes.
+          properties:
+            url: { type: string, format: uri, example: "https://cdn.insightful.io/s/ss_6Wn3Vb.webp" }
+            thumbnailUrl: { type: string, format: uri, example: "https://cdn.insightful.io/s/ss_6Wn3Vb_thumb.webp" }
+            blurred: { type: boolean, example: false }
+
+    # ---------- Manager API ----------
     TeamMember:
       type: object
+      description: A team member with live status and today's numbers.
       properties:
-        id: { type: string, example: emp_5tR7wX }
-        name: { type: string, example: Ana Petrović }
-        title: { type: string, example: Senior Product Designer }
-        liveStatus: { type: string, enum: [working, idle, offline], example: working }
-        currentApp: { type: [string, "null"], example: Figma }
-        todaySeconds: { type: integer, example: 16200 }
+        employee:
+          allOf:
+            - $ref: "#/components/schemas/EmployeeRef"
+            - type: object
+              properties:
+                title: { type: string, example: Senior Product Designer }
+        live:
+          type: object
+          description: What the employee is doing right now.
+          properties:
+            status: { type: string, enum: [working, idle, offline], example: working }
+            since: { type: string, format: date-time, example: "2026-12-18T14:02:00Z" }
+            currentActivity:
+              type: [object, "null"]
+              description: Present while status is working.
+              properties:
+                app: { type: string, example: Figma }
+                category: { type: string, example: Design }
+                project: { $ref: "#/components/schemas/ProjectRef" }
+        today:
+          type: object
+          description: Totals for the employee's current work day.
+          properties:
+            firstActivityAt: { type: string, format: date-time, example: "2026-12-18T08:54:00Z" }
+            trackedSeconds: { type: integer, example: 16200 }
+            productiveSeconds: { type: integer, example: 13340 }
+
     TeamProductivity:
       type: object
+      description: Productivity for each employee on your teams plus the team average.
       properties:
+        team:
+          allOf:
+            - $ref: "#/components/schemas/TeamRef"
+            - type: object
+              properties:
+                manager: { $ref: "#/components/schemas/EmployeeRef" }
+        period: { $ref: "#/components/schemas/Period" }
         teamAverage: { $ref: "#/components/schemas/ProductivityBucket" }
         employees:
           type: array
           items:
-            allOf:
-              - type: object
+            type: object
+            properties:
+              employee: { $ref: "#/components/schemas/EmployeeRef" }
+              metrics: { $ref: "#/components/schemas/ProductivityBucket" }
+              comparedToTeam:
+                type: object
+                description: Difference from the team average.
                 properties:
-                  employeeId: { type: string, example: emp_5tR7wX }
-                  name: { type: string, example: Ana Petrović }
-              - $ref: "#/components/schemas/ProductivityBucket"
+                  scoreDelta: { type: number, example: 0.06 }
+                  rank: { type: integer, example: 3 }
+              flags:
+                type: array
+                items: { type: string, enum: [overtime, long_idle, low_productivity] }
+                example: []
+
     Alert:
       type: object
+      description: A signal that needs a manager's attention.
       properties:
         id: { type: string, example: alr_7Qp3Zx }
         type: { type: string, enum: [overtime, long_idle, low_productivity, late_start], example: overtime }
-        employeeId: { type: string, example: emp_9Kd2Ws }
-        message: { type: string, example: "Worked 52 h this week, 12 h above the team norm." }
+        severity: { type: string, enum: [info, warning, critical], example: warning }
+        employee: { $ref: "#/components/schemas/EmployeeRef" }
+        details:
+          type: object
+          description: Why the alert fired.
+          properties:
+            metric: { type: string, example: weekly_tracked_hours }
+            value: { type: number, example: 52 }
+            threshold: { type: number, example: 40 }
+            period: { $ref: "#/components/schemas/Period" }
+        suggestedActions:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string, example: Schedule a 1:1 }
+              url: { type: string, format: uri, example: "https://app.insightful.io/employees/emp_9Kd2Ws" }
         createdAt: { type: string, format: date-time, example: "2026-12-18T07:00:00Z" }
