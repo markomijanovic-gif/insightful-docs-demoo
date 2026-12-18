@@ -557,6 +557,7 @@ components:
     EmployeeStatus:
       type: string
       enum: [invited, active, deactivated]
+      example: active
     Employee:
       type: object
       properties:
