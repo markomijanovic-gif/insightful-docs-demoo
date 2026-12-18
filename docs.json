@@ -149,6 +149,40 @@
             ]
           },
           {
+            "tab": "Employee & Manager API",
+            "icon": "users",
+            "openapi": "api-reference/roles/openapi.yaml",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "api-reference/roles/index"
+                ]
+              },
+              {
+                "group": "Employee API",
+                "pages": [
+                  "GET /me",
+                  "GET /me/time-entries",
+                  "POST /me/time-requests",
+                  "GET /me/productivity",
+                  "GET /me/screenshots"
+                ]
+              },
+              {
+                "group": "Manager API",
+                "pages": [
+                  "GET /manager/team",
+                  "GET /manager/team/productivity",
+                  "GET /manager/time-requests",
+                  "POST /manager/time-requests/{requestId}/approve",
+                  "POST /manager/time-requests/{requestId}/reject",
+                  "GET /manager/alerts"
+                ]
+              }
+            ]
+          },
+          {
             "tab": "E-Commerce API",
             "icon": "cart-shopping",
             "openapi": "api-reference/ecommerce/openapi.json",

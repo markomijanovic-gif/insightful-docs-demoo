@@ -1,0 +1,435 @@
+openapi: 3.1.0
+info:
+  title: Insightful Employee & Manager API
+  version: "1.0.0"
+  description: |
+    Role-scoped endpoints. **Employee** tokens see only the token owner's own data.
+    **Manager** tokens see the teams the manager is assigned to. Mocked specification for a documentation demo.
+servers:
+  - url: https://api.insightful.io/v1
+    description: Production
+  - url: https://sandbox.api.insightful.io/v1
+    description: Sandbox
+tags:
+  - name: Employee API
+    description: Self-service endpoints for the signed-in employee. Requires an employee token.
+  - name: Manager API
+    description: Team oversight endpoints for managers. Requires a manager token.
+
+paths:
+  /me:
+    get:
+      tags: [Employee API]
+      summary: Get my profile
+      description: Returns the profile, team and tracking settings of the employee who owns the token.
+      operationId: getMe
+      security: [{ employeeToken: [] }]
+      responses:
+        "200":
+          description: The current employee.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyProfile" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /me/time-entries:
+    get:
+      tags: [Employee API]
+      summary: List my time entries
+      description: Returns your own tracked and manual time in a date range (max 31 days).
+      operationId: listMyTimeEntries
+      security: [{ employeeToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Your time entries.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/TimeEntry" }
+                  totalSeconds: { type: integer, example: 30240 }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /me/time-requests:
+    post:
+      tags: [Employee API]
+      summary: Request manual time
+      description: |
+        Asks your manager to add offline time (meetings, calls, field work). The entry counts toward
+        your hours only after a manager approves it.
+      operationId: createTimeRequest
+      security: [{ employeeToken: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TimeRequestCreate" }
+      responses:
+        "201":
+          description: The request was submitted and is waiting for approval.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TimeRequest" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /me/productivity:
+    get:
+      tags: [Employee API]
+      summary: Get my productivity
+      description: Your own productivity summary, the same numbers your manager sees, for transparency.
+      operationId: getMyProductivity
+      security: [{ employeeToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Your productivity summary.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProductivityBucket" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /me/screenshots:
+    get:
+      tags: [Employee API]
+      summary: List my screenshots
+      description: Screenshots captured on your devices. Lets employees see exactly what was recorded.
+      operationId: listMyScreenshots
+      security: [{ employeeToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+      responses:
+        "200":
+          description: Your screenshots.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Screenshot" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /manager/team:
+    get:
+      tags: [Manager API]
+      summary: List my team
+      description: Employees on the teams you manage, with live status.
+      operationId: listMyTeam
+      security: [{ managerToken: [] }]
+      parameters:
+        - name: status
+          in: query
+          description: Filter by live status.
+          schema: { type: string, enum: [working, idle, offline] }
+      responses:
+        "200":
+          description: Your team members.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/TeamMember" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /manager/team/productivity:
+    get:
+      tags: [Manager API]
+      summary: Get team productivity
+      description: Productivity per employee on your teams, with the team average for comparison.
+      operationId: getTeamProductivity
+      security: [{ managerToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/From"
+        - $ref: "#/components/parameters/To"
+        - name: teamId
+          in: query
+          description: Limit to one of your teams.
+          schema: { type: string, example: team_8fK2mQ }
+      responses:
+        "200":
+          description: Team productivity.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TeamProductivity" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /manager/time-requests:
+    get:
+      tags: [Manager API]
+      summary: List time requests to approve
+      description: Manual time requests from your team members.
+      operationId: listTimeRequests
+      security: [{ managerToken: [] }]
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [pending, approved, rejected], default: pending }
+      responses:
+        "200":
+          description: Time requests.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/TimeRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /manager/time-requests/{requestId}/approve:
+    post:
+      tags: [Manager API]
+      summary: Approve a time request
+      description: Approves the request and adds the time to the employee's hours. Sends a `time_entry.created` webhook.
+      operationId: approveTimeRequest
+      security: [{ managerToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                comment: { type: string, example: "Approved, thanks for logging the client call." }
+      responses:
+        "200":
+          description: The approved request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TimeRequest" }
+              example:
+                id: treq_2Hd8Kq
+                employeeId: emp_5tR7wX
+                start: "2026-12-17T14:00:00Z"
+                end: "2026-12-17T15:30:00Z"
+                reason: Client workshop at Acme HQ
+                status: approved
+                reviewedBy: emp_2Lm4Np
+                reviewComment: Approved, thanks for logging the client call.
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409":
+          description: The request was already reviewed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+              example:
+                error: { type: conflict, code: already_reviewed, message: This request was already approved. }
+
+  /manager/time-requests/{requestId}/reject:
+    post:
+      tags: [Manager API]
+      summary: Reject a time request
+      operationId: rejectTimeRequest
+      security: [{ managerToken: [] }]
+      parameters:
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [comment]
+              properties:
+                comment: { type: string, description: Shown to the employee., example: This overlaps with tracked time. }
+      responses:
+        "200":
+          description: The rejected request.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TimeRequest" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /manager/alerts:
+    get:
+      tags: [Manager API]
+      summary: List team alerts
+      description: Signals that need a manager's attention, such as sustained overtime or long idle time.
+      operationId: listTeamAlerts
+      security: [{ managerToken: [] }]
+      responses:
+        "200":
+          description: Alerts, newest first.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Alert" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+components:
+  securitySchemes:
+    employeeToken:
+      type: http
+      scheme: bearer
+      description: "Employee token (`ins_emp_...`). Scope: the token owner's own data only."
+    managerToken:
+      type: http
+      scheme: bearer
+      description: "Manager token (`ins_mgr_...`). Scope: employees on the teams this manager is assigned to."
+  parameters:
+    From:
+      name: from
+      in: query
+      required: true
+      description: Start of the range, inclusive (ISO 8601).
+      schema: { type: string, format: date-time, example: "2026-12-14T00:00:00Z" }
+    To:
+      name: to
+      in: query
+      required: true
+      description: End of the range, exclusive (ISO 8601).
+      schema: { type: string, format: date-time, example: "2026-12-19T00:00:00Z" }
+    RequestId:
+      name: requestId
+      in: path
+      required: true
+      schema: { type: string, example: treq_2Hd8Kq }
+  responses:
+    BadRequest:
+      description: The request was invalid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: { type: invalid_request, code: overlaps_tracked_time, message: The requested time overlaps with time already tracked., param: start }
+    Unauthorized:
+      description: The token is missing or invalid.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: { type: authentication_error, code: token_invalid, message: The API token is invalid or revoked. }
+    Forbidden:
+      description: The token does not have the manager role, or the employee is not on your team.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: { type: permission_error, code: manager_role_required, message: This endpoint requires a manager token. }
+    NotFound:
+      description: The resource does not exist.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+          example:
+            error: { type: not_found, code: resource_missing, message: No such time request. }
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            type: { type: string }
+            code: { type: string }
+            message: { type: string }
+            param: { type: string }
+    MyProfile:
+      type: object
+      properties:
+        id: { type: string, example: emp_5tR7wX }
+        name: { type: string, example: Ana Petrović }
+        email: { type: string, format: email, example: ana.petrovic@acme.com }
+        role: { type: string, enum: [employee, manager, admin], example: employee }
+        team: { type: object, properties: { id: { type: string, example: team_8fK2mQ }, name: { type: string, example: Product Design } } }
+        manager: { type: object, properties: { id: { type: string, example: emp_2Lm4Np }, name: { type: string, example: Marko Ilić } } }
+        trackingMode: { type: string, enum: [automatic, manual, project_based], example: automatic }
+        screenshotsPerHour: { type: integer, example: 3, description: Set by your team settings. }
+    TimeEntry:
+      type: object
+      properties:
+        id: { type: string, example: te_4Pz8Lq }
+        projectId: { type: [string, "null"], example: proj_3Hq9Zt }
+        source: { type: string, enum: [agent, manual], example: agent }
+        start: { type: string, format: date-time, example: "2026-12-17T08:58:00Z" }
+        end: { type: string, format: date-time, example: "2026-12-17T12:31:00Z" }
+        durationSeconds: { type: integer, example: 12780 }
+        idleSeconds: { type: integer, example: 640 }
+    TimeRequestCreate:
+      type: object
+      required: [start, end, reason]
+      properties:
+        start: { type: string, format: date-time, example: "2026-12-17T14:00:00Z" }
+        end: { type: string, format: date-time, example: "2026-12-17T15:30:00Z" }
+        projectId: { type: string, example: proj_3Hq9Zt }
+        reason: { type: string, maxLength: 280, example: Client workshop at Acme HQ }
+    TimeRequest:
+      type: object
+      properties:
+        id: { type: string, example: treq_2Hd8Kq }
+        employeeId: { type: string, example: emp_5tR7wX }
+        start: { type: string, format: date-time, example: "2026-12-17T14:00:00Z" }
+        end: { type: string, format: date-time, example: "2026-12-17T15:30:00Z" }
+        reason: { type: string, example: Client workshop at Acme HQ }
+        status: { type: string, enum: [pending, approved, rejected], example: pending }
+        reviewedBy: { type: [string, "null"], example: null }
+        reviewComment: { type: [string, "null"], example: null }
+    ProductivityBucket:
+      type: object
+      properties:
+        productiveSeconds: { type: integer, example: 24120 }
+        unproductiveSeconds: { type: integer, example: 1980 }
+        neutralSeconds: { type: integer, example: 3240 }
+        idleSeconds: { type: integer, example: 1310 }
+        productivityScore: { type: number, example: 0.82 }
+    Screenshot:
+      type: object
+      properties:
+        id: { type: string, example: ss_6Wn3Vb }
+        takenAt: { type: string, format: date-time, example: "2026-12-17T10:14:33Z" }
+        app: { type: string, example: Figma }
+        url: { type: string, format: uri, example: "https://cdn.insightful.io/s/ss_6Wn3Vb.webp" }
+        blurred: { type: boolean, example: false }
+    TeamMember:
+      type: object
+      properties:
+        id: { type: string, example: emp_5tR7wX }
+        name: { type: string, example: Ana Petrović }
+        title: { type: string, example: Senior Product Designer }
+        liveStatus: { type: string, enum: [working, idle, offline], example: working }
+        currentApp: { type: [string, "null"], example: Figma }
+        todaySeconds: { type: integer, example: 16200 }
+    TeamProductivity:
+      type: object
+      properties:
+        teamAverage: { $ref: "#/components/schemas/ProductivityBucket" }
+        employees:
+          type: array
+          items:
+            allOf:
+              - type: object
+                properties:
+                  employeeId: { type: string, example: emp_5tR7wX }
+                  name: { type: string, example: Ana Petrović }
+              - $ref: "#/components/schemas/ProductivityBucket"
+    Alert:
+      type: object
+      properties:
+        id: { type: string, example: alr_7Qp3Zx }
+        type: { type: string, enum: [overtime, long_idle, low_productivity, late_start], example: overtime }
+        employeeId: { type: string, example: emp_9Kd2Ws }
+        message: { type: string, example: "Worked 52 h this week, 12 h above the team norm." }
+        createdAt: { type: string, format: date-time, example: "2026-12-18T07:00:00Z" }

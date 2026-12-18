@@ -1,0 +1,64 @@
+---
+title: "Employee & Manager API"
+description: "Two role-scoped APIs: self-service for employees and team oversight for managers."
+---
+
+The same platform, two audiences. Every token has a **role**, and the role decides which endpoints it can call and whose data it sees.
+
+<CardGroup cols={2}>
+  <Card title="Employee API" icon="user">
+    For employee-facing apps and portals. An employee token sees **only its owner's data**: profile, hours, productivity and screenshots, plus requesting manual time.
+  </Card>
+  <Card title="Manager API" icon="user-tie">
+    For manager dashboards and HR tools. A manager token sees **the teams the manager runs**: live status, team productivity, alerts, and approving time requests.
+  </Card>
+</CardGroup>
+
+## Access by role
+
+| Capability | Employee token | Manager token |
+| --- | :---: | :---: |
+| Own profile, hours and productivity | ✅ | ✅ |
+| Own screenshots | ✅ | ✅ |
+| Request manual time | ✅ | ✅ |
+| Team members and live status | ❌ | ✅ |
+| Team productivity and averages | ❌ | ✅ |
+| Approve or reject time requests | ❌ | ✅ |
+| Team alerts (overtime, long idle) | ❌ | ✅ |
+
+<Info>Calling a Manager API endpoint with an employee token returns `403 manager_role_required`.</Info>
+
+## Tokens
+
+<Tabs>
+  <Tab title="Employee">
+    ```bash
+    curl https://api.insightful.io/v1/me \
+      -H "Authorization: Bearer ins_emp_7f3a..."
+    ```
+  </Tab>
+  <Tab title="Manager">
+    ```bash
+    curl https://api.insightful.io/v1/manager/team \
+      -H "Authorization: Bearer ins_mgr_c91d..."
+    ```
+  </Tab>
+</Tabs>
+
+## Example flow: manual time approval
+
+```mermaid
+sequenceDiagram
+  participant E as Employee app
+  participant API as Insightful API
+  participant M as Manager dashboard
+  E->>API: POST /me/time-requests (1.5 h client workshop)
+  API-->>E: 201 status: pending
+  M->>API: GET /manager/time-requests?status=pending
+  API-->>M: 1 pending request
+  M->>API: POST /manager/time-requests/{id}/approve
+  API-->>M: 200 status: approved
+  API-)E: webhook time_entry.created
+```
+
+<Note>Mocked endpoints for a documentation demo.</Note>
