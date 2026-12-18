@@ -161,3 +161,13 @@ a.card:hover, [class*="card"][href]:hover { border-color: rgba(107,88,253,.55) !
 .ins-bento .ins-dark .ins-ico { margin: 0; grid-row: span 3; width: 52px; height: 52px; }
 .ins-bento .ins-dark .ins-chips { grid-column: 3; grid-row: 1 / span 3; margin: 0; max-width: 260px; justify-content: flex-end; }
 @media (max-width: 1000px) { .ins-bento .ins-dark { display: block; } .ins-bento .ins-dark .ins-ico { margin-bottom: 18px; } .ins-bento .ins-dark .ins-chips { margin-top: 18px; justify-content: flex-start; max-width: none; } }
+
+/* Click-to-jump from code examples to field docs */
+pre .line.ins-jump { cursor: pointer; border-radius: 4px; transition: background .15s; }
+pre .line.ins-jump:hover { background: rgba(139,124,255,.22); box-shadow: inset 2px 0 0 #8B7CFF; }
+.ins-flash { position: relative; animation: ins-flash 2.2s ease-out; border-radius: 12px; }
+@keyframes ins-flash {
+  0% { background: rgba(107,88,253,.20); box-shadow: 0 0 0 6px rgba(107,88,253,.20); }
+  70% { background: rgba(107,88,253,.08); box-shadow: 0 0 0 6px rgba(107,88,253,.06); }
+  100% { background: transparent; box-shadow: 0 0 0 6px rgba(107,88,253,0); }
+}
