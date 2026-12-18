@@ -5,93 +5,140 @@ mode: "custom"
 ---
 
 <div className="ins-landing">
+  <div className="ins-glow" aria-hidden="true"></div>
+  <div className="ins-gridbg" aria-hidden="true"></div>
 
   <div className="ins-hero">
     <div>
-      <span className="ins-eyebrow">Insightful Developer Platform</span>
-      <h1>Build on the data that shows how work actually happens</h1>
-      <p className="ins-lead">The Insightful API gives you employees, tracked time, app activity and productivity insights, ready for your HRIS, BI stack, payroll or AI agents.</p>
+      <a className="ins-pill" href="/changelog">
+        <span className="ins-pill-tag">New</span>
+        <span>API v2 beta: AI-powered Insights</span>
+        <span className="ins-pill-arrow">→</span>
+      </a>
+      <h1>Build on the data that shows <span className="ins-grad">how work actually happens</span></h1>
+      <p className="ins-lead">One API for employees, tracked time, app activity and productivity. Plug Insightful into your HRIS, BI stack, payroll or AI agents in minutes.</p>
       <div className="ins-cta">
-        <a className="ins-btn ins-btn-primary" href="/quickstart">Start building →</a>
-        <a className="ins-btn ins-btn-ghost" href="/api-reference/introduction">Explore the API</a>
+        <a className="ins-btn ins-btn-primary" href="/quickstart">Start building <Icon icon="arrow-right" size={14} color="#fff" /></a>
+        <a className="ins-btn ins-btn-ghost" href="/api-reference/introduction"><Icon icon="code" size={14} /> API reference</a>
       </div>
-      <div className="ins-logos">
-        <span>⭐ <b>4.7</b> on G2</span>
-        <span><b>REST</b> + Webhooks</span>
-        <span><b>MCP</b> ready</span>
-        <span><b>SOC 2</b> Type II</span>
+      <div className="ins-status">
+        <span className="ins-dot"></span> All systems operational
+        <span className="ins-sep">·</span> v1 stable
+        <span className="ins-sep">·</span> v2 beta
       </div>
     </div>
-    <div className="ins-code">
-      <div className="ins-dots"><i></i><i></i><i></i></div>
-      <div><span className="c"># Weekly productivity for a team</span></div>
-      <div><span className="k">curl</span> -G api.insightful.io/v1/productivity/summary &#92;</div>
-      <div>&nbsp;&nbsp;-d <span className="s">teamId=team_8fK2mQ</span> -d <span className="s">groupBy=week</span> &#92;</div>
-      <div>&nbsp;&nbsp;-H <span className="s">"Authorization: Bearer $TOKEN"</span></div>
-      <br />
-      <div>{"{"}</div>
-      <div>&nbsp;&nbsp;<span className="s">"totals"</span>: {"{"}</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"productiveSeconds"</span>: <span className="n">24120</span>,</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"idleSeconds"</span>: <span className="n">1310</span>,</div>
-      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span className="s">"productivityScore"</span>: <span className="n">0.82</span></div>
-      <div>&nbsp;&nbsp;{"}"}</div>
-      <div>{"}"}</div>
+
+    <div className="ins-codewrap">
+      <CodeGroup>
+      ```bash cURL
+      curl -G https://api.insightful.io/v1/productivity/summary \
+        -d teamId=team_8fK2mQ \
+        -d groupBy=week \
+        -H "Authorization: Bearer $INSIGHTFUL_TOKEN"
+      ```
+
+      ```python Python
+      import os, insightful
+
+      client = insightful.Client(token=os.environ["INSIGHTFUL_TOKEN"])
+      summary = client.productivity.summary(
+          team_id="team_8fK2mQ", group_by="week"
+      )
+      print(f"{summary.totals.productivity_score:.0%} productive")
+      ```
+
+      ```javascript Node.js
+      import Insightful from "@insightful/node";
+
+      const client = new Insightful(process.env.INSIGHTFUL_TOKEN);
+      const summary = await client.productivity.summary({
+        teamId: "team_8fK2mQ",
+        groupBy: "week",
+      });
+      ```
+
+      ```json Response
+      {
+        "totals": {
+          "productiveSeconds": 24120,
+          "idleSeconds": 1310,
+          "productivityScore": 0.82
+        }
+      }
+      ```
+      </CodeGroup>
     </div>
+  </div>
+
+  <div className="ins-stats">
+    <div><b>99.99%</b><span>API uptime, last 90 days</span></div>
+    <div><b>&lt;120 ms</b><span>p95 response time</span></div>
+    <div><b>30+</b><span>REST endpoints</span></div>
+    <div><b>5</b><span>real-time webhook events</span></div>
   </div>
 
   <div className="ins-section">
     <span className="ins-eyebrow">Work Intelligence API</span>
-    <h2>One API for every layer of work data</h2>
+    <h2>Every layer of work data, one consistent API</h2>
     <p>The same three pillars as the Insightful platform, available programmatically.</p>
-    <div className="ins-pillars">
-      <a className="ins-pillar" href="/api-reference/introduction">
-        <div className="ins-ico blue">📊</div>
-        <h3>Workforce Analytics</h3><small>Where time goes</small>
-        <p>Tracked time, idle time, app and website usage for every employee and team.</p>
+    <div className="ins-bento">
+      <a className="ins-card ins-span2" href="/api-reference/introduction">
+        <div className="ins-ico blue"><Icon icon="chart-column" size={18} color="#3B6EF5" /></div>
+        <h3>Workforce Analytics</h3>
+        <small>Where time goes</small>
+        <p>Tracked time, idle time, app and website usage for every employee and team, with cursor pagination and 31-day ranges.</p>
+        <div className="ins-bars" aria-hidden="true"><i style={{height:"38%"}}></i><i style={{height:"62%"}}></i><i style={{height:"48%"}}></i><i style={{height:"84%"}}></i><i style={{height:"70%"}}></i><i style={{height:"92%"}}></i><i style={{height:"66%"}}></i></div>
         <span className="ins-more">Time & activity endpoints →</span>
       </a>
-      <a className="ins-pillar" href="/v2/index">
-        <div className="ins-ico pink">👥</div>
-        <h3>People Intelligence</h3><small>How people work</small>
-        <p>Productivity scores, focus time and burnout-risk signals, powered by Insights v2.</p>
+      <a className="ins-card" href="/v2/index">
+        <div className="ins-ico pink"><Icon icon="user-group" size={18} color="#E0457B" /></div>
+        <h3>People Intelligence</h3>
+        <small>How people work</small>
+        <p>Productivity scores, focus time and burnout-risk signals.</p>
         <span className="ins-more">Insights API (beta) →</span>
       </a>
-      <a className="ins-pillar" href="/guides/webhooks">
-        <div className="ins-ico amber">🔀</div>
-        <h3>Process Intelligence</h3><small>How work flows</small>
-        <p>Real-time events for clock-ins, new time entries and daily reports to automate your workflows.</p>
+      <a className="ins-card" href="/guides/webhooks">
+        <div className="ins-ico amber"><Icon icon="diagram-project" size={18} color="#E08A1E" /></div>
+        <h3>Process Intelligence</h3>
+        <small>How work flows</small>
+        <p>Real-time events to automate your workflows.</p>
         <span className="ins-more">Webhooks guide →</span>
+      </a>
+      <a className="ins-card ins-span2 ins-dark" href="/guides/ai-agents">
+        <div className="ins-ico violet"><Icon icon="sparkles" size={18} color="#fff" /></div>
+        <h3>AI-native documentation</h3>
+        <small>Built for agents as much as people</small>
+        <p>Connect Claude, Cursor or ChatGPT through MCP, export any page as Markdown, or ask the built-in assistant for a cited answer.</p>
+        <div className="ins-chips"><span>MCP server</span><span>llms.txt</span><span>Ask AI</span><span>Open in Claude</span></div>
       </a>
     </div>
   </div>
 
   <div className="ins-section">
     <span className="ins-eyebrow">Get started</span>
-    <h2>Popular starting points</h2>
-    <p>From first request to production integration.</p>
-    <div className="ins-grid">
-      <a className="ins-tile" href="/quickstart"><span className="m">5 MIN</span><h4>Quickstart</h4><span className="d">Create a token and make your first call.</span></a>
-      <a className="ins-tile" href="/authentication"><span className="m">AUTH</span><h4>Authentication</h4><span className="d">Bearer tokens, scopes and rotation.</span></a>
-      <a className="ins-tile" href="/guides/productivity-report"><span className="m">GUIDE</span><h4>Weekly report</h4><span className="d">Email each team lead a productivity summary.</span></a>
-      <a className="ins-tile" href="/changelog"><span className="m">NEW</span><h4>Changelog</h4><span className="d">v2 beta adds AI-powered Insights.</span></a>
+    <h2>From first request to production</h2>
+    <p>Follow the path most teams take.</p>
+    <div className="ins-steps">
+      <a href="/quickstart"><em>01</em><h4>Make your first call</h4><span>Create a token and list employees in five minutes.</span></a>
+      <a href="/authentication"><em>02</em><h4>Secure your integration</h4><span>Scopes, sandbox tokens and rotation.</span></a>
+      <a href="/guides/productivity-report"><em>03</em><h4>Ship a real use case</h4><span>Email every team lead a weekly productivity report.</span></a>
+      <a href="/guides/webhooks"><em>04</em><h4>Go real-time</h4><span>React to clock-ins and new time entries.</span></a>
     </div>
   </div>
 
   <div className="ins-band">
     <div>
-      <span className="ins-eyebrow">AI-native docs</span>
-      <h2>Your AI agent already speaks Insightful</h2>
-      <p>Connect Claude, Cursor or ChatGPT to these docs through MCP, or ask the built-in assistant anything about the API.</p>
-      <div className="ins-cta" style={{marginTop: "24px"}}>
-        <a className="ins-btn ins-btn-primary" href="/guides/ai-agents">Build with AI agents →</a>
-      </div>
+      <span className="ins-eyebrow ins-eyebrow-light">Explore</span>
+      <h2>Try every endpoint right in the browser</h2>
+      <p>Each reference page has an interactive playground, typed request and response schemas, and code samples in six languages.</p>
     </div>
-    <ul>
-      <li><b>MCP</b> server for every page</li>
-      <li><b>llms.txt</b> and Markdown export</li>
-      <li><b>Ask AI</b> assistant with cited answers</li>
-      <li><b>Open in</b> Claude, ChatGPT and Cursor</li>
-    </ul>
+    <div className="ins-cta">
+      <a className="ins-btn ins-btn-white" href="/api-reference/introduction">Open API reference →</a>
+      <a className="ins-btn ins-btn-outline" href="/api-reference/ecommerce/index">E-Commerce API</a>
+    </div>
   </div>
 
+  <div className="ins-foot">
+    <span>Demo documentation built on Mintlify. All endpoints and data are mocked.</span>
+  </div>
 </div>
