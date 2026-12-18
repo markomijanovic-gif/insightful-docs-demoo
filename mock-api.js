@@ -102,7 +102,7 @@
     else if (rt.op === "getOrderById") {
       var id = hit.params.orderId;
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-        return { status: 404, body: errBody(rt, "404", { code: "NOT_FOUND", message: "Porudžbina ne postoji." }) };
+        return { status: 404, body: { code: "NOT_FOUND", message: "Porudžbina sa identifikatorom " + id + " ne postoji.", details: [{ field: "orderId", issue: "not_found" }] } };
       }
       body.id = id;
       var q = String(req.url).split("?")[1] || "";
