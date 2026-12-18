@@ -83,7 +83,7 @@
       }
     }
 
-    var input = req.data;
+    var input = req.body !== undefined ? req.body : req.data;
     if (typeof input === "string") { try { input = JSON.parse(input); } catch (e) { input = null; } }
     if (rt.required.length) {
       var missing = rt.required.filter(function (k) { return !input || input[k] === undefined || input[k] === "" || (Array.isArray(input[k]) && !input[k].length); });
