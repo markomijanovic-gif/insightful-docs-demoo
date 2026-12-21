@@ -1,7 +1,8 @@
 /*
  * Click a key in a JSON example on an API reference page to jump to that field's description.
  * Mintlify gives every documented field an id such as "response-data-items-team-id",
- * "body-employee-id" or "parameter-team-id". This script works out the JSON path of each key,
+ * "body-employee-id" or "parameter-team-id". On object pages (MDX <ResponseField>) the ids
+ * look like "param-team-id" instead. This script works out the JSON path of each key,
  * turns the key into a link, and scrolls to the matching field when it is clicked.
  */
 (function () {
@@ -29,6 +30,10 @@
       el = document.querySelector('[id^="' + id + '-"]');
       if (el) return el;
     }
+    // Object pages written in MDX give each <ResponseField> an id such as "param-team-id",
+    // using the field name alone, so nested fields are told apart by their parent fields.
+    var el2 = findParam(path);
+    if (el2) return el2;
     // Fall back to the last key alone, for examples that do not mirror the schema exactly.
     var last = kebab(path[path.length - 1]);
     var any = document.querySelectorAll('[id$="-' + last + '"]');
@@ -38,10 +43,34 @@
     return null;
   }
 
+  function paramParents(el) {
+    var names = [];
+    var box = el.closest('.field');
+    var up = box && box.parentElement ? box.parentElement.closest('.field') : null;
+    while (up) {
+      var head = up.querySelector(':scope > [id^="param-"]');
+      if (head) names.unshift(head.id.slice(6));
+      up = up.parentElement ? up.parentElement.closest('.field') : null;
+    }
+    return names.join('/');
+  }
+
+  function findParam(path) {
+    var keys = path.filter(function (p) { return p !== 'items'; }).map(kebab);
+    var leaf = keys[keys.length - 1];
+    var all = document.querySelectorAll('[id="param-' + leaf + '"]');
+    if (!all.length) return null;
+    var want = keys.slice(0, -1).join('/');
+    for (var i = 0; i < all.length; i++) {
+      if (paramParents(all[i]) === want) return all[i];
+    }
+    return all.length === 1 ? all[0] : null;
+  }
+
   function jump(path, prefixes) {
     var el = findField(path, prefixes);
     if (!el) return false;
-    var box = el.closest('.primitive-param-field') || el;
+    var box = el.closest('.primitive-param-field') || el.closest('.field') || el;
     // Open any collapsed parent sections first.
     var details = box.closest('details');
     while (details) {
@@ -127,7 +156,7 @@
   }
 
   function scan() {
-    if (!document.querySelector('.primitive-param-field, [id^="response-"], [id^="body-"]')) return;
+    if (!document.querySelector('.primitive-param-field, [id^="response-"], [id^="body-"], [id^="param-"]')) return;
     document.querySelectorAll('pre').forEach(linkify);
   }
 
