@@ -852,13 +852,16 @@ html.ins-text-mode:not(#ins-x) #content-area header p,
 html.ins-text-mode:not(#ins-x) #content-area .text-lg { color: var(--az-text) !important; }
 
 /* Links and the current page are blue, everything else stays dark. */
-html.ins-text-mode:not(#ins-x) #content-area a,
-html.ins-text-mode:not(#ins-x) #content-area a *,
+html.ins-text-mode:not(#ins-x) #content-area a:not(:has(h1, h2, h3, h4, p, div)),
+html.ins-text-mode:not(#ins-x) #content-area a:not(:has(h1, h2, h3, h4, p, div)) *,
 html.ins-text-mode:not(#ins-x) .ins-key,
 html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a,
 html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a *:not(.method-nav-pill *) { color: var(--az-link) !important; }
 html.ins-text-mode:not(#ins-x) #content-area a { text-decoration: none !important; }
 html.ins-text-mode:not(#ins-x) #content-area a:hover { text-decoration: underline !important; }
+/* Cards are links that hold whole blocks: dark title, grey text, like the rest of the page. */
+html.ins-text-mode:not(#ins-x) #content-area a:has(h1, h2, h3, h4, p, div) :is(h1, h2, h3, h4) { color: var(--az-text) !important; }
+html.ins-text-mode:not(#ins-x) #content-area a:has(h1, h2, h3, h4, p, div):hover :is(h1, h2, h3, h4) { color: var(--az-link) !important; }
 html.ins-text-mode:not(#ins-x) .ins-key { text-decoration: underline dotted !important; }
 html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a { font-weight: 600 !important; }
 html.ins-text-mode:not(#ins-x) #navigation-items a,
