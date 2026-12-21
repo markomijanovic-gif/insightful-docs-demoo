@@ -52,251 +52,221 @@
         "product": "Manager API",
         "description": "For admins and managers",
         "icon": "user-tie",
-        "versions": [
+        "tabs": [
           {
-            "version": "v1",
-            "default": true,
-            "tabs": [
+            "tab": "Get started",
+            "groups": [
               {
-                "tab": "Get started",
-                "groups": [
-                  {
-                    "group": "Get started",
-                    "pages": [
-                      "index",
-                      "quickstart",
-                      "authentication",
-                      "development"
-                    ]
-                  },
-                  {
-                    "group": "Build your integration",
-                    "pages": [
-                      {
-                        "group": "Core concepts",
-                        "pages": [
-                          "concepts/data-model",
-                          "concepts/pagination",
-                          "concepts/errors",
-                          "concepts/rate-limits"
-                        ]
-                      },
-                      {
-                        "group": "Reporting",
-                        "pages": [
-                          "guides/productivity-report"
-                        ]
-                      },
-                      {
-                        "group": "Real-time events",
-                        "pages": [
-                          "guides/webhooks"
-                        ]
-                      },
-                      {
-                        "group": "AI and agents",
-                        "pages": [
-                          "guides/ai-agents"
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "group": "API v2 (beta)",
-                    "pages": [
-                      {
-                        "group": "Insights",
-                        "pages": [
-                          "v2/index",
-                          "v2/migration"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "API reference",
-                "openapi": "api-reference/manager/v1/openapi.yaml",
-                "groups": [
-                  {
-                    "group": "Overview",
-                    "pages": [
-                      "api-reference/manager/introduction"
-                    ]
-                  },
-                  {
-                    "group": "Core resources",
-                    "pages": [
-                      {
-                        "group": "Employees",
-                        "pages": [
-                          "api-reference/manager/objects/employee",
-                          "GET /employees",
-                          "POST /employees",
-                          "GET /employees/{employeeId}",
-                          "PATCH /employees/{employeeId}",
-                          "DELETE /employees/{employeeId}",
-                          "GET /employees/{employeeId}/timeline"
-                        ]
-                      },
-                      {
-                        "group": "Teams",
-                        "pages": [
-                          "api-reference/manager/objects/team",
-                          "GET /teams",
-                          "POST /teams",
-                          "GET /teams/{teamId}",
-                          "PATCH /teams/{teamId}",
-                          "POST /teams/{teamId}/members"
-                        ]
-                      },
-                      {
-                        "group": "Projects",
-                        "pages": [
-                          "api-reference/manager/objects/project",
-                          "GET /projects",
-                          "POST /projects",
-                          "GET /projects/{projectId}/tasks",
-                          "POST /projects/{projectId}/tasks"
-                        ]
-                      },
-                      {
-                        "group": "Time tracking",
-                        "pages": [
-                          "api-reference/manager/objects/timeentry",
-                          "GET /time-entries",
-                          "POST /time-entries",
-                          "POST /time-entries/{timeEntryId}/approve",
-                          "POST /time-entries/{timeEntryId}/reject"
-                        ]
-                      },
-                      {
-                        "group": "Activity",
-                        "pages": [
-                          "api-reference/manager/objects/appusage",
-                          "GET /activity/apps"
-                        ]
-                      },
-                      {
-                        "group": "Attendance",
-                        "pages": [
-                          "api-reference/manager/objects/attendanceday",
-                          "GET /attendance"
-                        ]
-                      },
-                      {
-                        "group": "Productivity",
-                        "pages": [
-                          "api-reference/manager/objects/productivitysummary",
-                          "GET /productivity/summary"
-                        ]
-                      },
-                      {
-                        "group": "Screenshots",
-                        "pages": [
-                          "api-reference/manager/objects/screenshot",
-                          "GET /screenshots",
-                          "DELETE /screenshots/{screenshotId}"
-                        ]
-                      },
-                      {
-                        "group": "Webhooks",
-                        "pages": [
-                          "api-reference/manager/objects/webhook",
-                          "GET /webhooks",
-                          "POST /webhooks",
-                          "DELETE /webhooks/{webhookId}",
-                          "WEBHOOK employee.clocked_in"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "E-Commerce API",
-                "openapi": "api-reference/ecommerce/openapi.json",
-                "groups": [
-                  {
-                    "group": "Pregled",
-                    "pages": [
-                      "api-reference/ecommerce/index"
-                    ]
-                  },
-                  {
-                    "group": "Porudžbine",
-                    "pages": [
-                      "POST /orders",
-                      "GET /orders/{orderId}"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "RLHF References",
-                "groups": [
-                  {
-                    "group": "RLHF References",
-                    "pages": [
-                      "rlhf/overview",
-                      "rlhf/annotator-productivity",
-                      "rlhf/data-integrity",
-                      "rlhf/client-billing",
-                      "rlhf/reference-architecture"
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "Changelog",
+                "group": "Get started",
                 "pages": [
-                  "changelog"
+                  "index",
+                  "quickstart",
+                  "authentication",
+                  "development"
+                ]
+              },
+              {
+                "group": "Build your integration",
+                "pages": [
+                  {
+                    "group": "Core concepts",
+                    "pages": [
+                      "concepts/data-model",
+                      "concepts/pagination",
+                      "concepts/errors",
+                      "concepts/rate-limits"
+                    ]
+                  },
+                  {
+                    "group": "Reporting",
+                    "pages": [
+                      "guides/productivity-report"
+                    ]
+                  },
+                  {
+                    "group": "Real-time events",
+                    "pages": [
+                      "guides/webhooks"
+                    ]
+                  },
+                  {
+                    "group": "AI and agents",
+                    "pages": [
+                      "guides/ai-agents"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "API v2 (beta)",
+                "pages": [
+                  {
+                    "group": "Insights",
+                    "pages": [
+                      "v2/index",
+                      "v2/migration"
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
-            "version": "v2 (beta)",
-            "tag": "Beta",
-            "tabs": [
+            "tab": "API reference",
+            "openapi": "api-reference/manager/openapi.yaml",
+            "groups": [
               {
-                "tab": "Get started",
-                "groups": [
-                  {
-                    "group": "What's new in v2",
-                    "pages": [
-                      {
-                        "group": "Insights",
-                        "pages": [
-                          "v2/index",
-                          "v2/migration"
-                        ]
-                      }
-                    ]
-                  }
+                "group": "Overview",
+                "pages": [
+                  "api-reference/manager/introduction"
                 ]
               },
               {
-                "tab": "API reference",
-                "openapi": "api-reference/v2/openapi.yaml",
-                "groups": [
+                "group": "Core resources",
+                "pages": [
                   {
-                    "group": "Core resources",
+                    "group": "Employees",
                     "pages": [
-                      {
-                        "group": "Insights",
-                        "pages": [
-                          "api-reference/manager-v2/objects/insight",
-                          "GET /insights",
-                          "GET /insights/burnout-risk",
-                          "POST /insights/ask"
-                        ]
-                      }
+                      "api-reference/manager/objects/employee",
+                      "GET /v1/employees",
+                      "POST /v1/employees",
+                      "GET /v1/employees/{employeeId}",
+                      "PATCH /v1/employees/{employeeId}",
+                      "DELETE /v1/employees/{employeeId}",
+                      "GET /v1/employees/{employeeId}/timeline"
+                    ]
+                  },
+                  {
+                    "group": "Teams",
+                    "pages": [
+                      "api-reference/manager/objects/team",
+                      "GET /v1/teams",
+                      "POST /v1/teams",
+                      "GET /v1/teams/{teamId}",
+                      "PATCH /v1/teams/{teamId}",
+                      "POST /v1/teams/{teamId}/members"
+                    ]
+                  },
+                  {
+                    "group": "Projects",
+                    "pages": [
+                      "api-reference/manager/objects/project",
+                      "GET /v1/projects",
+                      "POST /v1/projects",
+                      "GET /v1/projects/{projectId}/tasks",
+                      "POST /v1/projects/{projectId}/tasks"
+                    ]
+                  },
+                  {
+                    "group": "Time tracking",
+                    "pages": [
+                      "api-reference/manager/objects/timeentry",
+                      "GET /v1/time-entries",
+                      "POST /v1/time-entries",
+                      "POST /v1/time-entries/{timeEntryId}/approve",
+                      "POST /v1/time-entries/{timeEntryId}/reject"
+                    ]
+                  },
+                  {
+                    "group": "Activity",
+                    "pages": [
+                      "api-reference/manager/objects/appusage",
+                      "GET /v1/activity/apps"
+                    ]
+                  },
+                  {
+                    "group": "Attendance",
+                    "pages": [
+                      "api-reference/manager/objects/attendanceday",
+                      "GET /v1/attendance"
+                    ]
+                  },
+                  {
+                    "group": "Productivity",
+                    "pages": [
+                      "api-reference/manager/objects/productivitysummary",
+                      "GET /v1/productivity/summary"
+                    ]
+                  },
+                  {
+                    "group": "Screenshots",
+                    "pages": [
+                      "api-reference/manager/objects/screenshot",
+                      "GET /v1/screenshots",
+                      "DELETE /v1/screenshots/{screenshotId}"
+                    ]
+                  },
+                  {
+                    "group": "Webhooks",
+                    "pages": [
+                      "api-reference/manager/objects/webhook",
+                      "GET /v1/webhooks",
+                      "POST /v1/webhooks",
+                      "DELETE /v1/webhooks/{webhookId}",
+                      "WEBHOOK employee.clocked_in"
+                    ]
+                  },
+                  {
+                    "group": "Insights",
+                    "pages": [
+                      "api-reference/manager-v2/objects/insight",
+                      "GET /v2/insights",
+                      "GET /v2/insights/burnout-risk",
+                      "POST /v2/insights/ask"
                     ]
                   }
                 ]
               }
+            ]
+          },
+          {
+            "tab": "E-Commerce API",
+            "openapi": "api-reference/ecommerce/openapi.json",
+            "groups": [
+              {
+                "group": "Pregled",
+                "pages": [
+                  "api-reference/ecommerce/index"
+                ]
+              },
+              {
+                "group": "Porudžbine",
+                "pages": [
+                  "POST /orders",
+                  "GET /orders/{orderId}"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "RLHF References",
+            "groups": [
+              {
+                "group": "RLHF References",
+                "pages": [
+                  "rlhf/overview",
+                  "rlhf/annotator-productivity",
+                  "rlhf/data-integrity",
+                  "rlhf/client-billing",
+                  "rlhf/reference-architecture"
+                ]
+              },
+              {
+                "group": "Routes by company",
+                "pages": [
+                  "rlhf/companies/index",
+                  "rlhf/companies/northwind-labeling",
+                  "rlhf/companies/helix-data",
+                  "rlhf/companies/tessera-ai",
+                  "rlhf/companies/lumen-annotations"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "pages": [
+              "changelog"
             ]
           }
         ]
@@ -305,99 +275,93 @@
         "product": "Employee API",
         "description": "For employees, own data only",
         "icon": "user",
-        "versions": [
+        "tabs": [
           {
-            "version": "v1",
-            "default": true,
-            "tabs": [
+            "tab": "Get started",
+            "groups": [
               {
-                "tab": "Get started",
-                "groups": [
-                  {
-                    "group": "Get started",
-                    "pages": [
-                      "api-reference/employee/introduction",
-                      "quickstart",
-                      "authentication"
-                    ]
-                  },
-                  {
-                    "group": "Build your integration",
-                    "pages": [
-                      {
-                        "group": "Core concepts",
-                        "pages": [
-                          "concepts/data-model",
-                          "concepts/pagination",
-                          "concepts/errors",
-                          "concepts/rate-limits"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "API reference",
-                "openapi": "api-reference/employee/v1/openapi.yaml",
-                "groups": [
-                  {
-                    "group": "Overview",
-                    "pages": [
-                      "api-reference/employee/introduction"
-                    ]
-                  },
-                  {
-                    "group": "Core resources",
-                    "pages": [
-                      {
-                        "group": "Profile",
-                        "pages": [
-                          "api-reference/employee/objects/profile",
-                          "GET /profile",
-                          "PATCH /profile"
-                        ]
-                      },
-                      {
-                        "group": "My time",
-                        "pages": [
-                          "api-reference/employee/objects/mytimeentry",
-                          "GET /time-entries",
-                          "POST /time-entries"
-                        ]
-                      },
-                      {
-                        "group": "Time off",
-                        "pages": [
-                          "api-reference/employee/objects/timeoffrequest",
-                          "GET /time-off",
-                          "POST /time-off"
-                        ]
-                      },
-                      {
-                        "group": "My work",
-                        "pages": [
-                          "api-reference/employee/objects/assignedtask",
-                          "GET /tasks"
-                        ]
-                      },
-                      {
-                        "group": "My productivity",
-                        "pages": [
-                          "api-reference/employee/objects/myproductivity",
-                          "GET /productivity"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "tab": "Changelog",
+                "group": "Get started",
                 "pages": [
-                  "changelog"
+                  "api-reference/employee/introduction",
+                  "quickstart",
+                  "authentication"
+                ]
+              },
+              {
+                "group": "Build your integration",
+                "pages": [
+                  {
+                    "group": "Core concepts",
+                    "pages": [
+                      "concepts/data-model",
+                      "concepts/pagination",
+                      "concepts/errors",
+                      "concepts/rate-limits"
+                    ]
+                  }
                 ]
               }
+            ]
+          },
+          {
+            "tab": "API reference",
+            "openapi": "api-reference/employee/openapi.yaml",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "api-reference/employee/introduction"
+                ]
+              },
+              {
+                "group": "Core resources",
+                "pages": [
+                  {
+                    "group": "Profile",
+                    "pages": [
+                      "api-reference/employee/objects/profile",
+                      "GET /v1/me/profile",
+                      "PATCH /v1/me/profile"
+                    ]
+                  },
+                  {
+                    "group": "My time",
+                    "pages": [
+                      "api-reference/employee/objects/mytimeentry",
+                      "GET /v1/me/time-entries",
+                      "POST /v1/me/time-entries"
+                    ]
+                  },
+                  {
+                    "group": "Time off",
+                    "pages": [
+                      "api-reference/employee/objects/timeoffrequest",
+                      "GET /v1/me/time-off",
+                      "POST /v1/me/time-off"
+                    ]
+                  },
+                  {
+                    "group": "My work",
+                    "pages": [
+                      "api-reference/employee/objects/assignedtask",
+                      "GET /v1/me/tasks"
+                    ]
+                  },
+                  {
+                    "group": "My productivity",
+                    "pages": [
+                      "api-reference/employee/objects/myproductivity",
+                      "GET /v1/me/productivity"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Changelog",
+            "pages": [
+              "changelog"
             ]
           }
         ]

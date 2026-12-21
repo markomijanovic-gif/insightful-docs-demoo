@@ -5,9 +5,9 @@ info:
   description: For employees. Each token sees only its owner's own data, with fewer fields than the Manager API. Mocked specification
     for a documentation demo.
 servers:
-- url: https://api.insightful.io/v1/me
+- url: https://api.insightful.io
   description: Production
-- url: https://sandbox.api.insightful.io/v1/me
+- url: https://sandbox.api.insightful.io
   description: Sandbox
 security:
 - bearerAuth: []
@@ -23,7 +23,7 @@ tags:
 - name: My productivity
   description: Your own productivity and app usage. Managers' notes and scores of others are never included.
 paths:
-  /profile:
+  /v1/me/profile:
     get:
       tags:
       - Profile
@@ -60,7 +60,7 @@ paths:
                 $ref: '#/components/schemas/Profile'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /time-entries:
+  /v1/me/time-entries:
     get:
       tags:
       - My time
@@ -109,7 +109,7 @@ paths:
                 $ref: '#/components/schemas/MyTimeEntry'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /time-off:
+  /v1/me/time-off:
     get:
       tags:
       - Time off
@@ -149,7 +149,7 @@ paths:
                 $ref: '#/components/schemas/TimeOffRequest'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /tasks:
+  /v1/me/tasks:
     get:
       tags:
       - My work
@@ -178,7 +178,7 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/AssignedTask'
-  /productivity:
+  /v1/me/productivity:
     get:
       tags:
       - My productivity

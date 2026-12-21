@@ -1,0 +1,30 @@
+---
+title: "Tessera AI"
+description: "Red-teaming and safety evaluation. 6 routes."
+---
+
+<Note>Mocked customer for a demo. Company name, numbers and usage are made up.</Note>
+
+Runs adversarial testing for frontier labs under strict data rules. Screenshots are deleted after each audit window closes.
+
+| | |
+| --- | --- |
+| **Work type** | Red-teaming and safety evaluation |
+| **Workforce** | 60 specialists, US only |
+| **APIs used** | Manager API |
+| **Routes** | 6 (5 on v1, 1 on v2) |
+
+## Routes
+
+| Method | Route | What they use it for | How often |
+| --- | --- | --- | --- |
+| `GET` | `/v1/employees/{employeeId}/timeline` | Reconstruct a red-teaming session minute by minute | Per incident |
+| `GET` | `/v1/attendance` | Prove shift coverage to the client | Weekly |
+| `GET` | `/v1/screenshots` | Collect session evidence | Per session |
+| `DELETE` | `/v1/screenshots/{screenshotId}` | Purge evidence after the audit window | Nightly |
+| `POST` | `/v1/time-entries/{timeEntryId}/reject` | Reject time logged outside the secure workspace | Per batch |
+| `GET` | `/v2/insights` | Review AI-flagged anomalies | Daily |
+
+## Webhooks
+
+- `employee.clocked_in`

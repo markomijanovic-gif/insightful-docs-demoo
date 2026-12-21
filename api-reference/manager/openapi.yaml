@@ -2,16 +2,19 @@ openapi: 3.1.0
 info:
   title: Insightful Manager API
   version: 1.0.0
-  description: For admins and managers. Full access to every employee, team and project in the organization, with detailed
+  description: 'For admins and managers. Full access to every employee, team and project in the organization, with detailed
     fields such as pay rates, productivity scores, device details and approval workflows. Mocked specification for a documentation
     demo.
+
+
+    The version is part of every path: `/v1/...` for the stable API and `/v2/...` for beta endpoints.'
   contact:
     name: Insightful Developer Support
     url: https://www.insightful.io
 servers:
-- url: https://api.insightful.io/v1
+- url: https://api.insightful.io
   description: Production
-- url: https://sandbox.api.insightful.io/v1
+- url: https://sandbox.api.insightful.io
   description: Sandbox
 security:
 - bearerAuth: []
@@ -34,8 +37,10 @@ tags:
   description: Screenshots captured according to team settings.
 - name: Webhooks
   description: Real-time notifications about events in your organization.
+- name: Insights
+  description: AI-generated insights about teams. Beta, served under `/v2`.
 paths:
-  /employees:
+  /v1/employees:
     get:
       tags:
       - Employees
@@ -108,7 +113,7 @@ paths:
                   type: conflict
                   code: employee_exists
                   message: An employee with this email already exists.
-  /employees/{employeeId}:
+  /v1/employees/{employeeId}:
     parameters:
     - $ref: '#/components/parameters/EmployeeId'
     get:
@@ -161,7 +166,7 @@ paths:
           description: The employee was deactivated.
         '404':
           $ref: '#/components/responses/NotFound'
-  /teams:
+  /v1/teams:
     get:
       tags:
       - Teams
@@ -206,7 +211,7 @@ paths:
                 $ref: '#/components/schemas/Team'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /teams/{teamId}:
+  /v1/teams/{teamId}:
     parameters:
     - $ref: '#/components/parameters/TeamId'
     get:
@@ -246,7 +251,7 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
-  /projects:
+  /v1/projects:
     get:
       tags:
       - Projects
@@ -295,7 +300,7 @@ paths:
                 $ref: '#/components/schemas/Project'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /projects/{projectId}/tasks:
+  /v1/projects/{projectId}/tasks:
     parameters:
     - name: projectId
       in: path
@@ -343,7 +348,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Task'
-  /time-entries:
+  /v1/time-entries:
     get:
       tags:
       - Time tracking
@@ -402,7 +407,7 @@ paths:
                 $ref: '#/components/schemas/TimeEntry'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /activity/apps:
+  /v1/activity/apps:
     get:
       tags:
       - Activity
@@ -436,7 +441,7 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/AppUsage'
-  /productivity/summary:
+  /v1/productivity/summary:
     get:
       tags:
       - Productivity
@@ -473,7 +478,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ProductivitySummary'
-  /screenshots:
+  /v1/screenshots:
     get:
       tags:
       - Screenshots
@@ -505,7 +510,7 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/Screenshot'
-  /webhooks:
+  /v1/webhooks:
     get:
       tags:
       - Webhooks
@@ -547,7 +552,7 @@ paths:
                     secret:
                       type: string
                       example: whsec_9c2f7a1e4b
-  /webhooks/{webhookId}:
+  /v1/webhooks/{webhookId}:
     parameters:
     - name: webhookId
       in: path
@@ -565,7 +570,7 @@ paths:
           description: The endpoint was deleted.
         '404':
           $ref: '#/components/responses/NotFound'
-  /teams/{teamId}/members:
+  /v1/teams/{teamId}/members:
     parameters:
     - $ref: '#/components/parameters/TeamId'
     post:
@@ -591,7 +596,7 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
-  /employees/{employeeId}/timeline:
+  /v1/employees/{employeeId}/timeline:
     parameters:
     - $ref: '#/components/parameters/EmployeeId'
     get:
@@ -617,7 +622,7 @@ paths:
                       $ref: '#/components/schemas/TimelineSegment'
         '404':
           $ref: '#/components/responses/NotFound'
-  /time-entries/{timeEntryId}/approve:
+  /v1/time-entries/{timeEntryId}/approve:
     parameters:
     - $ref: '#/components/parameters/TimeEntryId'
     post:
@@ -641,7 +646,7 @@ paths:
                 $ref: '#/components/schemas/TimeEntry'
         '404':
           $ref: '#/components/responses/NotFound'
-  /time-entries/{timeEntryId}/reject:
+  /v1/time-entries/{timeEntryId}/reject:
     parameters:
     - $ref: '#/components/parameters/TimeEntryId'
     post:
@@ -665,7 +670,7 @@ paths:
                 $ref: '#/components/schemas/TimeEntry'
         '404':
           $ref: '#/components/responses/NotFound'
-  /attendance:
+  /v1/attendance:
     get:
       tags:
       - Attendance
@@ -699,7 +704,7 @@ paths:
                         $ref: '#/components/schemas/AttendanceDay'
         '400':
           $ref: '#/components/responses/BadRequest'
-  /screenshots/{screenshotId}:
+  /v1/screenshots/{screenshotId}:
     parameters:
     - $ref: '#/components/parameters/ScreenshotId'
     delete:
@@ -713,6 +718,135 @@ paths:
           description: The screenshot was deleted.
         '404':
           $ref: '#/components/responses/NotFound'
+  /v2/insights:
+    get:
+      tags:
+      - Insights
+      summary: List insights
+      description: Returns AI-generated observations about a team, newest first.
+      operationId: listInsights
+      parameters:
+      - name: teamId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: team_8fK2mQ
+      - name: severity
+        in: query
+        schema:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+      responses:
+        '200':
+          description: A list of insights.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Insight'
+      x-mint:
+        metadata:
+          tag: v2
+  /v2/insights/burnout-risk:
+    get:
+      tags:
+      - Insights
+      summary: Get burnout risk
+      description: Scores each employee's burnout risk from overtime, after-hours work and focus fragmentation over the last
+        30 days.
+      operationId: getBurnoutRisk
+      parameters:
+      - name: teamId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: team_8fK2mQ
+      responses:
+        '200':
+          description: Risk per employee.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        employeeId:
+                          type: string
+                          example: emp_5tR7wX
+                        score:
+                          type: number
+                          example: 0.71
+                        level:
+                          type: string
+                          enum:
+                          - low
+                          - medium
+                          - high
+                          example: high
+                        drivers:
+                          type: array
+                          items:
+                            type: string
+                          example:
+                          - 11.5 h average overtime per week
+                          - Work after 22:00 on 9 of 20 days
+      x-mint:
+        metadata:
+          tag: v2
+  /v2/insights/ask:
+    post:
+      tags:
+      - Insights
+      summary: Ask a question
+      description: Answers a plain-language question about your workforce data.
+      operationId: askInsights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - question
+              properties:
+                question:
+                  type: string
+                  example: Which team had the most focus time last week?
+                teamId:
+                  type: string
+      responses:
+        '200':
+          description: The answer.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                    example: 'Product Design had the most focus time last week: 162 hours, 18% more than the week before.'
+                  sources:
+                    type: array
+                    items:
+                      type: string
+                    example:
+                    - /v1/productivity/summary?teamId=team_8fK2mQ
+      x-mint:
+        metadata:
+          tag: v2
 webhooks:
   employee.clocked_in:
     post:
@@ -1507,3 +1641,25 @@ components:
         note:
           type: string
           example: Client workshop, confirmed.
+    Insight:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ins_9Dk2Lp
+        severity:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+          example: warning
+        title:
+          type: string
+          example: Meeting load up 34% this week
+        detail:
+          type: string
+          example: Engineering spent 14.2 h per person in meetings, up from 10.6 h.
+        createdAt:
+          type: string
+          format: date-time

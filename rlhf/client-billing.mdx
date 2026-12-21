@@ -5,7 +5,7 @@ description: "Turn verified hours into invoices per AI-lab client."
 
 <Steps>
   <Step title="List billable projects for the client">
-    `GET /projects` and keep projects where `billable` is `true` and `clientName` matches.
+    `GET /v1/projects` and keep projects where `billable` is `true` and `clientName` matches.
   </Step>
   <Step title="Sum time entries per project">
     ```javascript

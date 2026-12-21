@@ -1,0 +1,29 @@
+---
+title: "Lumen Annotations"
+description: "Multilingual transcription and SFT data. 5 routes."
+---
+
+<Note>Mocked customer for a demo. Company name, numbers and usage are made up.</Note>
+
+Gives every annotator a portal built on the Employee API: their tasks, their hours and their earnings, with no manager data exposed.
+
+| | |
+| --- | --- |
+| **Work type** | Multilingual transcription and SFT data |
+| **Workforce** | 1,100 annotators in 14 countries |
+| **APIs used** | Employee API |
+| **Routes** | 5 (5 on v1, 0 on v2) |
+
+## Routes
+
+| Method | Route | What they use it for | How often |
+| --- | --- | --- | --- |
+| `GET` | `/v1/me/profile` | Show the annotator profile in the portal | On login |
+| `GET` | `/v1/me/tasks` | List assigned transcription batches | On page load |
+| `POST` | `/v1/me/time-entries` | Log manual time for offline audio work | On demand |
+| `GET` | `/v1/me/time-entries` | Show hours for the current pay period | On page load |
+| `GET` | `/v1/me/productivity` | Weekly focus and productivity score | Weekly |
+
+## Webhooks
+
+None. The portal reads data on demand.

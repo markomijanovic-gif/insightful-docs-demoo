@@ -1,0 +1,31 @@
+---
+title: "Helix Data"
+description: "Expert code evaluation. 7 routes."
+---
+
+<Note>Mocked customer for a demo. Company name, numbers and usage are made up.</Note>
+
+Pays domain experts to grade model-written code. Experts log their own time off and see their productivity through the Employee API.
+
+| | |
+| --- | --- |
+| **Work type** | Expert code evaluation |
+| **Workforce** | 85 senior engineers, worldwide |
+| **APIs used** | Manager API and Employee API |
+| **Routes** | 7 (6 on v1, 1 on v2) |
+
+## Routes
+
+| Method | Route | What they use it for | How often |
+| --- | --- | --- | --- |
+| `GET` | `/v1/teams` | List expert pods by language | Daily |
+| `POST` | `/v1/teams/{teamId}/members` | Move an expert to a new pod | On demand |
+| `GET` | `/v1/activity/apps` | Flag AI-tool use during human-only tasks | Per batch |
+| `GET` | `/v1/screenshots` | Evidence for client audits | On audit |
+| `GET` | `/v1/me/productivity` | Expert self-service dashboard | On page load |
+| `POST` | `/v1/me/time-off` | Experts request time off from the portal | On demand |
+| `POST` | `/v2/insights/ask` | Ask questions about a pod in plain language | On demand |
+
+## Webhooks
+
+- `time_entry.created`

@@ -871,3 +871,48 @@ html.ins-text-mode [class*="fixed"],
 html.ins-text-mode [class*="sticky"] > form,
 html.ins-text-mode textarea { background-color: #fff !important; }
 html.ins-text-mode a:has(> img.nav-logo)::before { content: "Insightful"; font-weight: 700; font-size: 1.15rem; }
+
+/* ---------- API version filter above the sidebar (version-filter.js) ---------- */
+#ins-version-filter {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 4px 0 14px;
+  padding: 3px;
+  border: 1px solid var(--ins-border, #e3e8ee);
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+#ins-version-filter > span {
+  padding: 0 8px 0 6px;
+  color: var(--ins-muted, #687385);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-size: 11px;
+}
+#ins-version-filter button {
+  flex: 1;
+  padding: 4px 8px;
+  border-radius: 7px;
+  color: var(--ins-text, #414552);
+  font-weight: 500;
+  white-space: nowrap;
+}
+#ins-version-filter button:hover { background: rgba(99, 91, 255, .06); }
+#ins-version-filter button[aria-pressed="true"] {
+  background: var(--ins-primary, #635bff);
+  color: #fff;
+}
+.dark #ins-version-filter { border-color: rgba(255, 255, 255, .1); }
+.dark #ins-version-filter button { color: #d1d5db; }
+.dark #ins-version-filter button[aria-pressed="true"] { color: #fff; }
+.ins-ver-hidden { display: none !important; }
+html.ins-text-mode #ins-version-filter button[aria-pressed="true"] { text-decoration: underline; font-weight: 700; }
+
+/* ---------- RLHF route explorer ---------- */
+.ins-route-method { display: inline-block; min-width: 3.4rem; padding: 1px 6px; margin-right: 6px; border-radius: 6px; font-size: 11px; font-weight: 700; text-align: center; }
+.ins-route-get { color: #0e9f6e; background: rgba(14, 159, 110, .1); }
+.ins-route-post { color: #635bff; background: rgba(99, 91, 255, .1); }
+.ins-route-patch { color: #d97706; background: rgba(217, 119, 6, .1); }
+.ins-route-delete { color: #e11d48; background: rgba(225, 29, 72, .1); }

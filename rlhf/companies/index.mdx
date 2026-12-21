@@ -1,0 +1,98 @@
+---
+title: "Routes by company"
+sidebarTitle: "Routes by company"
+description: "Which API routes each RLHF customer calls, and what for. Filter by company, version or text."
+mode: "wide"
+---
+
+export const RouteExplorer = ({ routes }) => {
+  const [company, setCompany] = useState("all");
+  const [version, setVersion] = useState("all");
+  const [query, setQuery] = useState("");
+  const names = Array.from(new Set(routes.map((r) => r.company)));
+  const q = query.trim().toLowerCase();
+  const rows = routes.filter((r) =>
+    (company === "all" || r.company === company) &&
+    (version === "all" || r.path.startsWith("/" + version + "/")) &&
+    (!q || (r.path + " " + r.use + " " + r.company).toLowerCase().includes(q))
+  );
+  const chip = (active) => ({
+    padding: "4px 12px", borderRadius: 999, fontSize: 13, cursor: "pointer",
+    border: "1px solid " + (active ? "#635bff" : "rgba(127,127,127,.3)"),
+    background: active ? "#635bff" : "transparent", color: active ? "#fff" : "inherit",
+  });
+  return (
+    <div className="not-prose ins-routes">
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 12 }}>
+        <button style={chip(company === "all")} onClick={() => setCompany("all")}>All companies</button>
+        {names.map((n) => (
+          <button key={n} style={chip(company === n)} onClick={() => setCompany(n)}>{n}</button>
+        ))}
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", marginBottom: 16 }}>
+        {["all", "v1", "v2"].map((v) => (
+          <button key={v} style={chip(version === v)} onClick={() => setVersion(v)}>
+            {v === "all" ? "All versions" : v === "v2" ? "v2 beta" : v}
+          </button>
+        ))}
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Filter routes, for example time-entries"
+          style={{ flex: "1 1 220px", padding: "6px 12px", borderRadius: 8, fontSize: 14,
+            border: "1px solid rgba(127,127,127,.3)", background: "transparent", color: "inherit" }}
+        />
+      </div>
+      <div style={{ fontSize: 13, opacity: 0.7, marginBottom: 8 }}>{rows.length} of {routes.length} routes</div>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+          <thead>
+            <tr style={{ textAlign: "left", borderBottom: "1px solid rgba(127,127,127,.25)" }}>
+              <th style={{ padding: "8px 10px" }}>Company</th>
+              <th style={{ padding: "8px 10px" }}>Route</th>
+              <th style={{ padding: "8px 10px" }}>What they use it for</th>
+              <th style={{ padding: "8px 10px" }}>How often</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} style={{ borderBottom: "1px solid rgba(127,127,127,.15)" }}>
+                <td style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>
+                  <a href={"/rlhf/companies/" + r.slug}>{r.company}</a>
+                </td>
+                <td style={{ padding: "8px 10px", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, whiteSpace: "nowrap" }}>
+                  <span className={"ins-route-method ins-route-" + r.method.toLowerCase()}>{r.method}</span> {r.path}
+                </td>
+                <td style={{ padding: "8px 10px" }}>{r.use}</td>
+                <td style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>{r.freq}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+<Note>Mocked customers for a demo. Company names, numbers and usage are made up.</Note>
+
+Every route includes its version in the path: `/v1/...` is the stable API, `/v2/...` is beta. Routes under `/v1/me/...` belong to the Employee API.
+
+<RouteExplorer routes={[{"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "GET", "path": "/v1/employees", "use": "Sync the rater roster into the labeling platform", "freq": "Hourly"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "POST", "path": "/v1/projects", "use": "Create one project per client campaign", "freq": "Per campaign"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "POST", "path": "/v1/projects/{projectId}/tasks", "use": "Create a task for each labeling batch", "freq": "Per batch"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "GET", "path": "/v1/time-entries", "use": "Export verified hours for invoicing", "freq": "Nightly"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "POST", "path": "/v1/time-entries/{timeEntryId}/approve", "use": "Approve hours after QA passes", "freq": "Per batch"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "GET", "path": "/v1/productivity/summary", "use": "Accepted labels per productive hour", "freq": "Daily"}, {"company": "Northwind Labeling", "slug": "northwind-labeling", "method": "GET", "path": "/v2/insights/burnout-risk", "use": "Spot raters at risk before quality drops", "freq": "Weekly"}, {"company": "Helix Data", "slug": "helix-data", "method": "GET", "path": "/v1/teams", "use": "List expert pods by language", "freq": "Daily"}, {"company": "Helix Data", "slug": "helix-data", "method": "POST", "path": "/v1/teams/{teamId}/members", "use": "Move an expert to a new pod", "freq": "On demand"}, {"company": "Helix Data", "slug": "helix-data", "method": "GET", "path": "/v1/activity/apps", "use": "Flag AI-tool use during human-only tasks", "freq": "Per batch"}, {"company": "Helix Data", "slug": "helix-data", "method": "GET", "path": "/v1/screenshots", "use": "Evidence for client audits", "freq": "On audit"}, {"company": "Helix Data", "slug": "helix-data", "method": "GET", "path": "/v1/me/productivity", "use": "Expert self-service dashboard", "freq": "On page load"}, {"company": "Helix Data", "slug": "helix-data", "method": "POST", "path": "/v1/me/time-off", "use": "Experts request time off from the portal", "freq": "On demand"}, {"company": "Helix Data", "slug": "helix-data", "method": "POST", "path": "/v2/insights/ask", "use": "Ask questions about a pod in plain language", "freq": "On demand"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "GET", "path": "/v1/employees/{employeeId}/timeline", "use": "Reconstruct a red-teaming session minute by minute", "freq": "Per incident"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "GET", "path": "/v1/attendance", "use": "Prove shift coverage to the client", "freq": "Weekly"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "GET", "path": "/v1/screenshots", "use": "Collect session evidence", "freq": "Per session"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "DELETE", "path": "/v1/screenshots/{screenshotId}", "use": "Purge evidence after the audit window", "freq": "Nightly"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "POST", "path": "/v1/time-entries/{timeEntryId}/reject", "use": "Reject time logged outside the secure workspace", "freq": "Per batch"}, {"company": "Tessera AI", "slug": "tessera-ai", "method": "GET", "path": "/v2/insights", "use": "Review AI-flagged anomalies", "freq": "Daily"}, {"company": "Lumen Annotations", "slug": "lumen-annotations", "method": "GET", "path": "/v1/me/profile", "use": "Show the annotator profile in the portal", "freq": "On login"}, {"company": "Lumen Annotations", "slug": "lumen-annotations", "method": "GET", "path": "/v1/me/tasks", "use": "List assigned transcription batches", "freq": "On page load"}, {"company": "Lumen Annotations", "slug": "lumen-annotations", "method": "POST", "path": "/v1/me/time-entries", "use": "Log manual time for offline audio work", "freq": "On demand"}, {"company": "Lumen Annotations", "slug": "lumen-annotations", "method": "GET", "path": "/v1/me/time-entries", "use": "Show hours for the current pay period", "freq": "On page load"}, {"company": "Lumen Annotations", "slug": "lumen-annotations", "method": "GET", "path": "/v1/me/productivity", "use": "Weekly focus and productivity score", "freq": "Weekly"}]} />
+
+## Companies
+
+<CardGroup cols={2}>
+  <Card title="Northwind Labeling" href="/rlhf/companies/northwind-labeling">
+    Preference ranking and RLHF comparisons. 7 routes.
+  </Card>
+  <Card title="Helix Data" href="/rlhf/companies/helix-data">
+    Expert code evaluation. 7 routes.
+  </Card>
+  <Card title="Tessera AI" href="/rlhf/companies/tessera-ai">
+    Red-teaming and safety evaluation. 6 routes.
+  </Card>
+  <Card title="Lumen Annotations" href="/rlhf/companies/lumen-annotations">
+    Multilingual transcription and SFT data. 5 routes.
+  </Card>
+</CardGroup>
