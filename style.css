@@ -859,6 +859,12 @@ html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a,
 html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a *:not(.method-nav-pill *) { color: var(--az-link) !important; }
 html.ins-text-mode:not(#ins-x) #content-area a { text-decoration: none !important; }
 html.ins-text-mode:not(#ins-x) #content-area a:hover { text-decoration: underline !important; }
+/* Landing-page cards (index and development pages): dark title, grey text, blue call to action. */
+html.ins-text-mode:not(#ins-x) #content-area :is(.sx-feature-title, .dev-item-title) { color: var(--az-text) !important; font-weight: 600; }
+html.ins-text-mode:not(#ins-x) #content-area :is(.sx-feature-desc, .dev-item-desc) { color: var(--az-muted) !important; }
+html.ins-text-mode:not(#ins-x) #content-area .sx-feature-cta { color: var(--az-link) !important; }
+html.ins-text-mode:not(#ins-x) #content-area :is(.sx-feature:hover .sx-feature-title, .dev-item:hover .dev-item-title) { color: var(--az-link) !important; }
+html.ins-text-mode:not(#ins-x) #content-area :is(.sx-feature-icon, .dev-item-icon) { display: none !important; }
 /* Cards are links that hold whole blocks: dark title, grey text, like the rest of the page. */
 html.ins-text-mode:not(#ins-x) #content-area a:has(h1, h2, h3, h4, p, div) :is(h1, h2, h3, h4) { color: var(--az-text) !important; }
 html.ins-text-mode:not(#ins-x) #content-area a:has(h1, h2, h3, h4, p, div):hover :is(h1, h2, h3, h4) { color: var(--az-link) !important; }
