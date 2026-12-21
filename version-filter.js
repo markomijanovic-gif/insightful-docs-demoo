@@ -1,8 +1,7 @@
 /*
  * Version filter for the API reference sidebar.
- * The version is part of each endpoint path (/v1/..., /v2/...). Endpoints and object pages that
- * belong to v2 carry a "v2" tag (x-mint metadata in the OpenAPI file, or `tag` in frontmatter);
- * everything else under a resource group is v1. The control above the sidebar shows all versions,
+ * The version is part of each endpoint path (/v1/..., /v2/...). Resource groups that belong to a
+ * newer version carry a tag in docs.json (for example "tag": "v2"); untagged resource groups are v1. The control above the sidebar shows all versions,
  * only v1 or only v2, and the choice is kept in localStorage.
  */
 (function () {
@@ -20,25 +19,33 @@
     try { return localStorage.getItem(KEY) || 'all'; } catch (e) { return 'all'; }
   }
 
-  function versionOf(a) {
-    var spans = a.querySelectorAll('span, div');
-    for (var i = 0; i < spans.length; i++) {
-      if (!spans[i].children.length && /^v\d+$/i.test(spans[i].textContent.trim())) {
-        return spans[i].textContent.trim().toLowerCase();
+  // A version tag is a small badge whose whole text is "v1", "v2" and so on.
+  function tagIn(el) {
+    var nodes = el.querySelectorAll('span, div');
+    for (var i = 0; i < nodes.length; i++) {
+      if (!nodes[i].children.length && /^v\d+$/i.test(nodes[i].textContent.trim())) {
+        return nodes[i].textContent.trim().toLowerCase();
       }
     }
-    return 'v1';
+    return null;
   }
 
-  // Leaf pages that sit inside a resource group (a group that holds at least one endpoint).
-  function leaves(nav) {
+  // Resource groups that sit next to a group tagged with a version (for example "Insights v2").
+  // The tag is on the group header, so it is there even when the group is collapsed.
+  function groups(nav) {
+    var tagged = [];
+    nav.querySelectorAll('li[data-title]').forEach(function (li) {
+      var head = li.querySelector(':scope > button, :scope > div, :scope > a');
+      if (head && tagIn(head)) tagged.push(li);
+    });
     var out = [];
-    nav.querySelectorAll('li[data-title]').forEach(function (group) {
-      if (!group.querySelector('.method-nav-pill')) return;
-      group.querySelectorAll('li').forEach(function (li) {
-        if (li.hasAttribute('data-title')) return;
-        var a = li.querySelector(':scope > a');
-        if (a) out.push({ li: li, version: versionOf(a) });
+    var seen = new Set();
+    tagged.forEach(function (li) {
+      Array.prototype.forEach.call(li.parentElement.children, function (sib) {
+        if (!sib.matches('li[data-title]') || seen.has(sib)) return;
+        seen.add(sib);
+        var head = sib.querySelector(':scope > button, :scope > div, :scope > a');
+        out.push({ li: sib, version: (head && tagIn(head)) || 'v1' });
       });
     });
     return out;
@@ -46,15 +53,8 @@
 
   function apply(nav) {
     var want = current();
-    leaves(nav).forEach(function (x) {
-      x.li.classList.toggle('ins-ver-hidden', want !== 'all' && x.version !== want);
-    });
-    nav.querySelectorAll('li[data-title]').forEach(function (group) {
-      if (!group.querySelector('.method-nav-pill')) return;
-      var items = group.querySelectorAll('li:not([data-title])');
-      var shown = 0;
-      items.forEach(function (li) { if (!li.classList.contains('ins-ver-hidden')) shown++; });
-      group.classList.toggle('ins-ver-hidden', items.length > 0 && shown === 0);
+    groups(nav).forEach(function (g) {
+      g.li.classList.toggle('ins-ver-hidden', want !== 'all' && g.version !== want);
     });
     var bar = document.getElementById('ins-version-filter');
     if (bar) bar.querySelectorAll('button').forEach(function (b) {
@@ -65,10 +65,9 @@
   function ensure() {
     var nav = document.getElementById('navigation-items');
     if (!nav) return;
-    var list = leaves(nav);
-    var hasV2 = list.some(function (x) { return x.version !== 'v1'; });
+    var list = groups(nav);
     var bar = document.getElementById('ins-version-filter');
-    if (!list.length || !hasV2) {
+    if (!list.length) {
       if (bar) bar.remove();
       nav.querySelectorAll('.ins-ver-hidden').forEach(function (el) { el.classList.remove('ins-ver-hidden'); });
       return;

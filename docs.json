@@ -213,7 +213,8 @@
                       "GET /v2/insights",
                       "GET /v2/insights/burnout-risk",
                       "POST /v2/insights/ask"
-                    ]
+                    ],
+                    "tag": "v2"
                   }
                 ]
               }
