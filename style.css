@@ -821,10 +821,11 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
 .ins-tm-inactive > svg:last-child { visibility: hidden; }
 
 html.ins-text-mode,
-html.ins-text-mode body { background: #fff !important; color-scheme: light; }
-html.ins-text-mode *,
-html.ins-text-mode *::before,
-html.ins-text-mode *::after {
+html.ins-text-mode:not(#ins-x) body { background: #fff !important; color: #111 !important; color-scheme: light; }
+/* The :not(#ins-x) part adds id-level weight so this also beats Mintlify's dark-mode code block colors. */
+html.ins-text-mode:not(#ins-x) body *,
+html.ins-text-mode:not(#ins-x) body *::before,
+html.ins-text-mode:not(#ins-x) body *::after {
   color: #111 !important;
   -webkit-text-fill-color: #111 !important;
   background-color: transparent !important;
@@ -836,41 +837,41 @@ html.ins-text-mode *::after {
   filter: none !important;
   backdrop-filter: none !important;
 }
-html.ins-text-mode img,
-html.ins-text-mode picture,
-html.ins-text-mode video,
-html.ins-text-mode iframe,
-html.ins-text-mode canvas,
-html.ins-text-mode .nav-anchor > div:first-child { display: none !important; }
+html.ins-text-mode:not(#ins-x) img,
+html.ins-text-mode:not(#ins-x) picture,
+html.ins-text-mode:not(#ins-x) video,
+html.ins-text-mode:not(#ins-x) iframe,
+html.ins-text-mode:not(#ins-x) canvas,
+html.ins-text-mode:not(#ins-x) .nav-anchor > div:first-child { display: none !important; }
 /* Bars and pop-ups that sit over the page keep a white background so text does not overlap. */
-html.ins-text-mode #navbar,
-html.ins-text-mode #navbar > div,
-html.ins-text-mode [role="menu"],
-html.ins-text-mode [role="dialog"],
-html.ins-text-mode [role="listbox"],
-html.ins-text-mode #ins-ask-panel,
-html.ins-text-mode #content-side-layout pre { background-color: #fff !important; }
-html.ins-text-mode #content a,
-html.ins-text-mode .ins-key { text-decoration: underline !important; }
-html.ins-text-mode #navigation-items li[data-active="true"] > a { font-weight: 700 !important; }
-html.ins-text-mode #theme-preference-menu-trigger [data-theme-preference-icon] { display: none !important; }
-html.ins-text-mode #theme-preference-menu-trigger::before {
+html.ins-text-mode:not(#ins-x) #navbar,
+html.ins-text-mode:not(#ins-x) #navbar > div,
+html.ins-text-mode:not(#ins-x) [role="menu"],
+html.ins-text-mode:not(#ins-x) [role="dialog"],
+html.ins-text-mode:not(#ins-x) [role="listbox"],
+html.ins-text-mode:not(#ins-x) #ins-ask-panel,
+html.ins-text-mode:not(#ins-x) #content-side-layout pre { background-color: #fff !important; }
+html.ins-text-mode:not(#ins-x) #content a,
+html.ins-text-mode:not(#ins-x) .ins-key { text-decoration: underline !important; }
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a { font-weight: 700 !important; }
+html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger [data-theme-preference-icon] { display: none !important; }
+html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger::before {
   content: "T";
   font: 600 15px/18px Georgia, serif;
   width: 18px;
   text-align: center;
 }
-html.ins-text-mode #navigation-items .method-nav-pill > span,
-html.ins-text-mode #navigation-items li[data-active="true"] > a .method-nav-pill > span {
+html.ins-text-mode:not(#ins-x) #navigation-items .method-nav-pill > span,
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a .method-nav-pill > span {
   background: none !important;
   color: #111 !important;
   box-shadow: none !important;
   border: 1px solid #d4d4d4 !important;
 }
-html.ins-text-mode [class*="fixed"],
-html.ins-text-mode [class*="sticky"] > form,
-html.ins-text-mode textarea { background-color: #fff !important; }
-html.ins-text-mode a:has(> img.nav-logo)::before { content: "Insightful"; font-weight: 700; font-size: 1.15rem; }
+html.ins-text-mode:not(#ins-x) [class*="fixed"],
+html.ins-text-mode:not(#ins-x) [class*="sticky"] > form,
+html.ins-text-mode:not(#ins-x) textarea { background-color: #fff !important; }
+html.ins-text-mode:not(#ins-x) a:has(> img.nav-logo)::before { content: "Insightful"; font-weight: 700; font-size: 1.15rem; }
 
 /* ---------- API version filter above the sidebar (version-filter.js) ---------- */
 #ins-version-filter {
@@ -908,7 +909,7 @@ html.ins-text-mode a:has(> img.nav-logo)::before { content: "Insightful"; font-w
 .dark #ins-version-filter button { color: #d1d5db; }
 .dark #ins-version-filter button[aria-pressed="true"] { color: #fff; }
 .ins-ver-hidden { display: none !important; }
-html.ins-text-mode #ins-version-filter button[aria-pressed="true"] { text-decoration: underline; font-weight: 700; }
+html.ins-text-mode:not(#ins-x) #ins-version-filter button[aria-pressed="true"] { text-decoration: underline; font-weight: 700; }
 
 /* ---------- RLHF route explorer ---------- */
 .ins-route-method { display: inline-block; min-width: 3.4rem; padding: 1px 6px; margin-right: 6px; border-radius: 6px; font-size: 11px; font-weight: 700; text-align: center; }
