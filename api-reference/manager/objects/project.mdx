@@ -1,0 +1,48 @@
+---
+title: "The Project object"
+sidebarTitle: "The Project object"
+description: "Projects and tasks employees log time against."
+---
+
+Work that time can be logged against, optionally billed to a client.
+
+Every projects endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="name" type="string">
+</ResponseField>
+<ResponseField name="clientName" type="string">
+</ResponseField>
+<ResponseField name="billable" type="boolean">
+</ResponseField>
+<ResponseField name="archived" type="boolean">
+</ResponseField>
+<ResponseField name="createdAt" type="string (date-time)">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/projects` | List projects |
+| `POST` | `/projects` | Create a project |
+| `GET` | `/projects/{projectId}/tasks` | List tasks in a project |
+| `POST` | `/projects/{projectId}/tasks` | Create a task |
+
+<ResponseExample>
+
+```json The Project object
+{
+  "id": "proj_3Hq9Zt",
+  "name": "Website redesign",
+  "clientName": "Acme Corp",
+  "billable": true,
+  "archived": false,
+  "createdAt": "2026-12-07T09:00:00Z"
+}
+```
+
+</ResponseExample>

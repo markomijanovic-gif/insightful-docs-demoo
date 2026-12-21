@@ -1,144 +1,149 @@
 ---
-title: "Insightful Developers"
-description: "Build on Insightful Work Intelligence: employees, time, activity and productivity data through a REST API and real-time webhooks."
-mode: "custom"
+title: "Documentation"
+description: "Explore guides and examples to integrate Insightful workforce analytics into your product."
+mode: "wide"
 ---
 
-<div className="ins-landing">
-  <div className="ins-glow" aria-hidden="true"></div>
-  <div className="ins-gridbg" aria-hidden="true"></div>
-
-  <div className="ins-hero">
-    <div>
-      <a className="ins-pill" href="/changelog">
-        <span className="ins-pill-tag">New</span>
-        <span>API v2 beta: AI-powered Insights</span>
-        <span className="ins-pill-arrow">→</span>
-      </a>
-      <h1>Build on the data that shows <span className="ins-grad">how work actually happens</span></h1>
-      <p className="ins-lead">One API for employees, tracked time, app activity and productivity. Plug Insightful into your HRIS, BI stack, payroll or AI agents in minutes.</p>
-      <div className="ins-cta">
-        <a className="ins-btn ins-btn-primary" href="/quickstart">Start building <Icon icon="arrow-right" size={14} color="#fff" /></a>
-        <a className="ins-btn ins-btn-ghost" href="/api-reference/introduction"><Icon icon="code" size={14} /> API reference</a>
-      </div>
-      <div className="ins-status">
-        <span className="ins-dot"></span> All systems operational
-        <span className="ins-sep">·</span> v1 stable
-        <span className="ins-sep">·</span> v2 beta
-      </div>
-    </div>
-
-    <div className="ins-codewrap">
-      <CodeGroup>
-      ```bash cURL
-      curl -G api.insightful.io/v1/productivity/summary \
-        -d teamId=team_8fK2mQ \
-        -d groupBy=week \
-        -H "Authorization: Bearer $INSIGHTFUL_TOKEN"
-      ```
-
-      ```python Python
-      import os, insightful
-
-      client = insightful.Client(token=os.environ["INSIGHTFUL_TOKEN"])
-      summary = client.productivity.summary(
-          team_id="team_8fK2mQ", group_by="week"
-      )
-      print(f"{summary.totals.productivity_score:.0%} productive")
-      ```
-
-      ```javascript Node.js
-      import Insightful from "@insightful/node";
-
-      const client = new Insightful(process.env.INSIGHTFUL_TOKEN);
-      const summary = await client.productivity.summary({
-        teamId: "team_8fK2mQ",
-        groupBy: "week",
-      });
-      ```
-
-      ```json Response
-      {
-        "totals": {
-          "productiveSeconds": 24120,
-          "idleSeconds": 1310,
-          "productivityScore": 0.82
-        }
-      }
-      ```
-      </CodeGroup>
+<div className="sx-hero">
+  <div className="sx-hero-copy">
+    <p className="sx-hero-lead">Employees, tracked time, app activity and productivity, available through one REST API and real-time webhooks.</p>
+    <div className="dev-start-actions">
+      <a className="dev-btn dev-btn-primary" href="/quickstart">Get started</a>
+      <a className="dev-btn dev-btn-secondary" href="/api-reference/introduction">Explore the API</a>
     </div>
   </div>
+  <div className="sx-hero-code">
 
-  <div className="ins-stats">
-    <div><b>99.99%</b><span>API uptime, last 90 days</span></div>
-    <div><b>&lt;120 ms</b><span>p95 response time</span></div>
-    <div><b>30+</b><span>REST endpoints</span></div>
-    <div><b>5</b><span>real-time webhook events</span></div>
-  </div>
+```bash List employees
+curl https://api.insightful.io/v1/employees?limit=5 \
+  -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN"
+```
 
-  <div className="ins-section">
-    <span className="ins-eyebrow">Work Intelligence API</span>
-    <h2>Every layer of work data, one consistent API</h2>
-    <p>The same three pillars as the Insightful platform, available programmatically.</p>
-    <div className="ins-bento">
-      <a className="ins-card ins-span2" href="/api-reference/introduction">
-        <div className="ins-ico blue"><Icon icon="chart-column" size={18} color="#3B6EF5" /></div>
-        <h3>Workforce Analytics</h3>
-        <small>Where time goes</small>
-        <p>Tracked time, idle time, app and website usage for every employee and team, with cursor pagination and 31-day ranges.</p>
-        <div className="ins-bars" aria-hidden="true"><i style={{height:"38%"}}></i><i style={{height:"62%"}}></i><i style={{height:"48%"}}></i><i style={{height:"84%"}}></i><i style={{height:"70%"}}></i><i style={{height:"92%"}}></i><i style={{height:"66%"}}></i></div>
-        <span className="ins-more">Time & activity endpoints →</span>
-      </a>
-      <a className="ins-card" href="/v2/index">
-        <div className="ins-ico pink"><Icon icon="user-group" size={18} color="#E0457B" /></div>
-        <h3>People Intelligence</h3>
-        <small>How people work</small>
-        <p>Productivity scores, focus time and burnout-risk signals.</p>
-        <span className="ins-more">Insights API (beta) →</span>
-      </a>
-      <a className="ins-card" href="/guides/webhooks">
-        <div className="ins-ico amber"><Icon icon="diagram-project" size={18} color="#E08A1E" /></div>
-        <h3>Process Intelligence</h3>
-        <small>How work flows</small>
-        <p>Real-time events to automate your workflows.</p>
-        <span className="ins-more">Webhooks guide →</span>
-      </a>
-      <a className="ins-card ins-span2 ins-dark" href="/guides/ai-agents">
-        <div className="ins-ico violet"><Icon icon="sparkles" size={18} color="#fff" /></div>
-        <h3>AI-native documentation</h3>
-        <small>Built for agents as much as people</small>
-        <p>Connect Claude, Cursor or ChatGPT through MCP, export any page as Markdown, or ask the built-in assistant for a cited answer.</p>
-        <div className="ins-chips"><span>MCP server</span><span>llms.txt</span><span>Ask AI</span><span>Open in Claude</span></div>
-      </a>
-    </div>
   </div>
+</div>
 
-  <div className="ins-section">
-    <span className="ins-eyebrow">Get started</span>
-    <h2>From first request to production</h2>
-    <p>Follow the path most teams take.</p>
-    <div className="ins-steps">
-      <a href="/quickstart"><em>01</em><h4>Make your first call</h4><span>Create a token and list employees in five minutes.</span></a>
-      <a href="/authentication"><em>02</em><h4>Secure your integration</h4><span>Scopes, sandbox tokens and rotation.</span></a>
-      <a href="/guides/productivity-report"><em>03</em><h4>Ship a real use case</h4><span>Email every team lead a weekly productivity report.</span></a>
-      <a href="/guides/webhooks"><em>04</em><h4>Go real-time</h4><span>React to clock-ins and new time entries.</span></a>
-    </div>
-  </div>
+<Note>
+  This is a **demo** of Insightful developer documentation. All endpoints and data are mocked.
+</Note>
 
-  <div className="ins-band">
-    <div>
-      <span className="ins-eyebrow ins-eyebrow-light">Explore</span>
-      <h2>Try every endpoint right in the browser</h2>
-      <p>Each reference page has an interactive playground, typed request and response schemas, and code samples in six languages.</p>
-    </div>
-    <div className="ins-cta">
-      <a className="ins-btn ins-btn-white" href="/api-reference/introduction">Open API reference →</a>
-      <a className="ins-btn ins-btn-outline" href="/api-reference/ecommerce/index">E-Commerce API</a>
-    </div>
-  </div>
+## Get started
 
-  <div className="ins-foot">
-    <span>Demo documentation built on Mintlify. All endpoints and data are mocked.</span>
-  </div>
+<div className="sx-feature-grid">
+  <a className="sx-feature" href="/api-reference/introduction">
+    <span className="sx-feature-icon"><Icon icon="users" color="#FFFFFF" size={18} /></span>
+    <span className="sx-feature-title">Sync employees and teams</span>
+    <span className="sx-feature-desc">Keep employees and teams in sync with your HRIS and export tracked hours to payroll.</span>
+    <span className="sx-feature-cta">Explore employees →</span>
+  </a>
+  <a className="sx-feature" href="/guides/productivity-report">
+    <span className="sx-feature-icon"><Icon icon="chart-line" color="#FFFFFF" size={18} /></span>
+    <span className="sx-feature-title">Build productivity reports</span>
+    <span className="sx-feature-desc">Pull productivity summaries into Looker, Power BI or your own data warehouse.</span>
+    <span className="sx-feature-cta">Read the guide →</span>
+  </a>
+  <a className="sx-feature" href="/guides/webhooks">
+    <span className="sx-feature-icon"><Icon icon="bolt" color="#FFFFFF" size={18} /></span>
+    <span className="sx-feature-title">Automate with webhooks</span>
+    <span className="sx-feature-desc">React to clock-ins, new time entries and daily reports in real time.</span>
+    <span className="sx-feature-cta">Set up webhooks →</span>
+  </a>
+</div>
+
+## Essentials
+
+<div className="dev-grid">
+  <a className="dev-item" href="/quickstart">
+    <span className="dev-item-icon"><Icon icon="rocket" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Quickstart</span>
+      <span className="dev-item-desc">Make your first API call in under five minutes.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/authentication">
+    <span className="dev-item-icon"><Icon icon="key" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Authentication</span>
+      <span className="dev-item-desc">Create an API token and keep it secure.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/api-reference/introduction">
+    <span className="dev-item-icon"><Icon icon="code" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">API reference</span>
+      <span className="dev-item-desc">Every endpoint, with a live playground and code in six languages.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/data-model">
+    <span className="dev-item-icon"><Icon icon="diagram-project" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Data model</span>
+      <span className="dev-item-desc">How employees, teams, projects and activity relate.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/pagination">
+    <span className="dev-item-icon"><Icon icon="list-ol" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Pagination</span>
+      <span className="dev-item-desc">Page through list endpoints with cursors.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/errors">
+    <span className="dev-item-icon"><Icon icon="triangle-exclamation" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Errors</span>
+      <span className="dev-item-desc">Handle errors that share one shape and a stable code.</span>
+    </span>
+  </a>
+</div>
+
+## Build with AI
+
+<div className="dev-grid">
+  <a className="dev-item" href="/guides/ai-agents">
+    <span className="dev-item-icon"><Icon icon="robot" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Build with agents</span>
+      <span className="dev-item-desc">Connect Claude, Cursor or ChatGPT to these docs through MCP and llms.txt.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/v2/index">
+    <span className="dev-item-icon"><Icon icon="sparkles" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">API v2 (beta)</span>
+      <span className="dev-item-desc">AI-powered Insights about workload, focus time and burnout risk.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/changelog">
+    <span className="dev-item-icon"><Icon icon="clock-rotate-left" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Changelog</span>
+      <span className="dev-item-desc">Keep track of changes and upgrades to the Insightful API.</span>
+    </span>
+  </a>
+</div>
+
+## More resources
+
+<div className="dev-grid">
+  <a className="dev-item" href="/development">
+    <span className="dev-item-icon"><Icon icon="toolbox" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Developer resources</span>
+      <span className="dev-item-desc">Everything for building on Insightful, on one page.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="https://help.insightful.io">
+    <span className="dev-item-icon"><Icon icon="life-ring" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Help center</span>
+      <span className="dev-item-desc">Product guides and answers for admins and employees.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="https://status.insightful.io">
+    <span className="dev-item-icon"><Icon icon="signal" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">API status</span>
+      <span className="dev-item-desc">Uptime and incidents for the Insightful API.</span>
+    </span>
+  </a>
 </div>

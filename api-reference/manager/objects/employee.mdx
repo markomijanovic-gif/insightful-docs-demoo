@@ -1,0 +1,135 @@
+---
+title: "The Employee object"
+sidebarTitle: "The Employee object"
+description: "People whose work activity is tracked by Insightful."
+---
+
+A person whose work is tracked by Insightful. The Manager API returns every field, including pay, device and schedule details.
+
+Every employees endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+  Unique identifier, prefixed `emp_`.
+</ResponseField>
+<ResponseField name="name" type="string">
+  Full name.
+</ResponseField>
+<ResponseField name="email" type="string (email)">
+  Work email, unique in the organization.
+</ResponseField>
+<ResponseField name="title" type="string">
+  Job title.
+</ResponseField>
+<ResponseField name="teamId" type="string">
+  The team the employee belongs to.
+</ResponseField>
+<ResponseField name="status" type="enum">
+  Employment status. One of `invited`, `active`, `deactivated`.
+</ResponseField>
+<ResponseField name="timezone" type="string">
+  IANA time zone.
+</ResponseField>
+<ResponseField name="trackingMode" type="enum">
+  How time is tracked for this employee. One of `automatic`, `manual`, `project_based`.
+</ResponseField>
+<ResponseField name="createdAt" type="string (date-time)">
+  When the employee was invited.
+</ResponseField>
+<ResponseField name="role" type="enum">
+  Access level in the Insightful app. One of `employee`, `manager`, `admin`.
+</ResponseField>
+<ResponseField name="managerId" type="string | null">
+  The employee's direct manager.
+</ResponseField>
+<ResponseField name="hourlyRate" type="object">
+  Pay rate used for payroll exports and project costs.
+  <Expandable title="child attributes">
+    <ResponseField name="amount" type="number">
+    </ResponseField>
+    <ResponseField name="currency" type="string">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="productivityScore" type="number">
+  Share of productive time over the last 7 days, from 0 to 1.
+</ResponseField>
+<ResponseField name="lastActiveAt" type="string (date-time)">
+  Last time the agent reported activity.
+</ResponseField>
+<ResponseField name="computer" type="object">
+  The device the Insightful agent runs on.
+  <Expandable title="child attributes">
+    <ResponseField name="hostname" type="string">
+    </ResponseField>
+    <ResponseField name="os" type="string">
+    </ResponseField>
+    <ResponseField name="agentVersion" type="string">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="workSchedule" type="object">
+  Expected working hours, used for attendance and overtime.
+  <Expandable title="child attributes">
+    <ResponseField name="days" type="array of strings">
+    </ResponseField>
+    <ResponseField name="start" type="string">
+    </ResponseField>
+    <ResponseField name="end" type="string">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/employees` | List employees |
+| `POST` | `/employees` | Create an employee |
+| `GET` | `/employees/{employeeId}` | Retrieve an employee |
+| `PATCH` | `/employees/{employeeId}` | Update an employee |
+| `DELETE` | `/employees/{employeeId}` | Deactivate an employee |
+| `GET` | `/employees/{employeeId}/timeline` | Get an activity timeline |
+
+<ResponseExample>
+
+```json The Employee object
+{
+  "id": "emp_5tR7wX",
+  "name": "Ana Petrović",
+  "email": "ana.petrovic@acme.com",
+  "title": "Senior Product Designer",
+  "teamId": "team_8fK2mQ",
+  "status": "invited",
+  "timezone": "Europe/Belgrade",
+  "trackingMode": "automatic",
+  "createdAt": "2026-03-14T09:21:00Z",
+  "role": "employee",
+  "managerId": "emp_2Lm4Np",
+  "hourlyRate": {
+    "amount": 42.5,
+    "currency": "EUR"
+  },
+  "productivityScore": 0.86,
+  "lastActiveAt": "2026-12-21T14:52:10Z",
+  "computer": {
+    "hostname": "ANA-MBP",
+    "os": "macOS 15.2",
+    "agentVersion": "8.4.1"
+  },
+  "workSchedule": {
+    "days": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "start": "09:00",
+    "end": "17:00"
+  }
+}
+```
+
+</ResponseExample>

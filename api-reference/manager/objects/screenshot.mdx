@@ -1,0 +1,46 @@
+---
+title: "The Screenshot object"
+sidebarTitle: "The Screenshot object"
+description: "Screenshots captured according to team settings."
+---
+
+An image captured during a work session, according to team settings.
+
+Every screenshots endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="employeeId" type="string">
+</ResponseField>
+<ResponseField name="takenAt" type="string (date-time)">
+</ResponseField>
+<ResponseField name="app" type="string">
+</ResponseField>
+<ResponseField name="url" type="string (uri)">
+</ResponseField>
+<ResponseField name="blurred" type="boolean">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/screenshots` | List screenshots |
+| `DELETE` | `/screenshots/{screenshotId}` | Delete a screenshot |
+
+<ResponseExample>
+
+```json The Screenshot object
+{
+  "id": "ss_6Wn3Vb",
+  "employeeId": "emp_5tR7wX",
+  "takenAt": "2026-12-07T10:14:33Z",
+  "app": "Figma",
+  "url": "https://cdn.insightful.io/s/ss_6Wn3Vb.webp?sig=…",
+  "blurred": false
+}
+```
+
+</ResponseExample>

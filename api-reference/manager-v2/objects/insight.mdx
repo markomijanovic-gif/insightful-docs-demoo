@@ -1,0 +1,45 @@
+---
+title: "The Insight object"
+sidebarTitle: "The Insight object"
+description: ""
+---
+
+
+
+Every insights endpoint in the Manager API v2 (beta) returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="severity" type="enum">
+  One of `info`, `warning`, `critical`.
+</ResponseField>
+<ResponseField name="title" type="string">
+</ResponseField>
+<ResponseField name="detail" type="string">
+</ResponseField>
+<ResponseField name="createdAt" type="string (date-time)">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/insights` | List insights |
+| `GET` | `/insights/burnout-risk` | Get burnout risk |
+| `POST` | `/insights/ask` | Ask a question |
+
+<ResponseExample>
+
+```json The Insight object
+{
+  "id": "ins_9Dk2Lp",
+  "severity": "warning",
+  "title": "Meeting load up 34% this week",
+  "detail": "Engineering spent 14.2 h per person in meetings, up from 10.6 h.",
+  "createdAt": "2026-12-07T09:00:00Z"
+}
+```
+
+</ResponseExample>

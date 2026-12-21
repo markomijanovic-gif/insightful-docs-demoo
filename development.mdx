@@ -1,0 +1,158 @@
+---
+title: "Developer resources"
+description: "Set up your development environment and learn about the Insightful platform."
+mode: "wide"
+---
+
+<div className="dev-start">
+  <div className="dev-start-text">
+    <p className="dev-eyebrow">Start here</p>
+    <h2 className="dev-start-title">Integrate with Insightful using AI agents</h2>
+    <p className="dev-start-body">Point Claude, Cursor or ChatGPT at these docs through MCP and llms.txt, then make your first call with a sandbox token.</p>
+    <div className="dev-start-actions">
+      <a className="dev-btn dev-btn-primary" href="/quickstart">Start the quickstart</a>
+      <a className="dev-btn dev-btn-secondary" href="/guides/ai-agents">Build with agents</a>
+    </div>
+  </div>
+  <div className="dev-start-code">
+
+```bash Terminal
+export INSIGHTFUL_API_TOKEN="ins_test_..."
+curl https://sandbox.api.insightful.io/v1/employees?limit=5 \
+  -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN"
+```
+
+  </div>
+</div>
+
+## Essentials
+
+<div className="dev-grid">
+  <a className="dev-item" href="/quickstart">
+    <span className="dev-item-icon"><Icon icon="rocket" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Quickstart</span>
+      <span className="dev-item-desc">Make your first Insightful API call in under five minutes.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/authentication">
+    <span className="dev-item-icon"><Icon icon="key" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Authentication</span>
+      <span className="dev-item-desc">Create an API token and authenticate every request.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/api-reference/introduction">
+    <span className="dev-item-icon"><Icon icon="code" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">APIs</span>
+      <span className="dev-item-desc">Browse the complete Insightful REST API reference.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/guides/ai-agents">
+    <span className="dev-item-icon"><Icon icon="robot" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Build with agents</span>
+      <span className="dev-item-desc">Connect Claude, Cursor or ChatGPT to these docs through MCP and llms.txt.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/guides/webhooks">
+    <span className="dev-item-icon"><Icon icon="bolt" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Webhooks</span>
+      <span className="dev-item-desc">Get notified in real time when something happens in your organization.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/guides/productivity-report">
+    <span className="dev-item-icon"><Icon icon="chart-pie" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Productivity reports</span>
+      <span className="dev-item-desc">Combine productivity and app usage data into a weekly team report.</span>
+    </span>
+  </a>
+</div>
+
+## Core concepts
+
+<div className="dev-grid">
+  <a className="dev-item" href="/concepts/data-model">
+    <span className="dev-item-icon"><Icon icon="diagram-project" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Data model</span>
+      <span className="dev-item-desc">How employees, teams, projects and activity relate.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/pagination">
+    <span className="dev-item-icon"><Icon icon="list-ol" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Pagination</span>
+      <span className="dev-item-desc">Page through list endpoints with cursors.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/errors">
+    <span className="dev-item-icon"><Icon icon="triangle-exclamation" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Errors</span>
+      <span className="dev-item-desc">Handle errors that share one shape and a stable code.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/concepts/rate-limits">
+    <span className="dev-item-icon"><Icon icon="gauge" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Rate limits</span>
+      <span className="dev-item-desc">Learn the limits per token and how to stay under them.</span>
+    </span>
+  </a>
+</div>
+
+## Versioning
+
+<div className="dev-grid">
+  <a className="dev-item" href="/changelog">
+    <span className="dev-item-icon"><Icon icon="clock-rotate-left" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Changelog</span>
+      <span className="dev-item-desc">Keep track of changes and upgrades to the Insightful API.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/v2/index">
+    <span className="dev-item-icon"><Icon icon="sparkles" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">API v2 (beta)</span>
+      <span className="dev-item-desc">Explore AI-powered Insights built on your workforce data.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="/v2/migration">
+    <span className="dev-item-icon"><Icon icon="arrow-right-arrow-left" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Migrate from v1</span>
+      <span className="dev-item-desc">Adopt v2 endpoints one by one while v1 keeps working.</span>
+    </span>
+  </a>
+</div>
+
+## Support and resources
+
+<div className="dev-grid">
+  <a className="dev-item" href="https://help.insightful.io">
+    <span className="dev-item-icon"><Icon icon="life-ring" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Help center</span>
+      <span className="dev-item-desc">Find product guides and answers for admins and employees.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="https://status.insightful.io">
+    <span className="dev-item-icon"><Icon icon="signal" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">API status</span>
+      <span className="dev-item-desc">Check uptime and incidents for the Insightful API.</span>
+    </span>
+  </a>
+  <a className="dev-item" href="mailto:support@insightful.io">
+    <span className="dev-item-icon"><Icon icon="envelope" color="#5A54F0" size={16} /></span>
+    <span className="dev-item-text">
+      <span className="dev-item-title">Developer support</span>
+      <span className="dev-item-desc">Reach the team that builds the Insightful API.</span>
+    </span>
+  </a>
+</div>

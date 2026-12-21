@@ -1,0 +1,56 @@
+---
+title: "The Productivity object"
+sidebarTitle: "The Productivity object"
+description: "Your own productivity and app usage. Managers' notes and scores of others are never included."
+---
+
+Your productivity for a period. Unlike the Manager API, there is no per-employee breakdown and no team comparison.
+
+Every my productivity endpoint in the Employee API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="from" type="string (date-time)">
+</ResponseField>
+<ResponseField name="to" type="string (date-time)">
+</ResponseField>
+<ResponseField name="productiveSeconds" type="integer">
+</ResponseField>
+<ResponseField name="totalSeconds" type="integer">
+</ResponseField>
+<ResponseField name="productivityScore" type="number">
+</ResponseField>
+<ResponseField name="topApps" type="array of objects">
+  <Expandable title="child attributes">
+    <ResponseField name="name" type="string">
+    </ResponseField>
+    <ResponseField name="seconds" type="integer">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/productivity` | Get my productivity |
+
+<ResponseExample>
+
+```json The MyProductivity object
+{
+  "from": "2026-12-07T00:00:00Z",
+  "to": "2026-12-14T00:00:00Z",
+  "productiveSeconds": 103320,
+  "totalSeconds": 129600,
+  "productivityScore": 0.8,
+  "topApps": [
+    {
+      "name": "Figma",
+      "seconds": 52200
+    }
+  ]
+}
+```
+
+</ResponseExample>

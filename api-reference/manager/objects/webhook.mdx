@@ -1,0 +1,45 @@
+---
+title: "The Webhook object"
+sidebarTitle: "The Webhook object"
+description: "Real-time notifications about events in your organization."
+---
+
+An endpoint that receives real-time events.
+
+Every webhooks endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="url" type="string (uri)">
+</ResponseField>
+<ResponseField name="events" type="array of strings">
+</ResponseField>
+<ResponseField name="active" type="boolean">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/webhooks` | List webhook endpoints |
+| `POST` | `/webhooks` | Create a webhook endpoint |
+| `DELETE` | `/webhooks/{webhookId}` | Delete a webhook endpoint |
+| `EVENT` | `employee.clocked_in` | Employee clocked in |
+
+<ResponseExample>
+
+```json The Webhook object
+{
+  "id": "wh_1aB2cD",
+  "url": "https://example.com/insightful/webhooks",
+  "events": [
+    "employee.clocked_in",
+    "employee.clocked_out"
+  ],
+  "active": true
+}
+```
+
+</ResponseExample>

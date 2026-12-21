@@ -1,0 +1,21 @@
+---
+title: "Employee API"
+description: "Self-service access to an employee's own time, tasks and productivity."
+---
+
+The Employee API lets an employee, or an app they authorize, read and manage **their own** data. Every response is limited to the token owner, and objects have fewer fields than in the Manager API.
+
+<CardGroup cols={2}>
+  <Card title="Base URL" icon="server">`https://api.insightful.io/v1/me`</Card>
+  <Card title="Who can use it" icon="user">Any employee. Create a personal token in **Profile → API access**.</Card>
+</CardGroup>
+
+## What you can do
+
+- Read your profile and change your time zone.
+- See your time entries and request manual time for offline work.
+- Request vacation and sick leave.
+- List the tasks assigned to you.
+- See your own productivity score and top apps.
+
+<Note>Need data about other people, pay rates or screenshots? Use the [Manager API](/api-reference/manager/introduction).</Note>

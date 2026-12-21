@@ -1,0 +1,65 @@
+---
+title: "The Profile object"
+sidebarTitle: "The Profile object"
+description: "Your own employee profile."
+---
+
+Your own employee profile. It has fewer fields than the Manager API's Employee object: no pay rate, role or device details.
+
+Every profile endpoint in the Employee API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+  Your employee ID.
+</ResponseField>
+<ResponseField name="name" type="string">
+  Your full name.
+</ResponseField>
+<ResponseField name="email" type="string (email)">
+  Your work email.
+</ResponseField>
+<ResponseField name="title" type="string">
+  Your job title.
+</ResponseField>
+<ResponseField name="team" type="object">
+  Your team, with only its name.
+  <Expandable title="child attributes">
+    <ResponseField name="id" type="string">
+    </ResponseField>
+    <ResponseField name="name" type="string">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="timezone" type="string">
+  Your time zone. You can change it.
+</ResponseField>
+<ResponseField name="trackingMode" type="enum">
+  How your time is tracked. Set by your manager. One of `automatic`, `manual`, `project_based`.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/profile` | Retrieve my profile |
+| `PATCH` | `/profile` | Update my profile |
+
+<ResponseExample>
+
+```json The Profile object
+{
+  "id": "emp_5tR7wX",
+  "name": "Ana Petrović",
+  "email": "ana.petrovic@acme.com",
+  "title": "Senior Product Designer",
+  "team": {
+    "id": "team_8fK2mQ",
+    "name": "Product Design"
+  },
+  "timezone": "Europe/Belgrade",
+  "trackingMode": "automatic"
+}
+```
+
+</ResponseExample>
