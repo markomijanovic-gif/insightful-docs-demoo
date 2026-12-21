@@ -815,7 +815,7 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side)) !important; max-width: 80rem !important; }
 }
 
-/* ---------- Text only mode (third option in the theme menu, set by text-mode.js) ---------- */
+/* ---------- Azat Mode, text only (third option in the theme menu, set by text-mode.js) ---------- */
 #theme-preference-menu-item-text:not(.ins-tm-active) > svg:last-child { visibility: hidden; }
 .ins-tm-inactive { color: inherit !important; font-weight: 400 !important; }
 .ins-tm-inactive > svg:last-child { visibility: hidden; }

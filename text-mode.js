@@ -1,6 +1,6 @@
 /*
- * Adds a third display mode, "Text only", to the theme menu next to Light and Dark.
- * Text only drops every color, image and icon and shows the page as plain black text on white.
+ * Adds a third display mode, "Azat Mode", to the theme menu next to Light and Dark.
+ * Azat Mode is a text-only view: it drops every color, image and icon and shows the page as plain black text on white.
  * The choice is kept in localStorage, so it stays on across pages and visits.
  */
 (function () {
@@ -45,9 +45,9 @@
     var icon = item.querySelector('div svg');
     if (icon) icon.outerHTML = ICON;
     var label = item.querySelector('div span');
-    if (label) label.textContent = 'Text only';
+    if (label) label.textContent = 'Azat Mode';
     var sr = item.querySelector('.sr-only');
-    if (sr) sr.textContent = 'Switch to text only mode';
+    if (sr) sr.textContent = 'Switch to Azat Mode (text only)';
     item.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
