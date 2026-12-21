@@ -2,7 +2,7 @@
  * Custom search window. Opens from the search bar, Ctrl+K / Cmd+K or "/".
  * Searches endpoints, models, fields, guides and errors from search-index.js
  * (built by scripts/build-search-index.py), with type filters, a "Search in" scope,
- * keyboard navigation and a shareable link (?search=...&type=...&scope=...).
+ * keyboard navigation and a shareable link (?find=...&type=...&scope=...).
  */
 (function () {
   if (window.__insSearch) return;
@@ -293,9 +293,11 @@
   function linkFor() {
     var u = new URL(location.href);
     u.hash = '';
-    u.searchParams.set('search', state.q);
+    u.searchParams.set('find', state.q);
     if (state.type !== 'all') u.searchParams.set('type', state.type); else u.searchParams.delete('type');
     if (state.scope !== 'all') u.searchParams.set('scope', state.scope); else u.searchParams.delete('scope');
+    // Mintlify opens its own search for ?search=, so the link uses ?find= instead.
+    u.searchParams.delete('search');
     return u.href;
   }
 
@@ -363,12 +365,12 @@
     document.addEventListener(type, fromSearchBar, true);
   });
 
-  // Open from a shared link such as ?search=hourlyRate&type=model&scope=manager.
+  // Open from a shared link such as ?find=hourlyRate&type=model&scope=manager.
   try {
     var p = new URLSearchParams(location.search);
-    if (p.has('search')) {
+    if (p.has('find')) {
       var start = function () {
-        open({ q: p.get('search') || '', type: p.get('type') || 'all', scope: p.get('scope') || 'all' });
+        open({ q: p.get('find') || '', type: p.get('type') || 'all', scope: p.get('scope') || 'all' });
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
       else setTimeout(start, 300);
