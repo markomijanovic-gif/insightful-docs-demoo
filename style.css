@@ -814,3 +814,60 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   div:has(> #content-side-layout pre) > #content-side-layout { max-width: var(--ins-side) !important; width: var(--ins-side) !important; flex-shrink: 0; }
   div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side)) !important; max-width: 80rem !important; }
 }
+
+/* ---------- Text only mode (third option in the theme menu, set by text-mode.js) ---------- */
+#theme-preference-menu-item-text:not(.ins-tm-active) > svg:last-child { visibility: hidden; }
+.ins-tm-inactive { color: inherit !important; font-weight: 400 !important; }
+.ins-tm-inactive > svg:last-child { visibility: hidden; }
+
+html.ins-text-mode,
+html.ins-text-mode body { background: #fff !important; color-scheme: light; }
+html.ins-text-mode *,
+html.ins-text-mode *::before,
+html.ins-text-mode *::after {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: #d4d4d4 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  outline-color: #111 !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+html.ins-text-mode img,
+html.ins-text-mode picture,
+html.ins-text-mode video,
+html.ins-text-mode iframe,
+html.ins-text-mode canvas,
+html.ins-text-mode .nav-anchor > div:first-child { display: none !important; }
+/* Bars and pop-ups that sit over the page keep a white background so text does not overlap. */
+html.ins-text-mode #navbar,
+html.ins-text-mode #navbar > div,
+html.ins-text-mode [role="menu"],
+html.ins-text-mode [role="dialog"],
+html.ins-text-mode [role="listbox"],
+html.ins-text-mode #ins-ask-panel,
+html.ins-text-mode #content-side-layout pre { background-color: #fff !important; }
+html.ins-text-mode #content a,
+html.ins-text-mode .ins-key { text-decoration: underline !important; }
+html.ins-text-mode #navigation-items li[data-active="true"] > a { font-weight: 700 !important; }
+html.ins-text-mode #theme-preference-menu-trigger [data-theme-preference-icon] { display: none !important; }
+html.ins-text-mode #theme-preference-menu-trigger::before {
+  content: "T";
+  font: 600 15px/18px Georgia, serif;
+  width: 18px;
+  text-align: center;
+}
+html.ins-text-mode #navigation-items .method-nav-pill > span,
+html.ins-text-mode #navigation-items li[data-active="true"] > a .method-nav-pill > span {
+  background: none !important;
+  color: #111 !important;
+  box-shadow: none !important;
+  border: 1px solid #d4d4d4 !important;
+}
+html.ins-text-mode [class*="fixed"],
+html.ins-text-mode [class*="sticky"] > form,
+html.ins-text-mode textarea { background-color: #fff !important; }
+html.ins-text-mode a:has(> img.nav-logo)::before { content: "Insightful"; font-weight: 700; font-size: 1.15rem; }
