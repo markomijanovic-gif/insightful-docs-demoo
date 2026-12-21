@@ -917,3 +917,175 @@ html.ins-text-mode:not(#ins-x) #ins-version-filter button[aria-pressed="true"] {
 .ins-route-post { color: #635bff; background: rgba(99, 91, 255, .1); }
 .ins-route-patch { color: #d97706; background: rgba(217, 119, 6, .1); }
 .ins-route-delete { color: #e11d48; background: rgba(225, 29, 72, .1); }
+
+/* ---------- Custom search window (search.js) ---------- */
+#ins-search {
+  --s-bg: #ffffff;
+  --s-text: #1a1b25;
+  --s-muted: #687385;
+  --s-line: #e6e8ef;
+  --s-soft: #f5f5fb;
+  --s-hover: #f1f0ff;
+  --s-accent: #635bff;
+  --s-mark: rgba(99, 91, 255, .16);
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  font-size: 15px;
+}
+.dark #ins-search {
+  --s-bg: #15103a;
+  --s-text: #f4f3ff;
+  --s-muted: #a7a3c9;
+  --s-line: rgba(255, 255, 255, .09);
+  --s-soft: rgba(255, 255, 255, .05);
+  --s-hover: rgba(255, 255, 255, .07);
+  --s-accent: #8f89ff;
+  --s-mark: rgba(143, 137, 255, .28);
+}
+#ins-search.ins-s-open { display: block; }
+html.ins-s-lock { overflow: hidden; }
+.ins-s-backdrop { position: absolute; inset: 0; background: rgba(13, 5, 54, .45); backdrop-filter: blur(3px); }
+.ins-s-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(940px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 96px));
+  margin: 64px auto 0;
+  background: var(--s-bg);
+  color: var(--s-text);
+  border: 1px solid var(--s-line);
+  border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(13, 5, 54, .35);
+  overflow: hidden;
+}
+.ins-s-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--s-line); color: var(--s-muted); }
+.ins-s-head input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--s-text);
+  font-size: 18px;
+}
+.ins-s-head input::placeholder { color: var(--s-muted); }
+#ins-search kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--s-line);
+  border-radius: 6px;
+  background: var(--s-soft);
+  color: var(--s-text);
+  font: 600 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.ins-s-esc { cursor: pointer; }
+.ins-s-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--s-line);
+}
+.ins-s-types, .ins-s-scopes { display: flex; flex-wrap: wrap; gap: 4px; }
+.ins-s-types button, .ins-s-scopes button {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  color: var(--s-muted);
+  font-weight: 600;
+  font-size: 14px;
+}
+.ins-s-types button:hover, .ins-s-scopes button:hover { color: var(--s-text); }
+.ins-s-types button[aria-selected="true"] { background: var(--s-hover); color: var(--s-accent); }
+.ins-s-scope { display: flex; align-items: center; gap: 8px; color: var(--s-muted); font-size: 13.5px; }
+.ins-s-scopes { padding: 2px; border: 1px solid var(--s-line); border-radius: 10px; }
+.ins-s-scopes button[aria-pressed="true"] { border-color: var(--s-accent); color: var(--s-text); }
+.ins-s-body { overflow-y: auto; padding: 6px 10px 10px; }
+.ins-s-label {
+  margin: 14px 8px 8px;
+  color: var(--s-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.ins-s-try { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 4px; }
+.ins-s-chip {
+  padding: 5px 13px;
+  border: 1px solid var(--s-line);
+  border-radius: 999px;
+  color: var(--s-text);
+  font-size: 14px;
+}
+.ins-s-chip:hover { border-color: var(--s-accent); color: var(--s-accent); }
+.ins-s-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.ins-s-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  color: var(--s-text) !important;
+  text-decoration: none !important;
+}
+.ins-s-item[aria-selected="true"] { background: var(--s-hover); border-left-color: var(--s-accent); }
+.ins-s-badge {
+  flex: 0 0 4.1rem;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: var(--s-soft);
+  color: var(--s-muted);
+  font: 700 11.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.ins-s-get { color: #0e9f6e; background: rgba(14, 159, 110, .12); }
+.ins-s-post { color: #635bff; background: rgba(99, 91, 255, .12); }
+.ins-s-patch, .ins-s-put { color: #d97706; background: rgba(217, 119, 6, .12); }
+.ins-s-delete { color: #e11d48; background: rgba(225, 29, 72, .12); }
+.dark .ins-s-get { color: #34d399; }
+.dark .ins-s-post { color: #a5a0ff; }
+.ins-s-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ins-s-title { font-weight: 600; font-size: 15.5px; }
+.ins-s-title code {
+  margin-left: 10px;
+  color: var(--s-muted);
+  font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: none !important;
+  padding: 0 !important;
+}
+.ins-s-title mark { background: var(--s-mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+.ins-s-crumb { color: var(--s-muted); font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ins-s-crumb i { font-style: normal; margin: 0 7px; opacity: .7; }
+.ins-s-empty { padding: 28px 12px; color: var(--s-muted); text-align: center; }
+.ins-s-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--s-line);
+  color: var(--s-muted);
+  font-size: 13px;
+}
+.ins-s-foot span { display: inline-flex; align-items: center; gap: 4px; }
+.ins-s-copy { margin-left: auto; color: var(--s-accent); font-weight: 600; }
+.ins-s-copy:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .ins-s-panel { margin-top: 12px; max-height: calc(100vh - 24px); }
+  .ins-s-foot span { display: none; }
+  .ins-s-scope > span { display: none; }
+}
+html.ins-text-mode:not(#ins-x) #ins-search .ins-s-panel,
+html.ins-text-mode:not(#ins-x) #ins-search .ins-s-head input { background-color: #fff !important; }
+html.ins-text-mode:not(#ins-x) #ins-search .ins-s-item[aria-selected="true"] { text-decoration: underline !important; }
