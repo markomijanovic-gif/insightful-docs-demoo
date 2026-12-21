@@ -795,3 +795,22 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   color: #ffffff !important;
   box-shadow: none;
 }
+
+/* ---------- Fluid layout: fills the window at any size or browser zoom ---------- */
+:root { --ins-page-max: min(calc(100vw - 4rem), 160rem); }
+
+@media (min-width: 1600px) {
+  /* Let the page and top bar grow past Mintlify's fixed 92rem cap on wide windows or when zoomed out. */
+  #navbar .max-w-8xl,
+  div:has(> #sidebar) { max-width: var(--ins-page-max) !important; }
+  #sidebar { width: clamp(17rem, 15vw, 20rem) !important; }
+}
+
+@media (min-width: 1280px) {
+  :root { --ins-side: clamp(22rem, 30vw, 48rem); }
+  /* Keep text lines readable on very wide screens. */
+  #content-area { max-width: 58rem !important; }
+  /* Pages with a code panel on the right (API endpoints and object pages): grow both columns. */
+  div:has(> #content-side-layout pre) > #content-side-layout { max-width: var(--ins-side) !important; width: var(--ins-side) !important; flex-shrink: 0; }
+  div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side)) !important; max-width: 80rem !important; }
+}
