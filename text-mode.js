@@ -1,6 +1,6 @@
 /*
  * Adds a third display mode, "Azat Mode", to the theme menu next to Light and Dark.
- * Azat Mode is a text-only view: it drops every color, image and icon and shows the page as plain black text on white.
+ * Azat Mode is a plain reading view: white background, dark text, blue links, no tinted boxes or shadows.
  * The choice is kept in localStorage, so it stays on across pages and visits.
  */
 (function () {

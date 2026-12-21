@@ -815,34 +815,59 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side)) !important; max-width: 80rem !important; }
 }
 
-/* ---------- Azat Mode, text only (third option in the theme menu, set by text-mode.js) ---------- */
+/* ---------- Azat Mode (third option in the theme menu, set by text-mode.js) ----------
+ * A plain reading view in the spirit of a classic docs page: white background, dark text,
+ * blue links, hairline dividers, no tinted boxes, shadows or gradients. Images stay. */
 #theme-preference-menu-item-text:not(.ins-tm-active) > svg:last-child { visibility: hidden; }
 .ins-tm-inactive { color: inherit !important; font-weight: 400 !important; }
 .ins-tm-inactive > svg:last-child { visibility: hidden; }
 
+html.ins-text-mode {
+  --az-text: #1a1b25;
+  --az-body: #30313d;
+  --az-muted: #545969;
+  --az-link: #533afd;
+  --az-line: #e3e8ee;
+}
 html.ins-text-mode,
-html.ins-text-mode:not(#ins-x) body { background: #fff !important; color: #111 !important; color-scheme: light; }
-/* The :not(#ins-x) part adds id-level weight so this also beats Mintlify's dark-mode code block colors. */
+html.ins-text-mode:not(#ins-x) body { background: #fff !important; color: var(--az-body) !important; color-scheme: light; }
+/* The :not(#ins-x) part adds id-level weight so this also beats Mintlify's dark-mode colors. */
 html.ins-text-mode:not(#ins-x) body *,
 html.ins-text-mode:not(#ins-x) body *::before,
 html.ins-text-mode:not(#ins-x) body *::after {
-  color: #111 !important;
-  -webkit-text-fill-color: #111 !important;
+  color: var(--az-body) !important;
+  -webkit-text-fill-color: currentColor !important;
   background-color: transparent !important;
   background-image: none !important;
-  border-color: #d4d4d4 !important;
+  border-color: var(--az-line) !important;
   box-shadow: none !important;
   text-shadow: none !important;
-  outline-color: #111 !important;
+  outline-color: var(--az-link) !important;
   filter: none !important;
   backdrop-filter: none !important;
 }
-html.ins-text-mode:not(#ins-x) img,
-html.ins-text-mode:not(#ins-x) picture,
-html.ins-text-mode:not(#ins-x) video,
-html.ins-text-mode:not(#ins-x) iframe,
-html.ins-text-mode:not(#ins-x) canvas,
+html.ins-text-mode:not(#ins-x) body :is(h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 *, h4 *, strong, b, th) { color: var(--az-text) !important; }
+html.ins-text-mode:not(#ins-x) body h1 { font-weight: 700 !important; letter-spacing: -.02em; }
+html.ins-text-mode:not(#ins-x) #content-area header p,
+html.ins-text-mode:not(#ins-x) #content-area .text-lg { color: var(--az-text) !important; }
+
+/* Links and the current page are blue, everything else stays dark. */
+html.ins-text-mode:not(#ins-x) #content-area a,
+html.ins-text-mode:not(#ins-x) #content-area a *,
+html.ins-text-mode:not(#ins-x) .ins-key,
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a,
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a *:not(.method-nav-pill *) { color: var(--az-link) !important; }
+html.ins-text-mode:not(#ins-x) #content-area a { text-decoration: none !important; }
+html.ins-text-mode:not(#ins-x) #content-area a:hover { text-decoration: underline !important; }
+html.ins-text-mode:not(#ins-x) .ins-key { text-decoration: underline dotted !important; }
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a { font-weight: 600 !important; }
+html.ins-text-mode:not(#ins-x) #navigation-items a,
+html.ins-text-mode:not(#ins-x) #navigation-items button { color: var(--az-body) !important; }
+html.ins-text-mode:not(#ins-x) #sidebar { border-right: 1px solid var(--az-line) !important; }
+
+/* Hide decorative icon tiles; keep content images and the logo. */
 html.ins-text-mode:not(#ins-x) .nav-anchor > div:first-child { display: none !important; }
+
 /* Bars and pop-ups that sit over the page keep a white background so text does not overlap. */
 html.ins-text-mode:not(#ins-x) #navbar,
 html.ins-text-mode:not(#ins-x) #navbar > div,
@@ -850,28 +875,29 @@ html.ins-text-mode:not(#ins-x) [role="menu"],
 html.ins-text-mode:not(#ins-x) [role="dialog"],
 html.ins-text-mode:not(#ins-x) [role="listbox"],
 html.ins-text-mode:not(#ins-x) #ins-ask-panel,
-html.ins-text-mode:not(#ins-x) #content-side-layout pre { background-color: #fff !important; }
-html.ins-text-mode:not(#ins-x) #content a,
-html.ins-text-mode:not(#ins-x) .ins-key { text-decoration: underline !important; }
-html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a { font-weight: 700 !important; }
-html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger [data-theme-preference-icon] { display: none !important; }
-html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger::before {
-  content: "T";
-  font: 600 15px/18px Georgia, serif;
-  width: 18px;
-  text-align: center;
-}
-html.ins-text-mode:not(#ins-x) #navigation-items .method-nav-pill > span,
-html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a .method-nav-pill > span {
-  background: none !important;
-  color: #111 !important;
-  box-shadow: none !important;
-  border: 1px solid #d4d4d4 !important;
-}
 html.ins-text-mode:not(#ins-x) [class*="fixed"],
 html.ins-text-mode:not(#ins-x) [class*="sticky"] > form,
 html.ins-text-mode:not(#ins-x) textarea { background-color: #fff !important; }
-html.ins-text-mode:not(#ins-x) a:has(> img.nav-logo)::before { content: "Insightful"; font-weight: 700; font-size: 1.15rem; }
+
+/* Code: white with a hairline border and dark text. */
+html.ins-text-mode:not(#ins-x) pre,
+html.ins-text-mode:not(#ins-x) pre * { color: var(--az-text) !important; }
+html.ins-text-mode:not(#ins-x) :not(pre) > code { border: 1px solid var(--az-line) !important; border-radius: 4px; }
+
+/* Method labels become plain text. */
+html.ins-text-mode:not(#ins-x) #navigation-items .method-nav-pill > span,
+html.ins-text-mode:not(#ins-x) #navigation-items li[data-active="true"] > a .method-nav-pill > span {
+  background: none !important;
+  color: var(--az-muted) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger [data-theme-preference-icon] { display: none !important; }
+html.ins-text-mode:not(#ins-x) #theme-preference-menu-trigger::before {
+  content: "Az";
+  font: 600 13px/18px system-ui, sans-serif;
+  color: var(--az-text) !important;
+}
 
 /* ---------- API version filter above the sidebar (version-filter.js) ---------- */
 #ins-version-filter {
@@ -909,7 +935,7 @@ html.ins-text-mode:not(#ins-x) a:has(> img.nav-logo)::before { content: "Insight
 .dark #ins-version-filter button { color: #d1d5db; }
 .dark #ins-version-filter button[aria-pressed="true"] { color: #fff; }
 .ins-ver-hidden { display: none !important; }
-html.ins-text-mode:not(#ins-x) #ins-version-filter button[aria-pressed="true"] { text-decoration: underline; font-weight: 700; }
+html.ins-text-mode:not(#ins-x) #ins-version-filter button[aria-pressed="true"] { color: var(--az-link) !important; font-weight: 700; }
 
 /* ---------- RLHF route explorer ---------- */
 .ins-route-method { display: inline-block; min-width: 3.4rem; padding: 1px 6px; margin-right: 6px; border-radius: 6px; font-size: 11px; font-weight: 700; text-align: center; }
@@ -1088,4 +1114,5 @@ html.ins-s-lock { overflow: hidden; }
 }
 html.ins-text-mode:not(#ins-x) #ins-search .ins-s-panel,
 html.ins-text-mode:not(#ins-x) #ins-search .ins-s-head input { background-color: #fff !important; }
-html.ins-text-mode:not(#ins-x) #ins-search .ins-s-item[aria-selected="true"] { text-decoration: underline !important; }
+html.ins-text-mode:not(#ins-x) #ins-search .ins-s-item[aria-selected="true"] { border-left-color: var(--az-link) !important; }
+html.ins-text-mode:not(#ins-x) #ins-search .ins-s-item[aria-selected="true"] .ins-s-title { color: var(--az-link) !important; }
