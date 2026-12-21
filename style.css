@@ -716,3 +716,82 @@ html.dark #navigation-items .sidebar-group-header { color: var(--ins-muted); }
   margin-left: 0;
   color: var(--ins-muted);
 }
+
+/* ---------- Modern sidebar anchors (Help center, Insightful.io) ---------- */
+#sidebar .nav-anchor,
+[data-layout-item="sidebar"] .nav-anchor {
+  color: var(--ins-text);
+  font-weight: 500;
+}
+#sidebar .nav-anchor > div,
+[data-layout-item="sidebar"] .nav-anchor > div {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 12px;
+  padding: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #8b87ff 0%, #635bff 55%, #533afd 100%) !important;
+  box-shadow: 0 1px 2px rgba(83, 58, 253, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --tw-ring-shadow: 0 0 #0000 !important;
+  filter: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#sidebar .nav-anchor > div svg,
+[data-layout-item="sidebar"] .nav-anchor > div svg {
+  width: 15px;
+  height: 15px;
+  background-color: #ffffff !important;
+  opacity: 1;
+}
+#sidebar .nav-anchor:hover,
+[data-layout-item="sidebar"] .nav-anchor:hover { color: var(--ins-heading); }
+#sidebar .nav-anchor:hover > div,
+[data-layout-item="sidebar"] .nav-anchor:hover > div {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px -2px rgba(83, 58, 253, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Modern HTTP method pills in the sidebar ---------- */
+.method-nav-pill { width: 3rem !important; }
+.method-nav-pill > span {
+  display: inline-block;
+  min-width: 2.65rem;
+  padding: 2px 0 !important;
+  border-radius: 5px !important;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.35 !important;
+  box-shadow: inset 0 0 0 1px currentColor;
+  --pill: #64748b;
+  color: var(--pill) !important;
+  background: color-mix(in srgb, var(--pill) 10%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pill) 28%, transparent);
+}
+.method-nav-pill > span[class*="green"],
+.method-nav-pill > span[class*="2AB673"] { --pill: #0e9f6e; }
+.method-nav-pill > span[class*="blue"] { --pill: #635bff; }
+.method-nav-pill > span[class*="orange"],
+.method-nav-pill > span[class*="amber"] { --pill: #d97706; }
+.method-nav-pill > span[class*="yellow"] { --pill: #b7791f; }
+.method-nav-pill > span[class*="red"] { --pill: #e11d48; }
+.method-nav-pill > span[class*="purple"],
+.method-nav-pill > span[class*="pink"] { --pill: #c026d3; }
+html.dark .method-nav-pill > span[class*="green"],
+html.dark .method-nav-pill > span[class*="2AB673"] { --pill: #34d399; }
+html.dark .method-nav-pill > span[class*="blue"] { --pill: #a5a2ff; }
+html.dark .method-nav-pill > span[class*="orange"],
+html.dark .method-nav-pill > span[class*="amber"] { --pill: #fbbf24; }
+html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
+
+/* The active page pill keeps its own colors */
+#navigation-items li[data-active="true"] > a .method-nav-pill > span { color: var(--pill) !important; }
+#navigation-items li[data-active="true"] > a .method-nav-pill > span {
+  background: var(--pill) !important;
+  color: #ffffff !important;
+  box-shadow: none;
+}
