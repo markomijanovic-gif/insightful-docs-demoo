@@ -812,7 +812,7 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   #content-area { max-width: 58rem !important; }
   /* Pages with a code panel on the right (API endpoints and object pages): grow both columns. */
   div:has(> #content-side-layout pre) > #content-side-layout { max-width: var(--ins-side) !important; width: var(--ins-side) !important; flex-shrink: 0; }
-  div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side)) !important; max-width: 80rem !important; }
+  div:has(> #content-side-layout pre) > #content-area { width: calc(100% - var(--ins-side) - 3rem) !important; max-width: 80rem !important; }
 }
 
 /* ---------- Azat Mode (third option in the theme menu, set by text-mode.js) ----------
@@ -1251,16 +1251,17 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
   align-items: center;
   gap: 8px;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 10px;
   border: 1px solid var(--ins-border, #e3e8ee);
   border-radius: 9px;
   color: var(--ins-muted, #687385);
-  font-size: 14px;
+  font-size: 13.5px;
   background: transparent;
 }
 #ins-side-tools button:hover { border-color: var(--ins-primary, #635bff); color: var(--ins-heading, #1a1b25); }
 #ins-side-tools .ins-find { flex: 1; min-width: 0; }
-#ins-side-tools .ins-find span { flex: 1; text-align: left; }
+#ins-side-tools .ins-find span { flex: 1; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ins-side-tools .ins-ask { flex: 0 0 auto; white-space: nowrap; }
 #ins-side-tools kbd {
   padding: 0 6px;
   border: 1px solid var(--ins-border, #e3e8ee);
