@@ -21,24 +21,34 @@ security:
 tags:
 - name: Employees
   description: People whose work activity is tracked by Insightful.
+  x-object: Employee
 - name: Teams
   description: Groups of employees that share settings and managers.
+  x-object: Team
 - name: Projects
   description: Projects and tasks employees log time against.
+  x-object: Project
 - name: Time tracking
   description: Work sessions and manual time entries.
+  x-object: TimeEntry
 - name: Activity
   description: App and website usage collected by the Insightful agent.
+  x-object: AppUsage
 - name: Attendance
   description: Clock-ins, absences and overtime against each employee's schedule.
+  x-object: AttendanceDay
 - name: Productivity
   description: Aggregated productivity reports.
+  x-object: ProductivitySummary
 - name: Screenshots
   description: Screenshots captured according to team settings.
+  x-object: Screenshot
 - name: Webhooks
   description: Real-time notifications about events in your organization.
+  x-object: Webhook
 - name: Insights
-  description: AI-generated insights about teams. Beta, served under `/v2`.
+  description: An AI-generated observation about a team. Beta, served under `/v2`.
+  x-object: Insight
 paths:
   /v1/employees:
     get:

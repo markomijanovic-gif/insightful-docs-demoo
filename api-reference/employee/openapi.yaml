@@ -14,14 +14,19 @@ security:
 tags:
 - name: Profile
   description: Your own employee profile.
+  x-object: Profile
 - name: My time
   description: Your tracked and manual time entries.
+  x-object: {schema: MyTimeEntry, title: Time Entry}
 - name: Time off
   description: Your vacation and sick leave requests.
+  x-object: TimeOffRequest
 - name: My work
   description: Projects and tasks assigned to you.
+  x-object: {schema: AssignedTask, title: Task}
 - name: My productivity
   description: Your own productivity and app usage. Managers' notes and scores of others are never included.
+  x-object: {schema: MyProductivity, title: Productivity}
 paths:
   /v1/me/profile:
     get:
