@@ -38,8 +38,8 @@ body {
 
 [data-layout-item="article"] {
   color: var(--ins-text);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 [data-layout-item="article"] h1,
@@ -69,8 +69,8 @@ body {
 /* Lead paragraph under the title, like Stripe's page intro */
 [data-layout-item="page-header"] p {
   color: var(--ins-muted);
-  font-size: 1.125rem;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 /* Links: brand color, no underline until hover */
@@ -691,7 +691,7 @@ html.dark #navigation-items .sidebar-group-header { color: var(--ins-muted); }
 #navigation-items li > button {
   border-radius: 6px;
   color: var(--ins-text);
-  font-size: 14.5px;
+  font-size: 13.5px;
 }
 #navigation-items li > a:hover,
 #navigation-items li > button:hover {
@@ -803,11 +803,11 @@ html.dark .method-nav-pill > span[class*="red"] { --pill: #fb7185; }
   /* Let the page and top bar grow past Mintlify's fixed 92rem cap on wide windows or when zoomed out. */
   #navbar .max-w-8xl,
   div:has(> #sidebar) { max-width: var(--ins-page-max) !important; }
-  #sidebar { width: clamp(17rem, 15vw, 20rem) !important; }
+  #sidebar { width: clamp(18.5rem, 16vw, 21rem) !important; }
 }
 
 @media (min-width: 1280px) {
-  :root { --ins-side: clamp(22rem, 30vw, 48rem); }
+  :root { --ins-side: clamp(21rem, 27vw, 44rem); }
   /* Keep text lines readable on very wide screens. */
   #content-area { max-width: 58rem !important; }
   /* Pages with a code panel on the right (API endpoints and object pages): grow both columns. */
@@ -1274,55 +1274,78 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
 #content-side-layout > * > *,
 .ins-flow-side > * { max-width: 100% !important; min-width: 0 !important; }
 
-/* Sidebar brand row: logo + "API" on the left, light/dark switch on the right (sidebar-tools.js). */
-#ins-side-brand { display: none; }
+/* ---------- Stripe-style chrome: one-row top bar, compact sidebar (sidebar-tools.js) ---------- */
+.ins-api-label { display: none; }
+#ins-top-tabs { display: none; }
 @media (min-width: 1024px) {
-  #ins-side-brand { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 14px; }
-  /* The logo moves from the top bar into the sidebar. */
-  #navbar a:has(> img.nav-logo) { visibility: hidden; }
+  :root { --topbar-tabs-height: 0rem !important; --sidebar-width: 18.5rem; }
+  /* The tabs row is replaced by tabs in the top row. */
+  #navbar .nav-tabs { visibility: hidden; }
+  #navbar div:has(> .nav-tabs) { height: 0 !important; overflow: hidden; }
+  #navbar, #navbar-transition, #navbar .max-w-8xl { height: auto; }
+
+  #navbar a:has(> img.nav-logo) { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+  /* Left group (logo + product switcher) keeps its size; the right group takes what is left. */
+  #navbar div:has(> a > img.nav-logo) { flex: 0 0 auto !important; gap: 20px; }
+  #navbar div:has(> a > img.nav-logo) > button { flex: 0 0 auto; max-width: none; }
+  #navbar div:has(> nav ul) { flex: 1 1 auto !important; min-width: 0; }
+  #navbar img.nav-logo { height: 22px !important; }
+  .ins-api-label {
+    display: inline;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: var(--ins-primary);
+    line-height: 1;
+    transform: translateY(1px);
+  }
+  .dark .ins-api-label { color: #a5a2ff; }
+
+  /* Right side: tabs, a thin divider, then Support / Sign in / CTA. */
+  #navbar nav ul { gap: 20px; }
+  #navbar nav ul > li { margin: 0 !important; }
+  #ins-top-tabs { display: flex; align-items: center; gap: 18px; padding-right: 20px; border-right: 1px solid var(--ins-border); height: 20px; }
+  .ins-top-tab {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ins-muted);
+    white-space: nowrap;
+    text-decoration: none !important;
+    border: 0 !important;
+    transition: color .15s;
+  }
+  .ins-top-tab:hover { color: var(--ins-heading); }
+  .ins-top-tab.is-active { color: var(--ins-primary-strong); font-weight: 600; }
+  .dark .ins-top-tab.is-active { color: #a5a2ff; }
+  #navbar nav .navbar-link a, #navbar nav .navbar-link { font-size: 13.5px; }
+  #topbar-cta-button a { font-size: 13px; padding-top: 6px; padding-bottom: 6px; }
+
+  /* Compact sidebar text, closer to Stripe. */
+  #navigation-items { font-size: 13.5px; line-height: 1.4; }
+  #navigation-items li > a, #navigation-items li > button { padding-top: 4px !important; padding-bottom: 4px !important; }
+  #navigation-items .sidebar-group-header h5, #navigation-items h5 { font-size: 11px !important; letter-spacing: .06em; margin-bottom: 4px; }
+  #navigation-items .sidebar-group-header { margin-top: 0; }
+  #navigation-items .method-nav-pill > span { font-size: 9.5px !important; }
+  #ins-side-tools button { font-size: 13px; padding: 7px 10px; }
+  #ins-side-tools { margin-top: 18px; }
 }
-.ins-brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none !important; border: 0 !important; }
-.ins-brand img { height: 24px; width: auto; }
-.ins-brand span { color: var(--ins-primary, #635bff); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
-.dark .ins-brand span { color: #a5a2ff; }
-.ins-logo-dark { display: none; }
-.dark .ins-logo-light { display: none; }
-.dark .ins-logo-dark { display: inline; }
-.ins-theme-switch {
-  position: relative;
-  width: 40px;
-  height: 24px;
-  border-radius: 999px;
-  background: #d5dbe3;
-  transition: background .2s;
-  flex: 0 0 auto;
+/* Narrower windows: drop the CTA first, then Support / Sign in, so the row never overlaps. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  #topbar-cta-button { display: none !important; }
+  #ins-top-tabs { gap: 16px; padding-right: 16px; }
 }
-.ins-theme-switch[aria-checked="true"] { background: var(--ins-primary, #635bff); }
-.ins-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
-  transition: transform .2s;
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #navbar nav ul > li.navbar-link { display: none !important; }
+  #ins-top-tabs { border-right: 0; padding-right: 0; gap: 14px; }
+  .ins-top-tab { font-size: 13px; }
 }
-.ins-knob::after {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: #f5b301;
+/* Slightly smaller page title, closer to Stripe. */
+@media (min-width: 1024px) {
+  #content-area h1, .ins-flow-main h1 { font-size: 28px !important; letter-spacing: -.02em; }
 }
-.ins-theme-switch[aria-checked="true"] .ins-knob { transform: translateX(16px); }
-.ins-theme-switch[aria-checked="true"] .ins-knob::after {
-  inset: 3px;
-  background: transparent;
-  box-shadow: inset -4px -2px 0 0 var(--ins-primary, #635bff);
+/* Body copy at 15px, like Stripe. Smaller UI text inside keeps its own size. */
+@media (min-width: 1024px) {
+  .mdx-content.prose { font-size: 15px; line-height: 1.6; }
+  .mdx-content.prose h2 { font-size: 21px; }
+  .mdx-content.prose h3 { font-size: 17px; }
 }
-/* Hide Mintlify's theme menu while the switch drives it. */
-html.ins-theme-switching #theme-preference-menu-content { opacity: 0 !important; }
-html.ins-text-mode:not(#ins-x) .ins-theme-switch { border: 1px solid var(--az-line) !important; }
-html.ins-text-mode:not(#ins-x) .ins-brand span { color: var(--az-link) !important; }

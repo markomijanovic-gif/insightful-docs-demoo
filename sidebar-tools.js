@@ -1,7 +1,6 @@
 /*
- * Builds the top of the sidebar on wide screens, the way the Stripe API reference does:
- * a row with the Insightful logo, an "API" label and a light/dark switch, and under it
- * "Find anything" (the custom search, search.js) and "Ask AI" (Mintlify's assistant).
+ * Stripe-style chrome on wide screens: "Find anything" (the custom search, search.js) and
+ * "Ask AI" (Mintlify's assistant) at the top of the sidebar, and a one-row top bar.
  * The navbar keeps its own search and assistant buttons on small screens.
  */
 (function () {
@@ -19,56 +18,13 @@
     if (ours) ours.click();
   }
 
-  function isDark() { return document.documentElement.classList.contains('dark'); }
-
-  // Switch theme through Mintlify's own theme menu so its saved preference stays in sync.
-  function toggleTheme() {
-    var want = isDark() ? 'light' : 'dark';
-    var trigger = document.getElementById('theme-preference-menu-trigger');
-    if (!trigger) return;
-    document.documentElement.classList.add('ins-theme-switching');
-    trigger.click();
-    var tries = 0;
-    (function pick() {
-      var item = document.getElementById('theme-preference-menu-item-' + want);
-      if (item) {
-        item.click();
-        setTimeout(function () { document.documentElement.classList.remove('ins-theme-switching'); syncSwitch(); }, 60);
-      } else if (tries++ < 20) {
-        setTimeout(pick, 25);
-      } else {
-        document.documentElement.classList.remove('ins-theme-switching');
-      }
-    })();
-  }
-
-  function syncSwitch() {
-    var sw = document.querySelector('#ins-side-brand .ins-theme-switch');
-    if (sw) sw.setAttribute('aria-checked', String(isDark()));
-  }
-
-  function brandRow() {
-    var row = document.createElement('div');
-    row.id = 'ins-side-brand';
-    row.innerHTML =
-      '<a href="/" class="ins-brand" aria-label="Insightful API home">' +
-      '<img class="ins-logo-light" src="/logo/light.png" alt="Insightful" />' +
-      '<img class="ins-logo-dark" src="/logo/dark.png" alt="Insightful" />' +
-      '<span>API</span></a>' +
-      '<button type="button" role="switch" class="ins-theme-switch" aria-label="Dark theme">' +
-      '<span class="ins-knob"></span></button>';
-    row.querySelector('.ins-theme-switch').addEventListener('click', toggleTheme);
-    return row;
-  }
-
   function ensure() {
     var nav = document.getElementById('navigation-items');
     if (!nav || !nav.parentElement) return;
     var box = document.getElementById('ins-side-tools');
     var host = nav.parentElement;
     var first = document.getElementById('ins-version-filter') || nav;
-    var brandEl = document.getElementById('ins-side-brand');
-    if (box && brandEl && brandEl.parentElement === host && host.firstElementChild === brandEl && brandEl.nextElementSibling === box) return;
+    if (box && box.parentElement === host && host.firstElementChild === box) return;
     if (!box) {
       box = document.createElement('div');
       box.id = 'ins-side-tools';
@@ -82,16 +38,49 @@
       box.querySelector('.ins-ask').addEventListener('click', askAI);
     }
     host.insertBefore(box, host.firstElementChild === first ? first : host.firstElementChild);
-    var brand = document.getElementById('ins-side-brand') || brandRow();
-    if (brand.nextElementSibling !== box) host.insertBefore(brand, box);
-    syncSwitch();
   }
 
-  new MutationObserver(syncSwitch).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  // One-row top bar like Stripe: "API" next to the logo, and the tabs moved to the right,
+  // before Support / Sign in. The original tabs row is hidden in CSS on wide screens.
+  function navbar() {
+    var logo = document.querySelector('#navbar a:has(> img.nav-logo)');
+    if (logo && !logo.querySelector('.ins-api-label')) {
+      var label = document.createElement('span');
+      label.className = 'ins-api-label';
+      label.textContent = 'API';
+      logo.appendChild(label);
+    }
+    var tabs = document.querySelector('#navbar .nav-tabs');
+    var links = document.querySelector('#navbar nav ul');
+    if (!tabs || !links) return;
+    var slot = document.getElementById('ins-top-tabs');
+    if (!slot || !slot.isConnected) {
+      slot = document.createElement('li');
+      slot.id = 'ins-top-tabs';
+      links.insertBefore(slot, links.firstElementChild);
+    }
+    // Mirror the tabs so Mintlify can keep re-rendering its own copy (active state, product switch).
+    var html = Array.prototype.map.call(tabs.querySelectorAll('a.nav-tabs-item'), function (a) {
+      var active = a.getAttribute('data-active') === 'true' ? ' is-active' : '';
+      return '<a class="ins-top-tab' + active + '" href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>';
+    }).join('');
+    if (slot.innerHTML !== html) slot.innerHTML = html;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.ins-top-tab');
+    if (!a) return;
+    // Route through Mintlify's own tab link so navigation stays client-side.
+    var src = document.querySelector('#navbar .nav-tabs a[href="' + a.getAttribute('href') + '"]');
+    if (src) { e.preventDefault(); src.click(); }
+  });
 
   var timer = null;
   new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(ensure, 100); })
     .observe(document.body, { childList: true, subtree: true });
+  var ntimer = null;
+  new MutationObserver(function () { clearTimeout(ntimer); ntimer = setTimeout(navbar, 50); })
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   window.addEventListener('mintlify:navigate', ensure);
   ensure();
+  navbar();
 })();
