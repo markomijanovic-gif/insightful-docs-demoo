@@ -12,6 +12,7 @@ on:
       - "api-docs.config.json"
       - "scripts/generate-api-docs.py"
       - "scripts/build-search-index.py"
+      - ".github/workflows/generate-api-docs.yml"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +44,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Validate the docs
         run: npx -y mint@latest validate
