@@ -66,6 +66,22 @@
     }).join('');
     if (slot.innerHTML !== html) slot.innerHTML = html;
   }
+  // The sidebar is pinned with position: fixed on wide screens (style.css), so it stays visible
+  // even when the footer scrolls in. Its left edge and width are measured here for the CSS.
+  function pinSidebar() {
+    var sb = document.getElementById('sidebar');
+    if (!sb || !sb.parentElement) return;
+    var row = sb.parentElement;
+    var cs = getComputedStyle(row);
+    var left = row.getBoundingClientRect().left + parseFloat(cs.paddingLeft || 0);
+    var root = document.documentElement.style;
+    root.setProperty('--ins-sb-left', Math.round(left) + 'px');
+    root.setProperty('--ins-sb-w', Math.round(sb.getBoundingClientRect().width) + 'px');
+    root.setProperty('--ins-sb-top', Math.round((document.getElementById('navbar') || sb).getBoundingClientRect().height) + 'px');
+    document.documentElement.classList.add('ins-sb-pinned');
+  }
+  window.addEventListener('resize', pinSidebar);
+
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.ins-top-tab');
     if (!a) return;
@@ -78,9 +94,10 @@
   new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(ensure, 100); })
     .observe(document.body, { childList: true, subtree: true });
   var ntimer = null;
-  new MutationObserver(function () { clearTimeout(ntimer); ntimer = setTimeout(navbar, 50); })
+  new MutationObserver(function () { clearTimeout(ntimer); ntimer = setTimeout(function () { navbar(); pinSidebar(); }, 50); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   window.addEventListener('mintlify:navigate', ensure);
   ensure();
   navbar();
+  pinSidebar();
 })();

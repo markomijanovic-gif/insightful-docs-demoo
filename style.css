@@ -1282,7 +1282,7 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
   /* The tabs row is replaced by tabs in the top row. */
   #navbar .nav-tabs { visibility: hidden; }
   #navbar div:has(> .nav-tabs) { height: 0 !important; overflow: hidden; }
-  #navbar, #navbar-transition, #navbar .max-w-8xl { height: auto; }
+  #navbar, #navbar .max-w-8xl { height: auto; }
 
   #navbar a:has(> img.nav-logo) { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; }
   /* Left group (logo + product switcher) keeps its size; the right group takes what is left. */
@@ -1387,4 +1387,25 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
     pointer-events: none;
   }
   #ins-side-tools:not(:has(~ #ins-version-filter)) { padding-bottom: 14px; }
+}
+
+/* Sidebar always visible, also over the footer at the end of a page (sizes from sidebar-tools.js). */
+@media (min-width: 1024px) {
+  html.ins-sb-pinned #sidebar {
+    position: fixed !important;
+    top: var(--ins-sb-top, 64px) !important;
+    left: var(--ins-sb-left, 0px);
+    height: calc(100dvh - var(--ins-sb-top, 64px)) !important;
+    background: var(--ins-side-bg);
+    /* Also paint the gutter left of the sidebar, so the footer line does not peek out. */
+    box-shadow: calc(-1 * var(--ins-sb-left, 0px)) 0 0 0 var(--ins-side-bg);
+    z-index: 25;
+  }
+  /* Keeps the content column where it was. */
+  html.ins-sb-pinned div:has(> #sidebar)::before {
+    content: "";
+    flex: 0 0 var(--ins-sb-w, 18.5rem);
+  }
+  /* The footer starts right of the sidebar so nothing hides under it. */
+  html.ins-sb-pinned #footer { padding-left: calc(var(--ins-sb-left, 0px) + var(--ins-sb-w, 18.5rem)); }
 }
