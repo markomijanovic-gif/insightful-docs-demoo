@@ -1349,3 +1349,42 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
   .mdx-content.prose h2 { font-size: 21px; }
   .mdx-content.prose h3 { font-size: 17px; }
 }
+
+/* Sidebar head (search, Ask AI, version filter) stays put; only the menu below it scrolls. */
+@media (min-width: 1024px) {
+  :root { --ins-side-bg: rgb(var(--background-light, 255 255 255)); }
+  html.dark { --ins-side-bg: rgb(var(--background-dark, 12 12 16)); }
+  html.ins-text-mode:not(#ins-x) { --ins-side-bg: #fff; }
+  /* Mintlify's top fade would sit between the two blocks and leave a gap. */
+  #ins-side-tools + div.sticky.h-8 { display: none; }
+  #ins-side-tools {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    margin: 0 !important;
+    padding: 18px 0 10px;
+    background: var(--ins-side-bg);
+  }
+  #ins-version-filter {
+    position: sticky;
+    top: 64px; /* padding 18 + buttons 36 + padding 10 */
+    z-index: 15;
+    margin: 0 0 14px !important;
+    background: var(--ins-side-bg);
+    /* Solid strips above and below so items never show through while scrolling. */
+    box-shadow: 0 -1px 0 1px var(--ins-side-bg), 0 14px 0 0 var(--ins-side-bg);
+  }
+  /* A soft line under the head once the menu scrolls under it. */
+  #ins-version-filter::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -14px;
+    height: 10px;
+    background: linear-gradient(var(--ins-side-bg), transparent);
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+  #ins-side-tools:not(:has(~ #ins-version-filter)) { padding-bottom: 14px; }
+}
