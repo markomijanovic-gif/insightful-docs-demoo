@@ -64,7 +64,7 @@
       var active = a.getAttribute('data-active') === 'true' ? ' is-active' : '';
       return '<a class="ins-top-tab' + active + '" href="' + a.getAttribute('href') + '">' + a.textContent.trim() + '</a>';
     }).join('');
-    if (slot.innerHTML !== html) slot.innerHTML = html;
+    if (slot.innerHTML !== html) { slot.innerHTML = html; fitNav(true); }
   }
   // The sidebar is pinned with position: fixed on wide screens (style.css), so it stays visible
   // even when the footer scrolls in. Its left edge and width are measured here for the CSS.
@@ -81,6 +81,45 @@
     document.documentElement.classList.add('ins-sb-pinned');
   }
   window.addEventListener('resize', pinSidebar);
+
+  // Fit the one-row top bar to the space it really has. The width changes with the window and
+  // also when Mintlify's Assistant panel opens beside the page, which a media query cannot see.
+  var ALL = ['ins-nav-c1', 'ins-nav-c2', 'ins-nav-c3', 'ins-nav-c4'];
+  // Tried in order; the first that fits wins. Once the tabs move to their own row (c4),
+  // Support / Sign in / the CTA come back if they fit.
+  var LEVELS = [[], ['c1'], ['c1', 'c2'], ['c1', 'c2', 'c3'], ['c4'], ['c4', 'c1'], ['c4', 'c1', 'c2']];
+  function overlaps() {
+    var left = document.querySelector('#navbar div:has(> a > img.nav-logo)');
+    var right = document.querySelector('#navbar nav ul');
+    if (!left || !right) return false;
+    var l = left.getBoundingClientRect(), r = right.getBoundingClientRect();
+    var bar = document.querySelector('#navbar div:has(> nav ul)').parentElement.getBoundingClientRect();
+    return l.right + 24 > r.left || r.right > bar.right + 1;
+  }
+  var lastWidth = -1;
+  function fitNav(force) {
+    var nav = document.getElementById('navbar');
+    if (!nav || window.innerWidth < 1024) return;
+    var w = Math.round(nav.getBoundingClientRect().width);
+    if (!force && w === lastWidth) return;
+    lastWidth = w;
+    var cl = document.documentElement.classList;
+    for (var i = 0; i < LEVELS.length; i++) {
+      ALL.forEach(function (c) { cl.remove(c); });
+      LEVELS[i].forEach(function (c) { cl.add('ins-nav-' + c); });
+      if (!overlaps()) break;
+    }
+    pinSidebar();
+  }
+  if (window.ResizeObserver) {
+    var watched = null;
+    var ro = new ResizeObserver(function () { fitNav(false); });
+    setInterval(function () {
+      var nav = document.getElementById('navbar');
+      if (nav && nav !== watched) { if (watched) ro.unobserve(watched); ro.observe(nav); watched = nav; fitNav(true); }
+    }, 500);
+  }
+  window.addEventListener('resize', function () { fitNav(false); });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.ins-top-tab');
@@ -99,5 +138,5 @@
   window.addEventListener('mintlify:navigate', ensure);
   ensure();
   navbar();
-  pinSidebar();
+  fitNav(true);
 })();

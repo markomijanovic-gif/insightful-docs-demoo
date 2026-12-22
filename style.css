@@ -1329,15 +1329,20 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
   #ins-side-tools button { font-size: 13px; padding: 7px 10px; }
   #ins-side-tools { margin-top: 18px; }
 }
-/* Narrower windows: drop the CTA first, then Support / Sign in, so the row never overlaps. */
-@media (min-width: 1024px) and (max-width: 1399px) {
-  #topbar-cta-button { display: none !important; }
-  #ins-top-tabs { gap: 16px; padding-right: 16px; }
-}
-@media (min-width: 1024px) and (max-width: 1199px) {
-  #navbar nav ul > li.navbar-link { display: none !important; }
-  #ins-top-tabs { border-right: 0; padding-right: 0; gap: 14px; }
-  .ins-top-tab { font-size: 13px; }
+/* When the top row runs out of room (narrow window, or the Assistant panel open), sidebar-tools.js
+   adds these steps one by one until nothing overlaps: CTA, then Support / Sign in, then tighter tabs,
+   and last the tabs go back to their own row under the top bar. */
+@media (min-width: 1024px) {
+  html.ins-nav-c1 #topbar-cta-button { display: none !important; }
+  html.ins-nav-c1 #ins-top-tabs { gap: 16px; padding-right: 16px; }
+  html.ins-nav-c2 #navbar nav ul > li.navbar-link { display: none !important; }
+  html.ins-nav-c2 #ins-top-tabs { border-right: 0; padding-right: 0; }
+  html.ins-nav-c3 #ins-top-tabs { gap: 12px; }
+  html.ins-nav-c3 .ins-top-tab { font-size: 13px; }
+  html.ins-nav-c4 #ins-top-tabs { display: none !important; }
+  html.ins-nav-c4 { --topbar-tabs-height: 3rem !important; }
+  html.ins-nav-c4 #navbar div:has(> .nav-tabs) { height: 3rem !important; overflow: visible; }
+  html.ins-nav-c4 #navbar .nav-tabs { visibility: visible; }
 }
 /* Slightly smaller page title, closer to Stripe. */
 @media (min-width: 1024px) {
