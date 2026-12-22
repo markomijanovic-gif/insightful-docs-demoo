@@ -19,6 +19,7 @@
     { id: 'all', label: 'All docs' },
     { id: 'manager', label: 'Manager API' },
     { id: 'employee', label: 'Employee API' },
+    { id: 'public', label: 'Public API' },
     { id: 'rlhf', label: 'RLHF' }
   ];
   var TRY = ['productivity', 'hourlyRate', '429', 'time entries', 'burnout', 'webhooks', 'approve'];

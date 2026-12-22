@@ -1,0 +1,4919 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Insightful Public API (trial)",
+    "version": "0.0.0-trial",
+    "description": "Endpoints generated from the Insightful backend validation schemas (zod). Trial version: field descriptions are still placeholders."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/alert": {
+      "get": {
+        "operationId": "alert.endpoint.find",
+        "summary": "List alerts",
+        "description": "Returns attendance and security alerts, such as missed clock-ins, idle time or visits to flagged websites.",
+        "tags": [
+          "Alerts"
+        ],
+        "x-action": "alert.endpoint.find",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `id`."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "breakOverage",
+                "absentDays",
+                "missedClockIn",
+                "idleTime",
+                "usedApp",
+                "visitedWebsite",
+                "keywordDetection",
+                "irregularBehaviour"
+              ]
+            },
+            "description": "Description of `type`."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "security",
+                "attendance"
+              ]
+            },
+            "description": "Description of `category`."
+          },
+          {
+            "name": "isRemoved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Description of `isRemoved`."
+          },
+          {
+            "name": "active",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ]
+            },
+            "description": "Description of `active`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `limit`."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "name"
+              ]
+            },
+            "description": "Description of `sortBy`."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Description of `sortOrder`."
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `select`."
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `next`."
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `timezone`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Description of `id`."
+                      },
+                      "organizationId": {
+                        "type": "string",
+                        "description": "Description of `organizationId`."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Description of `name`."
+                      },
+                      "ordinal": {
+                        "type": "number",
+                        "description": "Description of `ordinal`."
+                      },
+                      "creatorId": {
+                        "type": "string",
+                        "description": "Description of `creatorId`."
+                      },
+                      "creatorName": {
+                        "type": "string",
+                        "description": "Description of `creatorName`."
+                      },
+                      "adminIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `adminIds`."
+                      },
+                      "managerIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `managerIds`."
+                      },
+                      "recipients": {
+                        "type": "string",
+                        "enum": [
+                          "allAdmins",
+                          "specificUsers",
+                          "onlyMe"
+                        ],
+                        "description": "Description of `recipients`."
+                      },
+                      "employeeIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `employeeIds`."
+                      },
+                      "teamIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `teamIds`."
+                      },
+                      "projectIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `projectIds`."
+                      },
+                      "orgGroupIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `orgGroupIds`."
+                      },
+                      "settings": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "breakOverage",
+                                "description": "Description of `type`."
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "absentDays",
+                                "description": "Description of `type`."
+                              },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 365,
+                                "description": "Description of `threshold`."
+                              },
+                              "timezone": {
+                                "type": "string",
+                                "description": "Description of `timezone`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "threshold",
+                              "timezone"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "missedClockIn",
+                                "description": "Description of `type`."
+                              },
+                              "timezone": {
+                                "type": "string",
+                                "description": "Description of `timezone`."
+                              },
+                              "hour": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 23,
+                                "description": "Description of `hour`."
+                              },
+                              "minute": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 60,
+                                "description": "Description of `minute`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "timezone",
+                              "hour",
+                              "minute"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "idleTime",
+                                "description": "Description of `type`."
+                              },
+                              "threshold": {
+                                "type": "integer",
+                                "minimum": 10,
+                                "maximum": 120,
+                                "description": "Description of `threshold`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "threshold"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "usedApp",
+                                "description": "Description of `type`."
+                              },
+                              "apps": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "description": "Description of `id`."
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "description": "Description of `name`."
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "description": "Description of `apps`."
+                              },
+                              "externalAppNames": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Description of `externalAppNames`."
+                              },
+                              "takeScreenshot": {
+                                "type": "boolean",
+                                "description": "Description of `takeScreenshot`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "apps",
+                              "externalAppNames",
+                              "takeScreenshot"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "visitedWebsite",
+                                "description": "Description of `type`."
+                              },
+                              "urls": {
+                                "minItems": 1,
+                                "maxItems": 15,
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Description of `urls`."
+                              },
+                              "takeScreenshot": {
+                                "type": "boolean",
+                                "description": "Description of `takeScreenshot`."
+                              },
+                              "condition": {
+                                "type": "string",
+                                "enum": [
+                                  "contains",
+                                  "equals"
+                                ],
+                                "description": "Description of `condition`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "urls",
+                              "takeScreenshot",
+                              "condition"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "keywordDetection",
+                                "description": "Description of `type`."
+                              },
+                              "keywords": {
+                                "minItems": 1,
+                                "maxItems": 1000,
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Description of `keywords`."
+                              },
+                              "takeScreenshot": {
+                                "type": "boolean",
+                                "description": "Description of `takeScreenshot`."
+                              },
+                              "condition": {
+                                "type": "string",
+                                "enum": [
+                                  "contains",
+                                  "equals"
+                                ],
+                                "description": "Description of `condition`."
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "keywords",
+                              "takeScreenshot",
+                              "condition"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "irregularBehaviour",
+                                "description": "Description of `type`."
+                              },
+                              "detectionTypes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "knownApp",
+                                    "prolongedAppUse"
+                                  ]
+                                },
+                                "description": "Description of `detectionTypes`."
+                              },
+                              "prolongedAppUse": {
+                                "description": "Description of `prolongedAppUse`.",
+                                "type": "object",
+                                "properties": {
+                                  "threshold": {
+                                    "type": "integer",
+                                    "minimum": 5,
+                                    "maximum": 180,
+                                    "description": "Description of `threshold`."
+                                  },
+                                  "excludedApps": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "id": {
+                                          "type": "string",
+                                          "description": "Description of `id`."
+                                        },
+                                        "name": {
+                                          "type": "string",
+                                          "description": "Description of `name`."
+                                        }
+                                      },
+                                      "required": [
+                                        "id",
+                                        "name"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "description": "Description of `excludedApps`."
+                                  }
+                                },
+                                "required": [
+                                  "threshold",
+                                  "excludedApps"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "detectionTypes"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ],
+                        "description": "Description of `settings`."
+                      },
+                      "userType": {
+                        "type": "string",
+                        "enum": [
+                          "admin",
+                          "manager",
+                          "api"
+                        ],
+                        "description": "Description of `userType`."
+                      },
+                      "trigger": {
+                        "type": "string",
+                        "enum": [
+                          "agent",
+                          "backend"
+                        ],
+                        "description": "Description of `trigger`."
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "security",
+                          "attendance"
+                        ],
+                        "description": "Description of `category`."
+                      },
+                      "days": {
+                        "type": "object",
+                        "properties": {
+                          "monday": {
+                            "type": "boolean",
+                            "description": "Description of `monday`."
+                          },
+                          "tuesday": {
+                            "type": "boolean",
+                            "description": "Description of `tuesday`."
+                          },
+                          "wednesday": {
+                            "type": "boolean",
+                            "description": "Description of `wednesday`."
+                          },
+                          "thursday": {
+                            "type": "boolean",
+                            "description": "Description of `thursday`."
+                          },
+                          "friday": {
+                            "type": "boolean",
+                            "description": "Description of `friday`."
+                          },
+                          "saturday": {
+                            "type": "boolean",
+                            "description": "Description of `saturday`."
+                          },
+                          "sunday": {
+                            "type": "boolean",
+                            "description": "Description of `sunday`."
+                          }
+                        },
+                        "required": [
+                          "monday",
+                          "tuesday",
+                          "wednesday",
+                          "thursday",
+                          "friday",
+                          "saturday",
+                          "sunday"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Description of `days`."
+                      },
+                      "active": {
+                        "type": "boolean",
+                        "description": "Description of `active`."
+                      },
+                      "deliveryMethod": {
+                        "type": "string",
+                        "enum": [
+                          "InApp",
+                          "InMail",
+                          "All"
+                        ],
+                        "description": "Description of `deliveryMethod`."
+                      },
+                      "createdAt": {
+                        "type": "number",
+                        "description": "Description of `createdAt`."
+                      },
+                      "updatedAt": {
+                        "type": "number",
+                        "description": "Description of `updatedAt`."
+                      },
+                      "isRemoved": {
+                        "type": "boolean",
+                        "description": "Description of `isRemoved`."
+                      },
+                      "removedAt": {
+                        "type": "number",
+                        "description": "Description of `removedAt`."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "organizationId",
+                      "name",
+                      "ordinal",
+                      "creatorId",
+                      "creatorName",
+                      "adminIds",
+                      "managerIds",
+                      "recipients",
+                      "employeeIds",
+                      "teamIds",
+                      "projectIds",
+                      "orgGroupIds",
+                      "settings",
+                      "userType",
+                      "trigger",
+                      "category",
+                      "days",
+                      "active",
+                      "deliveryMethod",
+                      "createdAt",
+                      "updatedAt",
+                      "isRemoved",
+                      "removedAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/alerts/list-alerts"
+        }
+      }
+    },
+    "/api/v1/analytics/app-category": {
+      "get": {
+        "operationId": "analytics.app-category.endpoint.list",
+        "summary": "Get app category analytics",
+        "description": "Returns time spent per app category for the selected employees, teams and date range.",
+        "tags": [
+          "Analytics"
+        ],
+        "x-action": "analytics.app-category.endpoint.list",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `start`."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `end`."
+          },
+          {
+            "name": "createdAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `createdAt`."
+          },
+          {
+            "name": "updatedAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `updatedAt`."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "const": "usage"
+            },
+            "description": "Description of `sortBy`."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Description of `sortOrder`."
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "employee",
+                "team",
+                "shift",
+                "task",
+                "project",
+                "window",
+                "overall",
+                "productivity",
+                "location",
+                "locationType",
+                "employeeAndDay",
+                "employeeAndLocationType",
+                "teamAndLocationType",
+                "teamAndDay",
+                "teamAndEmployee"
+              ]
+            },
+            "description": "Description of `groupBy`."
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `timezone`."
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `date`."
+          },
+          {
+            "name": "jobCalculationStartTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Description of `jobCalculationStartTime`."
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `id`."
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `employeeId`."
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `teamId`."
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `projectId`."
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `taskId`."
+          },
+          {
+            "name": "shiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `shiftId`."
+          },
+          {
+            "name": "orgGroupId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `orgGroupId`."
+          },
+          {
+            "name": "manualEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `manualEntryId`."
+          },
+          {
+            "name": "eventEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `eventEntryId`."
+          },
+          {
+            "name": "appId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `appId`."
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `categoryId`."
+          },
+          {
+            "name": "tagId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `tagId`."
+          },
+          {
+            "name": "productivity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `productivity`."
+          },
+          {
+            "name": "activityId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `activityId`."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `category`."
+          },
+          {
+            "name": "videoSessionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `videoSessionId`."
+          },
+          {
+            "name": "screenRecordingId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `screenRecordingId`."
+          },
+          {
+            "name": "windowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `windowId`."
+          },
+          {
+            "name": "subwindowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `subwindowId`."
+          },
+          {
+            "name": "scheduledShiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduledShiftId`."
+          },
+          {
+            "name": "scheduled",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduled`."
+          },
+          {
+            "name": "hasLocation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `hasLocation`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `limit`."
+          },
+          {
+            "name": "threshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `threshold`."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `type`."
+          },
+          {
+            "name": "locationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationType`."
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `select`."
+          },
+          {
+            "name": "excluded",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Description of `id`.",
+                  "type": "string"
+                },
+                "shiftId": {
+                  "description": "Description of `shiftId`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `excluded`."
+          },
+          {
+            "name": "attendanceThreshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `attendanceThreshold`."
+          },
+          {
+            "name": "locationReports",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationReports`."
+          },
+          {
+            "name": "aggregation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "total",
+                "average"
+              ]
+            },
+            "description": "Description of `aggregation`."
+          },
+          {
+            "name": "startComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `startComparison`."
+          },
+          {
+            "name": "endComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `endComparison`."
+          },
+          {
+            "name": "atmSourceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nice",
+                "salesforce",
+                "freshdesk",
+                "carehub",
+                "zendesk",
+                "default"
+              ]
+            },
+            "description": "Description of `atmSourceId`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "categoryId": {
+                            "type": "string",
+                            "description": "Description of `categoryId`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "categoryId",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "number",
+                            "description": "Description of `day`."
+                          },
+                          "categoryId": {
+                            "type": "string",
+                            "description": "Description of `categoryId`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "categoryId",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/analytics/get-app-category-analytics"
+        }
+      }
+    },
+    "/api/v1/analytics/productivity": {
+      "get": {
+        "operationId": "analytics.productivity.endpoint.list",
+        "summary": "Get productivity analytics",
+        "description": "Returns productive, unproductive and neutral time for the selected employees, teams and date range.",
+        "tags": [
+          "Analytics"
+        ],
+        "x-action": "analytics.productivity.endpoint.list",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `start`."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `end`."
+          },
+          {
+            "name": "createdAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `createdAt`."
+          },
+          {
+            "name": "updatedAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `updatedAt`."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "usage",
+                "appId",
+                "employeeId"
+              ]
+            },
+            "description": "Description of `sortBy`."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Description of `sortOrder`."
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "employee",
+                "team",
+                "shift",
+                "task",
+                "project",
+                "window",
+                "overall",
+                "productivity",
+                "location",
+                "locationType",
+                "employeeAndDay",
+                "employeeAndLocationType",
+                "teamAndLocationType",
+                "teamAndDay",
+                "teamAndEmployee"
+              ]
+            },
+            "description": "Description of `groupBy`."
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `timezone`."
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `date`."
+          },
+          {
+            "name": "jobCalculationStartTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Description of `jobCalculationStartTime`."
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `id`."
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `employeeId`."
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `teamId`."
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `projectId`."
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `taskId`."
+          },
+          {
+            "name": "shiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `shiftId`."
+          },
+          {
+            "name": "orgGroupId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `orgGroupId`."
+          },
+          {
+            "name": "manualEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `manualEntryId`."
+          },
+          {
+            "name": "eventEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `eventEntryId`."
+          },
+          {
+            "name": "appId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `appId`."
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `categoryId`."
+          },
+          {
+            "name": "tagId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `tagId`."
+          },
+          {
+            "name": "productivity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `productivity`."
+          },
+          {
+            "name": "activityId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `activityId`."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `category`."
+          },
+          {
+            "name": "videoSessionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `videoSessionId`."
+          },
+          {
+            "name": "screenRecordingId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `screenRecordingId`."
+          },
+          {
+            "name": "windowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `windowId`."
+          },
+          {
+            "name": "subwindowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `subwindowId`."
+          },
+          {
+            "name": "scheduledShiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduledShiftId`."
+          },
+          {
+            "name": "scheduled",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduled`."
+          },
+          {
+            "name": "hasLocation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `hasLocation`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `limit`."
+          },
+          {
+            "name": "threshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `threshold`."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `type`."
+          },
+          {
+            "name": "locationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationType`."
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `select`."
+          },
+          {
+            "name": "excluded",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Description of `id`.",
+                  "type": "string"
+                },
+                "shiftId": {
+                  "description": "Description of `shiftId`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `excluded`."
+          },
+          {
+            "name": "attendanceThreshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `attendanceThreshold`."
+          },
+          {
+            "name": "locationReports",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationReports`."
+          },
+          {
+            "name": "aggregation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "total",
+                "average"
+              ]
+            },
+            "description": "Description of `aggregation`."
+          },
+          {
+            "name": "startComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `startComparison`."
+          },
+          {
+            "name": "endComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `endComparison`."
+          },
+          {
+            "name": "atmSourceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nice",
+                "salesforce",
+                "freshdesk",
+                "carehub",
+                "zendesk",
+                "default"
+              ]
+            },
+            "description": "Description of `atmSourceId`."
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `day`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "title": "groupBy=hour",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "hour": {
+                            "type": "number",
+                            "description": "Description of `hour`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "hour",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=day",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "number",
+                            "description": "Description of `day`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=week",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "day": {
+                            "type": "number",
+                            "description": "Description of `day`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "day",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=month",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "month": {
+                            "type": "number",
+                            "description": "Description of `month`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "month",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=employee",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "employeeId": {
+                            "type": "string",
+                            "description": "Description of `employeeId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "employeeId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=team",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "teamId": {
+                            "type": "string",
+                            "description": "Description of `teamId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "teamId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=shift",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "shiftId": {
+                            "type": "string",
+                            "description": "Description of `shiftId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "shiftId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=task",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "taskId": {
+                            "type": "string",
+                            "description": "Description of `taskId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "taskId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=project",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "projectId": {
+                            "type": "string",
+                            "description": "Description of `projectId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "projectId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=window",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "windowId": {
+                            "type": "string",
+                            "description": "Description of `windowId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "windowId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=teamAndDay",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "teamId": {
+                            "type": "string",
+                            "description": "Description of `teamId`."
+                          },
+                          "day": {
+                            "type": "number",
+                            "description": "Description of `day`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "teamId",
+                          "day",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy=teamAndEmployee",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "teamId": {
+                            "type": "string",
+                            "description": "Description of `teamId`."
+                          },
+                          "employeeId": {
+                            "type": "string",
+                            "description": "Description of `employeeId`."
+                          },
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "teamId",
+                          "employeeId",
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    {
+                      "title": "groupBy: other values",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "productivity": {
+                            "anyOf": [
+                              {
+                                "type": "number",
+                                "const": 0
+                              },
+                              {
+                                "type": "number",
+                                "const": 1
+                              },
+                              {
+                                "type": "number",
+                                "const": 2
+                              },
+                              {
+                                "type": "number",
+                                "const": 3
+                              }
+                            ],
+                            "description": "Description of `productivity`."
+                          },
+                          "usage": {
+                            "type": "number",
+                            "description": "Description of `usage`."
+                          }
+                        },
+                        "required": [
+                          "productivity",
+                          "usage"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  ],
+                  "x-response-by": {
+                    "param": "groupBy",
+                    "variants": [
+                      "hour",
+                      "day",
+                      "week",
+                      "month",
+                      "employee",
+                      "team",
+                      "shift",
+                      "task",
+                      "project",
+                      "window",
+                      "teamAndDay",
+                      "teamAndEmployee"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/analytics/get-productivity-analytics"
+        }
+      }
+    },
+    "/api/v1/analytics/screenshot": {
+      "get": {
+        "operationId": "analytics.screenshot.endpoint.list",
+        "summary": "List screenshots",
+        "description": "Returns screenshots captured for the selected employees, teams and date range.",
+        "tags": [
+          "Analytics"
+        ],
+        "x-action": "analytics.screenshot.endpoint.list",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `start`."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `end`."
+          },
+          {
+            "name": "createdAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `createdAt`."
+          },
+          {
+            "name": "updatedAt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "lt": {
+                  "description": "Description of `lt`.",
+                  "type": "string"
+                },
+                "lte": {
+                  "description": "Description of `lte`.",
+                  "type": "string"
+                },
+                "gt": {
+                  "description": "Description of `gt`.",
+                  "type": "string"
+                },
+                "gte": {
+                  "description": "Description of `gte`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `updatedAt`."
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "productivity",
+                "name",
+                "user",
+                "app",
+                "title",
+                "url",
+                "shiftId",
+                "projectId",
+                "taskId",
+                "WindowId",
+                "appId",
+                "appOrgId",
+                "appTeamId",
+                "employeeId",
+                "teamId",
+                "timestamp"
+              ]
+            },
+            "description": "Description of `sortBy`."
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            },
+            "description": "Description of `sortOrder`."
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hour",
+                "day",
+                "week",
+                "month",
+                "employee",
+                "team",
+                "shift",
+                "task",
+                "project",
+                "window",
+                "overall",
+                "productivity",
+                "location",
+                "locationType",
+                "employeeAndDay",
+                "employeeAndLocationType",
+                "teamAndLocationType",
+                "teamAndDay",
+                "teamAndEmployee"
+              ]
+            },
+            "description": "Description of `groupBy`."
+          },
+          {
+            "name": "timezone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `timezone`."
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `date`."
+          },
+          {
+            "name": "jobCalculationStartTime",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Description of `jobCalculationStartTime`."
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `id`."
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `employeeId`."
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `teamId`."
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `projectId`."
+          },
+          {
+            "name": "taskId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `taskId`."
+          },
+          {
+            "name": "shiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `shiftId`."
+          },
+          {
+            "name": "orgGroupId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `orgGroupId`."
+          },
+          {
+            "name": "manualEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `manualEntryId`."
+          },
+          {
+            "name": "eventEntryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `eventEntryId`."
+          },
+          {
+            "name": "appId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `appId`."
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `categoryId`."
+          },
+          {
+            "name": "tagId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `tagId`."
+          },
+          {
+            "name": "productivity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `productivity`."
+          },
+          {
+            "name": "activityId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `activityId`."
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `category`."
+          },
+          {
+            "name": "videoSessionId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `videoSessionId`."
+          },
+          {
+            "name": "screenRecordingId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `screenRecordingId`."
+          },
+          {
+            "name": "windowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `windowId`."
+          },
+          {
+            "name": "subwindowId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `subwindowId`."
+          },
+          {
+            "name": "scheduledShiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduledShiftId`."
+          },
+          {
+            "name": "scheduled",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `scheduled`."
+          },
+          {
+            "name": "hasLocation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `hasLocation`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `limit`."
+          },
+          {
+            "name": "threshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `threshold`."
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `type`."
+          },
+          {
+            "name": "locationType",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationType`."
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `select`."
+          },
+          {
+            "name": "excluded",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "description": "Description of `id`.",
+                  "type": "string"
+                },
+                "shiftId": {
+                  "description": "Description of `shiftId`.",
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "Description of `excluded`."
+          },
+          {
+            "name": "attendanceThreshold",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `attendanceThreshold`."
+          },
+          {
+            "name": "locationReports",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `locationReports`."
+          },
+          {
+            "name": "aggregation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "total",
+                "average"
+              ]
+            },
+            "description": "Description of `aggregation`."
+          },
+          {
+            "name": "startComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `startComparison`."
+          },
+          {
+            "name": "endComparison",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `endComparison`."
+          },
+          {
+            "name": "atmSourceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "nice",
+                "salesforce",
+                "freshdesk",
+                "carehub",
+                "zendesk",
+                "default"
+              ]
+            },
+            "description": "Description of `atmSourceId`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "link": {
+                        "type": "string",
+                        "description": "Description of `link`."
+                      },
+                      "downloadLink": {
+                        "type": "string",
+                        "description": "Description of `downloadLink`."
+                      },
+                      "id": {
+                        "type": "string",
+                        "description": "Description of `id`."
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "scheduled",
+                          "alert",
+                          "manual"
+                        ],
+                        "description": "Description of `type`."
+                      },
+                      "timestamp": {
+                        "type": "number",
+                        "description": "Description of `timestamp`."
+                      },
+                      "timezone": {
+                        "description": "Description of `timezone`.",
+                        "type": "string"
+                      },
+                      "timezoneOffset": {
+                        "type": "number",
+                        "description": "Description of `timezoneOffset`."
+                      },
+                      "app": {
+                        "type": "string",
+                        "description": "Description of `app`."
+                      },
+                      "appFileName": {
+                        "type": "string",
+                        "description": "Description of `appFileName`."
+                      },
+                      "appFilePath": {
+                        "type": "string",
+                        "description": "Description of `appFilePath`."
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Description of `title`."
+                      },
+                      "url": {
+                        "type": "string",
+                        "description": "Description of `url`."
+                      },
+                      "document": {
+                        "type": "string",
+                        "description": "Description of `document`."
+                      },
+                      "ip": {
+                        "description": "Description of `ip`.",
+                        "type": "string"
+                      },
+                      "gateways": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `gateways`."
+                      },
+                      "systemType": {
+                        "description": "Description of `systemType`.",
+                        "type": "string",
+                        "enum": [
+                          "physical",
+                          "virtual",
+                          "unknown"
+                        ]
+                      },
+                      "shiftId": {
+                        "type": "string",
+                        "description": "Description of `shiftId`."
+                      },
+                      "scheduledShiftId": {
+                        "description": "Description of `scheduledShiftId`.",
+                        "type": "string"
+                      },
+                      "shiftStart": {
+                        "description": "Description of `shiftStart`.",
+                        "type": "number"
+                      },
+                      "shiftStartTranslated": {
+                        "description": "Description of `shiftStartTranslated`.",
+                        "type": "number"
+                      },
+                      "windowId": {
+                        "type": "string",
+                        "description": "Description of `windowId`."
+                      },
+                      "activityId": {
+                        "description": "Description of `activityId`.",
+                        "type": "string"
+                      },
+                      "fragmentId": {
+                        "description": "Description of `fragmentId`.",
+                        "type": "string"
+                      },
+                      "projectId": {
+                        "type": "string",
+                        "description": "Description of `projectId`."
+                      },
+                      "taskId": {
+                        "type": "string",
+                        "description": "Description of `taskId`."
+                      },
+                      "subwindowId": {
+                        "description": "Description of `subwindowId`.",
+                        "type": "string"
+                      },
+                      "taskStatus": {
+                        "type": "string",
+                        "description": "Description of `taskStatus`."
+                      },
+                      "taskPriority": {
+                        "type": "string",
+                        "description": "Description of `taskPriority`."
+                      },
+                      "active": {
+                        "description": "Description of `active`.",
+                        "type": "boolean"
+                      },
+                      "atmRuleId": {
+                        "description": "Description of `atmRuleId`.",
+                        "type": "string"
+                      },
+                      "atmSourceId": {
+                        "description": "Description of `atmSourceId`.",
+                        "type": "string",
+                        "enum": [
+                          "nice",
+                          "salesforce",
+                          "freshdesk",
+                          "carehub",
+                          "zendesk",
+                          "default"
+                        ]
+                      },
+                      "projectType": {
+                        "description": "Description of `projectType`.",
+                        "type": "string",
+                        "enum": [
+                          "atm",
+                          "insightful",
+                          "integrated",
+                          "qualityManagement"
+                        ]
+                      },
+                      "atmSessionId": {
+                        "description": "Description of `atmSessionId`.",
+                        "type": "string"
+                      },
+                      "atmSubsessionId": {
+                        "description": "Description of `atmSubsessionId`.",
+                        "type": "string"
+                      },
+                      "workflowId": {
+                        "description": "Description of `workflowId`.",
+                        "type": "string"
+                      },
+                      "atmTask": {
+                        "description": "Description of `atmTask`.",
+                        "type": "string"
+                      },
+                      "atmSubtask": {
+                        "description": "Description of `atmSubtask`.",
+                        "type": "string"
+                      },
+                      "systemPermissions": {
+                        "description": "Description of `systemPermissions`.",
+                        "type": "object",
+                        "properties": {
+                          "accessibility": {
+                            "type": "string",
+                            "enum": [
+                              "authorized",
+                              "denied",
+                              "undetermined"
+                            ],
+                            "description": "Description of `accessibility`."
+                          },
+                          "screenAndSystemAudioRecording": {
+                            "type": "string",
+                            "enum": [
+                              "authorized",
+                              "denied",
+                              "undetermined"
+                            ],
+                            "description": "Description of `screenAndSystemAudioRecording`."
+                          }
+                        },
+                        "required": [
+                          "accessibility",
+                          "screenAndSystemAudioRecording"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "focusedApp": {
+                        "description": "Description of `focusedApp`.",
+                        "type": "string"
+                      },
+                      "focusedAppFileName": {
+                        "description": "Description of `focusedAppFileName`.",
+                        "type": "string"
+                      },
+                      "focusedAppFilePath": {
+                        "description": "Description of `focusedAppFilePath`.",
+                        "type": "string"
+                      },
+                      "focusedAppTitle": {
+                        "description": "Description of `focusedAppTitle`.",
+                        "type": "string"
+                      },
+                      "focusedAppUrl": {
+                        "description": "Description of `focusedAppUrl`.",
+                        "type": "string"
+                      },
+                      "focusedAppDocument": {
+                        "description": "Description of `focusedAppDocument`.",
+                        "type": "string"
+                      },
+                      "alwaysActive": {
+                        "description": "Description of `alwaysActive`.",
+                        "type": "boolean"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Description of `name`."
+                      },
+                      "user": {
+                        "type": "string",
+                        "description": "Description of `user`."
+                      },
+                      "domain": {
+                        "type": "string",
+                        "description": "Description of `domain`."
+                      },
+                      "computer": {
+                        "type": "string",
+                        "description": "Description of `computer`."
+                      },
+                      "hwid": {
+                        "type": "string",
+                        "description": "Description of `hwid`."
+                      },
+                      "os": {
+                        "type": "string",
+                        "description": "Description of `os`."
+                      },
+                      "osVersion": {
+                        "type": "string",
+                        "description": "Description of `osVersion`."
+                      },
+                      "agentVersion": {
+                        "description": "Description of `agentVersion`.",
+                        "type": "string"
+                      },
+                      "site": {
+                        "type": "string",
+                        "description": "Description of `site`."
+                      },
+                      "appId": {
+                        "type": "string",
+                        "description": "Description of `appId`."
+                      },
+                      "appOrgId": {
+                        "type": "string",
+                        "description": "Description of `appOrgId`."
+                      },
+                      "appTeamId": {
+                        "type": "string",
+                        "description": "Description of `appTeamId`."
+                      },
+                      "productivity": {
+                        "type": "number",
+                        "description": "Description of `productivity`."
+                      },
+                      "categoryId": {
+                        "type": "string",
+                        "description": "Description of `categoryId`."
+                      },
+                      "tagIds": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "Description of `tagIds`."
+                      },
+                      "timestampTranslated": {
+                        "type": "number",
+                        "description": "Description of `timestampTranslated`."
+                      },
+                      "employeeName": {
+                        "description": "Description of `employeeName`.",
+                        "type": "string"
+                      },
+                      "blurred": {
+                        "type": "boolean",
+                        "description": "Description of `blurred`."
+                      },
+                      "original": {
+                        "type": "boolean",
+                        "description": "Description of `original`."
+                      },
+                      "isRemoved": {
+                        "type": "boolean",
+                        "description": "Description of `isRemoved`."
+                      },
+                      "removedAt": {
+                        "type": "number",
+                        "description": "Description of `removedAt`."
+                      },
+                      "_index": {
+                        "type": "string",
+                        "description": "Description of `_index`."
+                      },
+                      "_origin_index": {
+                        "description": "Description of `_origin_index`.",
+                        "type": "string"
+                      },
+                      "createdAt": {
+                        "type": "number",
+                        "description": "Description of `createdAt`."
+                      },
+                      "updatedAt": {
+                        "type": "number",
+                        "description": "Description of `updatedAt`."
+                      },
+                      "agentCreatedAt": {
+                        "description": "Description of `agentCreatedAt`.",
+                        "type": "string"
+                      },
+                      "agentUpdatedAt": {
+                        "description": "Description of `agentUpdatedAt`.",
+                        "type": "string"
+                      },
+                      "organizationId": {
+                        "type": "string",
+                        "description": "Description of `organizationId`."
+                      },
+                      "employeeId": {
+                        "type": "string",
+                        "description": "Description of `employeeId`."
+                      },
+                      "teamId": {
+                        "type": "string",
+                        "description": "Description of `teamId`."
+                      },
+                      "srcEmployeeId": {
+                        "description": "Description of `srcEmployeeId`.",
+                        "type": "string"
+                      },
+                      "srcTeamId": {
+                        "description": "Description of `srcTeamId`.",
+                        "type": "string"
+                      },
+                      "sharedSettingsId": {
+                        "description": "Description of `sharedSettingsId`.",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "link",
+                      "downloadLink",
+                      "id",
+                      "type",
+                      "timestamp",
+                      "timezoneOffset",
+                      "app",
+                      "appFileName",
+                      "appFilePath",
+                      "title",
+                      "url",
+                      "document",
+                      "gateways",
+                      "shiftId",
+                      "windowId",
+                      "projectId",
+                      "taskId",
+                      "taskStatus",
+                      "taskPriority",
+                      "name",
+                      "user",
+                      "domain",
+                      "computer",
+                      "hwid",
+                      "os",
+                      "osVersion",
+                      "site",
+                      "appId",
+                      "appOrgId",
+                      "appTeamId",
+                      "productivity",
+                      "categoryId",
+                      "tagIds",
+                      "timestampTranslated",
+                      "blurred",
+                      "original",
+                      "isRemoved",
+                      "removedAt",
+                      "_index",
+                      "createdAt",
+                      "updatedAt",
+                      "organizationId",
+                      "employeeId",
+                      "teamId"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/analytics/list-screenshots"
+        }
+      }
+    },
+    "/api/v1/directory/{id}": {
+      "get": {
+        "operationId": "directory.endpoint.get",
+        "summary": "Retrieve a directory",
+        "description": "Returns one employee directory connection, such as a CSV import, Okta or an HRIS sync, with its settings.",
+        "tags": [
+          "Directory"
+        ],
+        "x-action": "directory.endpoint.get",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `id`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Description of `id`."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "CSV",
+                        "Okta",
+                        "hris"
+                      ],
+                      "description": "Description of `type`."
+                    },
+                    "sumSync": {
+                      "type": "number",
+                      "description": "Description of `sumSync`."
+                    },
+                    "settings": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "threshold": {
+                              "type": "number",
+                              "description": "Description of `threshold`."
+                            },
+                            "scopeInheritance": {
+                              "type": "boolean",
+                              "description": "Description of `scopeInheritance`."
+                            }
+                          },
+                          "required": [
+                            "threshold",
+                            "scopeInheritance"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "pullEmployees": {
+                              "type": "string",
+                              "enum": [
+                                "pullAllEmployees",
+                                "pullChangedEmployees"
+                              ],
+                              "description": "Description of `pullEmployees`."
+                            }
+                          },
+                          "required": [
+                            "pullEmployees"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "integrationId": {
+                              "type": "string",
+                              "description": "Description of `integrationId`."
+                            },
+                            "integrationName": {
+                              "type": "string",
+                              "description": "Description of `integrationName`."
+                            }
+                          },
+                          "required": [
+                            "integrationId",
+                            "integrationName"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ],
+                      "description": "Description of `settings`."
+                    },
+                    "organizationId": {
+                      "type": "string",
+                      "description": "Description of `organizationId`."
+                    },
+                    "isActive": {
+                      "type": "boolean",
+                      "description": "Description of `isActive`."
+                    },
+                    "createdAt": {
+                      "type": "number",
+                      "description": "Description of `createdAt`."
+                    },
+                    "updatedAt": {
+                      "type": "number",
+                      "description": "Description of `updatedAt`."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "sumSync",
+                    "settings",
+                    "organizationId",
+                    "isActive",
+                    "createdAt",
+                    "updatedAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/directory/retrieve-a-directory"
+        }
+      }
+    },
+    "/api/v1/project/{id}": {
+      "get": {
+        "operationId": "pm.project.endpoint.get",
+        "summary": "Retrieve a project",
+        "description": "Returns one project by its ID.",
+        "tags": [
+          "Projects"
+        ],
+        "x-action": "pm.project.endpoint.get",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 150
+            },
+            "description": "Description of `id`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Description of `id`."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Description of `name`."
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "atm",
+                        "insightful",
+                        "integrated",
+                        "qualityManagement"
+                      ],
+                      "description": "Description of `type`."
+                    },
+                    "description": {
+                      "description": "Description of `description`.",
+                      "type": "string"
+                    },
+                    "creatorId": {
+                      "type": "string",
+                      "description": "Description of `creatorId`."
+                    },
+                    "organizationId": {
+                      "type": "string",
+                      "description": "Description of `organizationId`."
+                    },
+                    "templateId": {
+                      "description": "Description of `templateId`.",
+                      "type": "string"
+                    },
+                    "employees": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `employees`."
+                    },
+                    "teams": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `teams`."
+                    },
+                    "ticketTypes": {
+                      "description": "Description of `ticketTypes`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "statuses": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `statuses`."
+                    },
+                    "agentStatuses": {
+                      "description": "Description of `agentStatuses`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "priorities": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `priorities`."
+                    },
+                    "billable": {
+                      "type": "boolean",
+                      "description": "Description of `billable`."
+                    },
+                    "labels": {
+                      "description": "Description of `labels`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "deadline": {
+                      "description": "Description of `deadline`.",
+                      "type": "number"
+                    },
+                    "integrationId": {
+                      "description": "Description of `integrationId`.",
+                      "type": "string"
+                    },
+                    "mergeResourceId": {
+                      "description": "Description of `mergeResourceId`.",
+                      "type": "string"
+                    },
+                    "mergeRemoteId": {
+                      "description": "Description of `mergeRemoteId`.",
+                      "type": "string"
+                    },
+                    "integrationName": {
+                      "description": "Description of `integrationName`.",
+                      "type": "string"
+                    },
+                    "payroll": {
+                      "description": "Description of `payroll`.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "billRate": {
+                            "type": "number",
+                            "description": "Description of `billRate`."
+                          },
+                          "latestBillingRate": {
+                            "description": "Description of `latestBillingRate`.",
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "overtimeBillRate": {
+                            "description": "Description of `overtimeBillRate`.",
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "billRate"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "archived": {
+                      "type": "boolean",
+                      "description": "Description of `archived`."
+                    },
+                    "isReadonly": {
+                      "description": "Description of `isReadonly`.",
+                      "type": "boolean"
+                    },
+                    "atmProjectId": {
+                      "description": "Description of `atmProjectId`.",
+                      "type": "string"
+                    },
+                    "atmCreatedAt": {
+                      "description": "Description of `atmCreatedAt`.",
+                      "type": "number"
+                    },
+                    "atmSourceId": {
+                      "description": "Description of `atmSourceId`.",
+                      "type": "string",
+                      "enum": [
+                        "nice",
+                        "salesforce",
+                        "freshdesk",
+                        "carehub",
+                        "zendesk",
+                        "default"
+                      ]
+                    },
+                    "dataPopulationMethod": {
+                      "description": "Description of `dataPopulationMethod`.",
+                      "type": "string",
+                      "const": "atm"
+                    },
+                    "screenshotSettings": {
+                      "type": "object",
+                      "properties": {
+                        "screenshotEnabled": {
+                          "type": "boolean",
+                          "description": "Description of `screenshotEnabled`."
+                        },
+                        "screenshotFrequency": {
+                          "description": "Description of `screenshotFrequency`.",
+                          "type": "number",
+                          "enum": [
+                            0,
+                            30,
+                            36,
+                            40,
+                            60,
+                            120,
+                            150,
+                            300,
+                            600,
+                            1200,
+                            3600
+                          ]
+                        },
+                        "screenshotBlurScale": {
+                          "description": "Description of `screenshotBlurScale`.",
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "const": 0
+                            },
+                            {
+                              "type": "number",
+                              "const": 1
+                            },
+                            {
+                              "type": "number",
+                              "const": 2
+                            },
+                            {
+                              "type": "number",
+                              "const": 3
+                            },
+                            {
+                              "type": "number",
+                              "const": 4
+                            },
+                            {
+                              "type": "number",
+                              "const": 5
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "screenshotEnabled"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Description of `screenshotSettings`."
+                    },
+                    "trackingSettingsId": {
+                      "description": "Description of `trackingSettingsId`.",
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "number",
+                      "description": "Description of `createdAt`."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "type",
+                    "creatorId",
+                    "organizationId",
+                    "employees",
+                    "teams",
+                    "statuses",
+                    "priorities",
+                    "billable",
+                    "archived",
+                    "screenshotSettings",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/projects/retrieve-a-project"
+        }
+      }
+    },
+    "/api/v1/task": {
+      "post": {
+        "operationId": "pm.task.endpoint.create",
+        "summary": "Create a task",
+        "description": "Creates a task in a project.",
+        "tags": [
+          "Tasks"
+        ],
+        "x-action": "pm.task.endpoint.create",
+        "x-exposure": "public",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Description of `name`."
+                  },
+                  "description": {
+                    "description": "Description of `description`.",
+                    "type": "string"
+                  },
+                  "position": {
+                    "description": "Description of `position`.",
+                    "type": "number"
+                  },
+                  "projectId": {
+                    "type": "string",
+                    "description": "Description of `projectId`."
+                  },
+                  "templateId": {
+                    "description": "Description of `templateId`.",
+                    "type": "string"
+                  },
+                  "employees": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Description of `employees`."
+                  },
+                  "deadline": {
+                    "description": "Description of `deadline`.",
+                    "type": "number"
+                  },
+                  "status": {
+                    "description": "Description of `status`.",
+                    "type": "string"
+                  },
+                  "labels": {
+                    "description": "Description of `labels`.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "priority": {
+                    "description": "Description of `priority`.",
+                    "type": "string"
+                  },
+                  "billable": {
+                    "description": "Description of `billable`.",
+                    "type": "boolean"
+                  },
+                  "atmTaskId": {
+                    "description": "Description of `atmTaskId`.",
+                    "type": "string"
+                  },
+                  "type": {
+                    "description": "Description of `type`.",
+                    "type": "string"
+                  },
+                  "parentId": {
+                    "description": "Description of `parentId`.",
+                    "type": "string"
+                  },
+                  "attachments": {
+                    "description": "Description of `attachments`.",
+                    "type": "array",
+                    "items": {}
+                  },
+                  "url": {
+                    "description": "Description of `url`.",
+                    "type": "string"
+                  },
+                  "integrationName": {
+                    "description": "Description of `integrationName`.",
+                    "type": "string"
+                  },
+                  "integrationId": {
+                    "description": "Description of `integrationId`.",
+                    "type": "string"
+                  },
+                  "integrationEmployees": {
+                    "description": "Description of `integrationEmployees`.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "mergeResourceId": {
+                    "description": "Description of `mergeResourceId`.",
+                    "type": "string"
+                  },
+                  "mergeRemoteId": {
+                    "description": "Description of `mergeRemoteId`.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "projectId",
+                  "employees"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Description of `id`."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Description of `name`."
+                    },
+                    "description": {
+                      "description": "Description of `description`.",
+                      "type": "string"
+                    },
+                    "position": {
+                      "description": "Description of `position`.",
+                      "type": "number"
+                    },
+                    "creatorId": {
+                      "type": "string",
+                      "description": "Description of `creatorId`."
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "description": "Description of `projectId`."
+                    },
+                    "organizationId": {
+                      "type": "string",
+                      "description": "Description of `organizationId`."
+                    },
+                    "templateId": {
+                      "description": "Description of `templateId`.",
+                      "type": "string"
+                    },
+                    "employees": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `employees`."
+                    },
+                    "teams": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Description of `teams`."
+                    },
+                    "deadline": {
+                      "description": "Description of `deadline`.",
+                      "type": "number"
+                    },
+                    "status": {
+                      "description": "Description of `status`.",
+                      "type": "string"
+                    },
+                    "labels": {
+                      "description": "Description of `labels`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "priority": {
+                      "description": "Description of `priority`.",
+                      "type": "string"
+                    },
+                    "billable": {
+                      "description": "Description of `billable`.",
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "description": "Description of `type`.",
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "description": "Description of `parentId`.",
+                      "type": "string"
+                    },
+                    "attachments": {
+                      "description": "Description of `attachments`.",
+                      "type": "array",
+                      "items": {}
+                    },
+                    "url": {
+                      "description": "Description of `url`.",
+                      "type": "string"
+                    },
+                    "integrationName": {
+                      "description": "Description of `integrationName`.",
+                      "type": "string"
+                    },
+                    "integrationId": {
+                      "description": "Description of `integrationId`.",
+                      "type": "string"
+                    },
+                    "integrationEmployees": {
+                      "description": "Description of `integrationEmployees`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "mergeResourceId": {
+                      "description": "Description of `mergeResourceId`.",
+                      "type": "string"
+                    },
+                    "mergeRemoteId": {
+                      "description": "Description of `mergeRemoteId`.",
+                      "type": "string"
+                    },
+                    "isReadonly": {
+                      "description": "Description of `isReadonly`.",
+                      "type": "boolean"
+                    },
+                    "isClosed": {
+                      "description": "Description of `isClosed`.",
+                      "type": "boolean"
+                    },
+                    "atmTaskId": {
+                      "description": "Description of `atmTaskId`.",
+                      "type": "string"
+                    },
+                    "atmCreatedAt": {
+                      "description": "Description of `atmCreatedAt`.",
+                      "type": "number"
+                    },
+                    "atmSourceId": {
+                      "description": "Description of `atmSourceId`.",
+                      "type": "string",
+                      "enum": [
+                        "nice",
+                        "salesforce",
+                        "freshdesk",
+                        "carehub",
+                        "zendesk",
+                        "default"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "number",
+                      "description": "Description of `createdAt`."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "creatorId",
+                    "projectId",
+                    "organizationId",
+                    "employees",
+                    "teams",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/tasks/create-a-task"
+        }
+      }
+    },
+    "/api/v1/task/{id}": {
+      "delete": {
+        "operationId": "pm.task.endpoint.remove",
+        "summary": "Delete a task",
+        "description": "Deletes a task by its ID.",
+        "tags": [
+          "Tasks"
+        ],
+        "x-action": "pm.task.endpoint.remove",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 150
+            },
+            "description": "Description of `id`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/tasks/delete-a-task"
+        }
+      }
+    },
+    "/api/v1/task/{taskId}/comment": {
+      "get": {
+        "operationId": "pm.task-comment.endpoint.find",
+        "summary": "List task comments",
+        "description": "Returns the comments on a task.",
+        "tags": [
+          "Tasks"
+        ],
+        "x-action": "pm.task-comment.endpoint.find",
+        "x-exposure": "public",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `taskId`."
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `employeeId`."
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `teamId`."
+          },
+          {
+            "name": "projectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `projectId`."
+          },
+          {
+            "name": "shiftId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `shiftId`."
+          },
+          {
+            "name": "sharedSettingsId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `sharedSettingsId`."
+          },
+          {
+            "name": "productId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `productId`."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "description": "Description of `sort`."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Description of `offset`."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            },
+            "description": "Description of `limit`."
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description of `select`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Description of `id`."
+                      },
+                      "taskId": {
+                        "type": "string",
+                        "description": "Description of `taskId`."
+                      },
+                      "organizationId": {
+                        "type": "string",
+                        "description": "Description of `organizationId`."
+                      },
+                      "timestamp": {
+                        "type": "number",
+                        "description": "Description of `timestamp`."
+                      },
+                      "author": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Description of `id`."
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Description of `name`."
+                          },
+                          "email": {
+                            "description": "Description of `email`.",
+                            "type": "string"
+                          },
+                          "type": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "account",
+                                  "employee",
+                                  "user",
+                                  "parentUser"
+                                ]
+                              },
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "admin",
+                                  "manager",
+                                  "client",
+                                  "api"
+                                ]
+                              }
+                            ],
+                            "description": "Description of `type`."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "type"
+                        ],
+                        "additionalProperties": false,
+                        "description": "Description of `author`."
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "Description of `content`."
+                      },
+                      "createdAt": {
+                        "type": "number",
+                        "description": "Description of `createdAt`."
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "taskId",
+                      "organizationId",
+                      "timestamp",
+                      "author",
+                      "content",
+                      "createdAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/tasks/list-task-comments"
+        }
+      }
+    },
+    "/api/v1/webhook": {
+      "post": {
+        "operationId": "webhook.endpoint.create",
+        "summary": "Create a webhook",
+        "description": "Registers a URL that receives events from Insightful.",
+        "tags": [
+          "Webhooks"
+        ],
+        "x-action": "webhook.endpoint.create",
+        "x-exposure": "public",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "organizationId": {
+                    "type": "string",
+                    "description": "Description of `organizationId`."
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "Description of `name`."
+                  },
+                  "url": {
+                    "type": "string",
+                    "description": "Description of `url`."
+                  },
+                  "secret": {
+                    "type": "string",
+                    "description": "Description of `secret`."
+                  },
+                  "credentialId": {
+                    "description": "Description of `credentialId`.",
+                    "type": "string"
+                  },
+                  "enabled": {
+                    "description": "Description of `enabled`.",
+                    "type": "boolean"
+                  },
+                  "mode": {
+                    "description": "Description of `mode`.",
+                    "type": "string",
+                    "enum": [
+                      "live",
+                      "shadow"
+                    ]
+                  },
+                  "eventTypes": {
+                    "description": "Description of `eventTypes`.",
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "window_start",
+                        "window_end",
+                        "ip_change"
+                      ]
+                    }
+                  },
+                  "timeoutMs": {
+                    "description": "Description of `timeoutMs`.",
+                    "type": "number"
+                  },
+                  "limits": {
+                    "description": "Description of `limits`.",
+                    "type": "object",
+                    "properties": {
+                      "maxEventsPerRequest": {
+                        "description": "Description of `maxEventsPerRequest`.",
+                        "type": "number"
+                      },
+                      "maxBodyBytes": {
+                        "description": "Description of `maxBodyBytes`.",
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "rateLimit": {
+                    "description": "Description of `rateLimit`.",
+                    "type": "object",
+                    "properties": {
+                      "maxPerSecond": {
+                        "description": "Description of `maxPerSecond`.",
+                        "type": "number"
+                      },
+                      "maxPerMinute": {
+                        "description": "Description of `maxPerMinute`.",
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "retryPolicy": {
+                    "description": "Description of `retryPolicy`.",
+                    "type": "object",
+                    "properties": {
+                      "maxAttempts": {
+                        "description": "Description of `maxAttempts`.",
+                        "type": "number"
+                      },
+                      "backoffMs": {
+                        "description": "Description of `backoffMs`.",
+                        "type": "number"
+                      },
+                      "maxBackoffMs": {
+                        "description": "Description of `maxBackoffMs`.",
+                        "type": "number"
+                      },
+                      "retryOn": {
+                        "description": "Description of `retryOn`.",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "haltOn": {
+                        "description": "Description of `haltOn`.",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "organizationId",
+                  "name",
+                  "url",
+                  "secret"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "credentials": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Description of `id`."
+                          },
+                          "notBefore": {
+                            "description": "Description of `notBefore`.",
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "expiresAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Description of `expiresAt`."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "notBefore",
+                          "expiresAt"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Description of `credentials`."
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "Description of `id`."
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "Description of `url`."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Description of `name`."
+                    },
+                    "createdAt": {
+                      "type": "number",
+                      "description": "Description of `createdAt`."
+                    },
+                    "updatedAt": {
+                      "type": "number",
+                      "description": "Description of `updatedAt`."
+                    },
+                    "organizationId": {
+                      "type": "string",
+                      "description": "Description of `organizationId`."
+                    },
+                    "enabled": {
+                      "type": "boolean",
+                      "description": "Description of `enabled`."
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": [
+                        "live",
+                        "shadow"
+                      ],
+                      "description": "Description of `mode`."
+                    },
+                    "authorization": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "HMAC",
+                            "JWT",
+                            "BEARER",
+                            "BASIC",
+                            "OAUTH2"
+                          ],
+                          "description": "Description of `type`."
+                        },
+                        "params": {
+                          "description": "Description of `params`.",
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {}
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Description of `authorization`."
+                    },
+                    "headers": {
+                      "description": "Description of `headers`.",
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "limits": {
+                      "type": "object",
+                      "properties": {
+                        "maxEventsPerRequest": {
+                          "type": "number",
+                          "description": "Description of `maxEventsPerRequest`."
+                        },
+                        "maxBodyBytes": {
+                          "type": "number",
+                          "description": "Description of `maxBodyBytes`."
+                        }
+                      },
+                      "required": [
+                        "maxEventsPerRequest",
+                        "maxBodyBytes"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Description of `limits`."
+                    },
+                    "rateLimit": {
+                      "type": "object",
+                      "properties": {
+                        "maxPerSecond": {
+                          "type": "number",
+                          "description": "Description of `maxPerSecond`."
+                        },
+                        "maxPerMinute": {
+                          "type": "number",
+                          "description": "Description of `maxPerMinute`."
+                        }
+                      },
+                      "required": [
+                        "maxPerSecond",
+                        "maxPerMinute"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Description of `rateLimit`."
+                    },
+                    "timeoutMs": {
+                      "type": "number",
+                      "description": "Description of `timeoutMs`."
+                    },
+                    "eventTypes": {
+                      "description": "Description of `eventTypes`.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "retryPolicy": {
+                      "type": "object",
+                      "properties": {
+                        "maxAttempts": {
+                          "type": "number",
+                          "description": "Description of `maxAttempts`."
+                        },
+                        "backoffMs": {
+                          "type": "number",
+                          "description": "Description of `backoffMs`."
+                        },
+                        "maxBackoffMs": {
+                          "type": "number",
+                          "description": "Description of `maxBackoffMs`."
+                        },
+                        "retryOn": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "description": "Description of `retryOn`."
+                        },
+                        "haltOn": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "description": "Description of `haltOn`."
+                        }
+                      },
+                      "required": [
+                        "maxAttempts",
+                        "backoffMs",
+                        "maxBackoffMs",
+                        "retryOn",
+                        "haltOn"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Description of `retryPolicy`."
+                    }
+                  },
+                  "required": [
+                    "credentials",
+                    "id",
+                    "url",
+                    "name",
+                    "createdAt",
+                    "updatedAt",
+                    "organizationId",
+                    "enabled",
+                    "mode",
+                    "authorization",
+                    "limits",
+                    "rateLimit",
+                    "timeoutMs",
+                    "retryPolicy"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/webhooks/create-a-webhook"
+        }
+      }
+    },
+    "/api/v2/project/{id}/employees": {
+      "post": {
+        "operationId": "pm.project.endpoint.v2.addEmployees",
+        "summary": "Add employees to a project",
+        "description": "Assigns employees to a project. Beta, served under `/api/v2`.",
+        "tags": [
+          "Projects"
+        ],
+        "x-action": "pm.project.endpoint.v2.addEmployees",
+        "x-exposure": "public",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "employeeIds": {
+                    "minItems": 1,
+                    "maxItems": 10000,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Description of `employeeIds`."
+                  }
+                },
+                "required": [
+                  "employeeIds"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 10,
+              "maxLength": 150
+            },
+            "description": "Description of `id`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Description of `id`."
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Description of `name`."
+                    },
+                    "employeeCount": {
+                      "type": "number",
+                      "description": "Description of `employeeCount`."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "employeeCount"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationError"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/public/projects/add-employees-to-a-project",
+          "metadata": {
+            "tag": "v2"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "code": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          },
+          "data": {}
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Validation error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.insightful.io",
+      "description": "Production"
+    }
+  ]
+}

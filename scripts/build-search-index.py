@@ -46,6 +46,8 @@ def load_spec(path):
 def scope_of(product, tab):
     if tab == 'RLHF References':
         return 'rlhf'
+    if product.startswith('Public API'):
+        return 'public'
     return 'employee' if product == 'Employee API' else 'manager'
 
 
@@ -105,7 +107,8 @@ def main():
             words += list(op.get('responses', {}).keys())
             add({
                 'type': 'endpoint', 'method': method, 'title': op.get('summary', path), 'path': path,
-                'url': '/api-reference/%s/%s' % (slug(tag), slug(op.get('summary', path))),
+                'url': (op.get('x-mint') or {}).get('href') or
+                       '/api-reference/%s/%s' % (slug(tag), slug(op.get('summary', path))),
                 'crumb': trail, 'scope': scope, 'text': ' '.join(str(w) for w in words),
             })
             continue

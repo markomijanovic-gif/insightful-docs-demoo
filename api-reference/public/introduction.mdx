@@ -1,0 +1,38 @@
+---
+title: "Public API (trial)"
+sidebarTitle: "Overview"
+description: "Endpoints generated from the Insightful backend validation schemas. A first look at the real API surface."
+---
+
+<Note>Trial specification. Endpoint names are written by hand; field descriptions are still generated placeholders and will be filled in.</Note>
+
+The Public API reference is built straight from the schemas that validate requests in the Insightful backend, so parameters, enums and response shapes match what the server accepts. Every path carries its version: `/api/v1/...` is stable and `/api/v2/...` is beta.
+
+## Authentication
+
+Send an API token as a bearer token:
+
+```bash
+curl https://api.insightful.io/api/v1/project/{id} \
+  -H "Authorization: Bearer $INSIGHTFUL_API_TOKEN"
+```
+
+## Endpoints
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/api/v1/alert` | [List alerts](/api-reference/public/alerts/list-alerts) |
+| `GET` | `/api/v1/analytics/app-category` | [Get app category analytics](/api-reference/public/analytics/get-app-category-analytics) |
+| `GET` | `/api/v1/analytics/productivity` | [Get productivity analytics](/api-reference/public/analytics/get-productivity-analytics) |
+| `GET` | `/api/v1/analytics/screenshot` | [List screenshots](/api-reference/public/analytics/list-screenshots) |
+| `GET` | `/api/v1/directory/{id}` | [Retrieve a directory](/api-reference/public/directory/retrieve-a-directory) |
+| `GET` | `/api/v1/project/{id}` | [Retrieve a project](/api-reference/public/projects/retrieve-a-project) |
+| `POST` | `/api/v2/project/{id}/employees` | [Add employees to a project](/api-reference/public/projects/add-employees-to-a-project) (beta) |
+| `POST` | `/api/v1/task` | [Create a task](/api-reference/public/tasks/create-a-task) |
+| `DELETE` | `/api/v1/task/{id}` | [Delete a task](/api-reference/public/tasks/delete-a-task) |
+| `GET` | `/api/v1/task/{taskId}/comment` | [List task comments](/api-reference/public/tasks/list-task-comments) |
+| `POST` | `/api/v1/webhook` | [Create a webhook](/api-reference/public/webhooks/create-a-webhook) |
+
+## Errors
+
+Every endpoint can return `401` (missing or invalid token), `403` (the token's user type or plan lacks access) and `422` (a parameter failed validation). The body has the same `Error` shape in each case.
