@@ -127,11 +127,12 @@ def main():
                     'scope': scope, 'text': '',
                 })
         if page.endswith('concepts/errors'):
-            for status, etype, what in re.findall(r'^\| `([^`]+)` \| `([^`]+)` \| (.+?) \|$', body, re.M):
-                add({
-                    'type': 'error', 'title': '%s %s' % (status, etype), 'url': url,
-                    'crumb': trail + [meta.get('title') or title], 'scope': scope, 'text': what,
-                })
+            crumb = trail + [meta.get('title') or title]
+            for status, name, what in re.findall(r'<tr><td><b>([^<]+)</b></td><td>([^<]+)</td><td>([^<]+)</td></tr>', body):
+                add({'type': 'error', 'title': '%s %s' % (status, name), 'url': url,
+                     'crumb': crumb, 'scope': scope, 'text': what})
+            for etype, what in re.findall(r'<tr><td><code>([^<]+)</code></td><td>([^<]+)</td></tr>', body):
+                add({'type': 'error', 'title': etype, 'url': url, 'crumb': crumb, 'scope': scope, 'text': what})
         if page.endswith('concepts/rate-limits'):
             add({
                 'type': 'error', 'title': '429 rate_limit', 'url': url,

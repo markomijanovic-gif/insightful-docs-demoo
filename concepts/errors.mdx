@@ -3,25 +3,73 @@ title: "Errors"
 description: "Every error has the same shape and a stable code."
 ---
 
-```json
-{
-  "error": {
-    "type": "invalid_request",
-    "code": "parameter_invalid",
-    "message": "`to` must be after `from`.",
-    "param": "to"
-  }
+Insightful uses conventional HTTP status codes to show whether a request succeeded. Codes in the `2xx` range mean success. Codes in the `4xx` range mean the request failed because of the information you sent, such as a missing parameter or an expired token. Codes in the `5xx` range mean something went wrong on Insightful's side; these are rare.
+
+Errors that you can handle in code include a stable `code`. Branch on `code`, not on `message`: messages can change, codes do not.
+
+## The error object
+
+<ResponseField name="type" type="enum">
+  The kind of error. One of `invalid_request`, `authentication_error`, `permission_error`, `not_found`, `conflict`, `rate_limit` or `api_error`.
+</ResponseField>
+
+<ResponseField name="code" type="nullable string">
+  A short, stable string for errors you can handle in code, such as `parameter_invalid` or `token_expired`.
+</ResponseField>
+
+<ResponseField name="message" type="string">
+  A human-readable explanation. Safe to log; you may show it to admins, but not to end users.
+</ResponseField>
+
+<ResponseField name="param" type="nullable string">
+  For errors about a single parameter, the name of that parameter. Use it to show a message next to the right form field.
+</ResponseField>
+
+<ResponseField name="requestId" type="string">
+  The ID of the request, also sent in the `Request-Id` header. Include it when you contact support.
+</ResponseField>
+
+## Handling errors
+
+```javascript
+const res = await fetch("https://api.insightful.io/v1/employees", { headers });
+if (!res.ok) {
+  const { error } = await res.json();
+  if (error.type === "rate_limit") await sleep(Number(res.headers.get("Retry-After")) * 1000);
+  else if (error.code === "token_expired") await refreshToken();
+  else throw new Error(`${error.type}: ${error.message} (${error.requestId})`);
 }
 ```
 
-| Status | Type | What to do |
-| --- | --- | --- |
-| `400` | `invalid_request` | Fix the parameter named in `param` |
-| `401` | `authentication_error` | Check the token and its environment |
-| `403` | `permission_error` | The token lacks the required scope |
-| `404` | `not_found` | Check the ID, or the object was deleted |
-| `409` | `conflict` | The object already exists |
-| `429` | `rate_limit` | Wait for `Retry-After` seconds, then retry |
-| `5xx` | `api_error` | Retry with exponential backoff |
-
-<Info>Branch on `code`, not on `message`. Messages can change; codes are stable.</Info>
+<Panel>
+  <div className="ins-ref-panel">
+    <div className="ins-ref-title">HTTP status code summary</div>
+    <table>
+      <tbody>
+        <tr><td><b>200</b></td><td>OK</td><td>Everything worked as expected.</td></tr>
+        <tr><td><b>400</b></td><td>Bad Request</td><td>The request was unacceptable, often because a required parameter is missing.</td></tr>
+        <tr><td><b>401</b></td><td>Unauthorized</td><td>No valid API token was sent.</td></tr>
+        <tr><td><b>403</b></td><td>Forbidden</td><td>The token does not have permission for this request.</td></tr>
+        <tr><td><b>404</b></td><td>Not Found</td><td>The requested object does not exist.</td></tr>
+        <tr><td><b>409</b></td><td>Conflict</td><td>The object already exists or was changed by another request.</td></tr>
+        <tr><td><b>422</b></td><td>Unprocessable</td><td>The parameters were valid but the action could not be done.</td></tr>
+        <tr><td><b>429</b></td><td>Too Many Requests</td><td>Too many requests too quickly. Wait for `Retry-After` and back off.</td></tr>
+        <tr><td><b>500, 502, 503</b></td><td>Server Errors</td><td>Something went wrong on Insightful's side. These are rare.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div className="ins-ref-panel">
+    <div className="ins-ref-title">Error types</div>
+    <table>
+      <tbody>
+        <tr><td><code>invalid_request</code></td><td>A parameter is missing or invalid. See `param`.</td></tr>
+        <tr><td><code>authentication_error</code></td><td>The token is missing, invalid or expired.</td></tr>
+        <tr><td><code>permission_error</code></td><td>The token's user cannot see this data, for example a manager asking about another team.</td></tr>
+        <tr><td><code>not_found</code></td><td>The ID does not exist or the object was deleted.</td></tr>
+        <tr><td><code>conflict</code></td><td>The object already exists.</td></tr>
+        <tr><td><code>rate_limit</code></td><td>Slow down and retry after `Retry-After` seconds.</td></tr>
+        <tr><td><code>api_error</code></td><td>A temporary problem on Insightful's side. Retry with exponential backoff.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</Panel>

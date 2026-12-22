@@ -20,23 +20,24 @@
       .toLowerCase();
   };
 
-  function findField(path, prefixes) {
+  function findField(path, prefixes, root) {
+    root = root || document;
     var tail = path.map(kebab).join('-');
     for (var i = 0; i < prefixes.length; i++) {
       var id = prefixes[i] + '-' + tail;
-      var el = document.getElementById(id);
+      var el = root.querySelector('[id="' + id + '"]');
       if (el) return el;
       // Some fields get a suffix, for example "response-next-cursor-one-of-0".
-      el = document.querySelector('[id^="' + id + '-"]');
+      el = root.querySelector('[id^="' + id + '-"]');
       if (el) return el;
     }
     // Object pages written in MDX give each <ResponseField> an id such as "param-team-id",
     // using the field name alone, so nested fields are told apart by their parent fields.
-    var el2 = findParam(path);
+    var el2 = findParam(path, root);
     if (el2) return el2;
     // Fall back to the last key alone, for examples that do not mirror the schema exactly.
     var last = kebab(path[path.length - 1]);
-    var any = document.querySelectorAll('[id$="-' + last + '"]');
+    var any = root.querySelectorAll('[id$="-' + last + '"]');
     for (var j = 0; j < any.length; j++) {
       if (/^(response|body|parameter)-/.test(any[j].id)) return any[j];
     }
@@ -55,10 +56,10 @@
     return names.join('/');
   }
 
-  function findParam(path) {
+  function findParam(path, root) {
     var keys = path.filter(function (p) { return p !== 'items'; }).map(kebab);
     var leaf = keys[keys.length - 1];
-    var all = document.querySelectorAll('[id="param-' + leaf + '"]');
+    var all = (root || document).querySelectorAll('[id="param-' + leaf + '"]');
     if (!all.length) return null;
     var want = keys.slice(0, -1).join('/');
     for (var i = 0; i < all.length; i++) {
@@ -67,8 +68,8 @@
     return all.length === 1 ? all[0] : null;
   }
 
-  function jump(path, prefixes) {
-    var el = findField(path, prefixes);
+  function jump(path, prefixes, root) {
+    var el = findField(path, prefixes, root);
     if (!el) return false;
     var box = el.closest('.primitive-param-field') || el.closest('.field') || el;
     // Open any collapsed parent sections first.
@@ -99,6 +100,8 @@
     var found = 0;
     pre.dataset.insKeys = '1';
     var prefixes = prefixesFor(pre);
+    // Pages loaded below the current one (group-flow.js) look up fields in their own section.
+    var root = pre.closest('.ins-flow-section') || document;
     var stack = [];
     lines.forEach(function (line) {
       var raw = line.textContent || '';
@@ -123,7 +126,7 @@
       if (/^\[\s*$/.test(rest)) stack.push({ indent: indent, keys: [key, 'items'] });
       else if (/^\{\s*$/.test(rest)) stack.push({ indent: indent, keys: [key] });
 
-      if (!findField(path, prefixes)) return;
+      if (!findField(path, prefixes, root)) return;
       var tokens = line.querySelectorAll('span');
       for (var i = 0; i < tokens.length; i++) {
         var tk = tokens[i];
@@ -165,7 +168,7 @@
     if (!k) return;
     if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
-    jump(JSON.parse(k.dataset.insPath), k.dataset.insPrefixes.split(','));
+    jump(JSON.parse(k.dataset.insPath), k.dataset.insPrefixes.split(','), k.closest('.ins-flow-section') || document);
   }
 
   document.addEventListener('click', onActivate, true);
