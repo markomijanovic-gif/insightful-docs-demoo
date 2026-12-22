@@ -1,6 +1,7 @@
 /*
- * Puts "Find anything" (the custom search, search.js) and "Ask AI" (Mintlify's assistant)
- * at the top of the sidebar on wide screens, the way the Stripe API reference does.
+ * Builds the top of the sidebar on wide screens, the way the Stripe API reference does:
+ * a row with the Insightful logo, an "API" label and a light/dark switch, and under it
+ * "Find anything" (the custom search, search.js) and "Ask AI" (Mintlify's assistant).
  * The navbar keeps its own search and assistant buttons on small screens.
  */
 (function () {
@@ -18,13 +19,56 @@
     if (ours) ours.click();
   }
 
+  function isDark() { return document.documentElement.classList.contains('dark'); }
+
+  // Switch theme through Mintlify's own theme menu so its saved preference stays in sync.
+  function toggleTheme() {
+    var want = isDark() ? 'light' : 'dark';
+    var trigger = document.getElementById('theme-preference-menu-trigger');
+    if (!trigger) return;
+    document.documentElement.classList.add('ins-theme-switching');
+    trigger.click();
+    var tries = 0;
+    (function pick() {
+      var item = document.getElementById('theme-preference-menu-item-' + want);
+      if (item) {
+        item.click();
+        setTimeout(function () { document.documentElement.classList.remove('ins-theme-switching'); syncSwitch(); }, 60);
+      } else if (tries++ < 20) {
+        setTimeout(pick, 25);
+      } else {
+        document.documentElement.classList.remove('ins-theme-switching');
+      }
+    })();
+  }
+
+  function syncSwitch() {
+    var sw = document.querySelector('#ins-side-brand .ins-theme-switch');
+    if (sw) sw.setAttribute('aria-checked', String(isDark()));
+  }
+
+  function brandRow() {
+    var row = document.createElement('div');
+    row.id = 'ins-side-brand';
+    row.innerHTML =
+      '<a href="/" class="ins-brand" aria-label="Insightful API home">' +
+      '<img class="ins-logo-light" src="/logo/light.png" alt="Insightful" />' +
+      '<img class="ins-logo-dark" src="/logo/dark.png" alt="Insightful" />' +
+      '<span>API</span></a>' +
+      '<button type="button" role="switch" class="ins-theme-switch" aria-label="Dark theme">' +
+      '<span class="ins-knob"></span></button>';
+    row.querySelector('.ins-theme-switch').addEventListener('click', toggleTheme);
+    return row;
+  }
+
   function ensure() {
     var nav = document.getElementById('navigation-items');
     if (!nav || !nav.parentElement) return;
     var box = document.getElementById('ins-side-tools');
     var host = nav.parentElement;
     var first = document.getElementById('ins-version-filter') || nav;
-    if (box && box.parentElement === host && host.firstElementChild === box) return;
+    var brandEl = document.getElementById('ins-side-brand');
+    if (box && brandEl && brandEl.parentElement === host && host.firstElementChild === brandEl && brandEl.nextElementSibling === box) return;
     if (!box) {
       box = document.createElement('div');
       box.id = 'ins-side-tools';
@@ -38,7 +82,12 @@
       box.querySelector('.ins-ask').addEventListener('click', askAI);
     }
     host.insertBefore(box, host.firstElementChild === first ? first : host.firstElementChild);
+    var brand = document.getElementById('ins-side-brand') || brandRow();
+    if (brand.nextElementSibling !== box) host.insertBefore(brand, box);
+    syncSwitch();
   }
+
+  new MutationObserver(syncSwitch).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
   var timer = null;
   new MutationObserver(function () { clearTimeout(timer); timer = setTimeout(ensure, 100); })

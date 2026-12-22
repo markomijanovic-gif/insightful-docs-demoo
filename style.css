@@ -1273,3 +1273,56 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
 #content-side-layout > *,
 #content-side-layout > * > *,
 .ins-flow-side > * { max-width: 100% !important; min-width: 0 !important; }
+
+/* Sidebar brand row: logo + "API" on the left, light/dark switch on the right (sidebar-tools.js). */
+#ins-side-brand { display: none; }
+@media (min-width: 1024px) {
+  #ins-side-brand { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 14px; }
+  /* The logo moves from the top bar into the sidebar. */
+  #navbar a:has(> img.nav-logo) { visibility: hidden; }
+}
+.ins-brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none !important; border: 0 !important; }
+.ins-brand img { height: 24px; width: auto; }
+.ins-brand span { color: var(--ins-primary, #635bff); font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.dark .ins-brand span { color: #a5a2ff; }
+.ins-logo-dark { display: none; }
+.dark .ins-logo-light { display: none; }
+.dark .ins-logo-dark { display: inline; }
+.ins-theme-switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: #d5dbe3;
+  transition: background .2s;
+  flex: 0 0 auto;
+}
+.ins-theme-switch[aria-checked="true"] { background: var(--ins-primary, #635bff); }
+.ins-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.ins-knob::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #f5b301;
+}
+.ins-theme-switch[aria-checked="true"] .ins-knob { transform: translateX(16px); }
+.ins-theme-switch[aria-checked="true"] .ins-knob::after {
+  inset: 3px;
+  background: transparent;
+  box-shadow: inset -4px -2px 0 0 var(--ins-primary, #635bff);
+}
+/* Hide Mintlify's theme menu while the switch drives it. */
+html.ins-theme-switching #theme-preference-menu-content { opacity: 0 !important; }
+html.ins-text-mode:not(#ins-x) .ins-theme-switch { border: 1px solid var(--az-line) !important; }
+html.ins-text-mode:not(#ins-x) .ins-brand span { color: var(--az-link) !important; }
