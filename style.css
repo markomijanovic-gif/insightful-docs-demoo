@@ -1269,3 +1269,7 @@ html.ins-spy-other #navigation-items li[data-active="true"]:not(.ins-spy) > a { 
   font: 600 11px/18px ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .dark #ins-side-tools button, .dark #ins-side-tools kbd { border-color: rgba(255, 255, 255, .12); color: #c0c8d2; }
+/* Code panels follow the width of the right column instead of a fixed 28rem. */
+#content-side-layout > *,
+#content-side-layout > * > *,
+.ins-flow-side > * { max-width: 100% !important; min-width: 0 !important; }
