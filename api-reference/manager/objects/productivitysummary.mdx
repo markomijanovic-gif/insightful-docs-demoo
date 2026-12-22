@@ -1,0 +1,84 @@
+---
+title: "The Productivity Summary object"
+sidebarTitle: "The Productivity Summary object"
+description: "Aggregated productivity reports."
+---
+
+{/* Generated from api-reference/manager/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Productive, unproductive, neutral and idle time for a period, with a breakdown.
+
+Every productivity endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="from" type="string (date-time)">
+</ResponseField>
+<ResponseField name="to" type="string (date-time)">
+</ResponseField>
+<ResponseField name="totals" type="object">
+  <Expandable title="child attributes">
+    <ResponseField name="productiveSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="unproductiveSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="neutralSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="idleSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="productivityScore" type="number (float)">
+      Productive time divided by active time.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="breakdown" type="array of objects">
+  <Expandable title="child attributes">
+    <ResponseField name="key" type="string">
+    </ResponseField>
+    <ResponseField name="productiveSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="unproductiveSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="neutralSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="idleSeconds" type="integer">
+    </ResponseField>
+    <ResponseField name="productivityScore" type="number (float)">
+      Productive time divided by active time.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/productivity/summary` | Get a productivity summary |
+
+<ResponseExample>
+
+```json The Productivity Summary object
+{
+  "from": "2026-12-07T09:00:00Z",
+  "to": "2026-12-07T09:00:00Z",
+  "totals": {
+    "productiveSeconds": 24120,
+    "unproductiveSeconds": 1980,
+    "neutralSeconds": 3240,
+    "idleSeconds": 1310,
+    "productivityScore": 0.82
+  },
+  "breakdown": [
+    {
+      "key": "2026-12-07",
+      "productiveSeconds": 24120,
+      "unproductiveSeconds": 1980,
+      "neutralSeconds": 3240,
+      "idleSeconds": 1310,
+      "productivityScore": 0.82
+    }
+  ]
+}
+```
+
+</ResponseExample>

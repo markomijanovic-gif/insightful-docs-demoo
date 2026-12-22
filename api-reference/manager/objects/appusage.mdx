@@ -1,0 +1,46 @@
+---
+title: "The App Usage object"
+sidebarTitle: "The App Usage object"
+description: "App and website usage collected by the Insightful agent."
+---
+
+{/* Generated from api-reference/manager/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Time spent in one app or website, with its productivity label.
+
+Every activity endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="name" type="string">
+</ResponseField>
+<ResponseField name="type" type="enum">
+  One of `app`, `website`.
+</ResponseField>
+<ResponseField name="category" type="string">
+</ResponseField>
+<ResponseField name="productivity" type="enum">
+  One of `productive`, `unproductive`, `neutral`.
+</ResponseField>
+<ResponseField name="seconds" type="integer">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/activity/apps` | List app and website usage |
+
+<ResponseExample>
+
+```json The App Usage object
+{
+  "name": "Figma",
+  "type": "app",
+  "category": "Design",
+  "productivity": "productive",
+  "seconds": 52200
+}
+```
+
+</ResponseExample>

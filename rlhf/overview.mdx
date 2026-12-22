@@ -27,14 +27,14 @@ RLHF and data-labeling companies sell **verified human work** to AI labs. Their 
 
 | RLHF concept | Insightful object | Endpoint |
 | --- | --- | --- |
-| Annotator / rater | Employee | `GET /employees` |
-| Pod or shift team | Team | `GET /teams` |
-| Client campaign (e.g. "Preference ranking, Lab A") | Project | `GET /projects` |
-| Labeling batch | Task | `GET /projects/{projectId}/tasks` |
-| Billable labeling time | Time entry | `GET /time-entries` |
-| Tools used while labeling | App usage | `GET /activity/apps` |
-| Quality and throughput signals | Productivity summary | `GET /productivity/summary` |
-| Proof of work for audits | Screenshots | `GET /screenshots` |
+| Annotator / rater | Employee | `GET /v1/employees` |
+| Pod or shift team | Team | `GET /v1/teams` |
+| Client campaign (e.g. "Preference ranking, Lab A") | Project | `GET /v1/projects` |
+| Labeling batch | Task | `GET /v1/projects/{projectId}/tasks` |
+| Billable labeling time | Time entry | `GET /v1/time-entries` |
+| Tools used while labeling | App usage | `GET /v1/activity/apps` |
+| Quality and throughput signals | Productivity summary | `GET /v1/productivity/summary` |
+| Proof of work for audits | Screenshots | `GET /v1/screenshots` |
 
 ## Results our RLHF customers report
 
@@ -49,12 +49,12 @@ RLHF and data-labeling companies sell **verified human work** to AI labs. Their 
 
 <AccordionGroup>
   <Accordion title="Northwind Labeling: 4,000 annotators, 6 AI-lab clients" icon="building">
-    Uses projects per client campaign and tasks per batch. A nightly job pulls `GET /time-entries` and `GET /productivity/summary` into Snowflake, and the client portal shows verified hours per batch.
+    Uses projects per client campaign and tasks per batch. A nightly job pulls `GET /v1/time-entries` and `GET /v1/productivity/summary` into Snowflake, and the client portal shows verified hours per batch.
   </Accordion>
   <Accordion title="Atlas Evaluations: expert raters for code and math" icon="graduation-cap">
     Experts work in `manual` tracking mode. Webhooks for `employee.clocked_in` start a session in the labeling tool, so time and tasks always match.
   </Accordion>
   <Accordion title="Lumen Data: multilingual preference data" icon="language">
-    Uses `GET /activity/apps` to block delivery of batches where ChatGPT, Claude or translation tools were active during human-only tasks.
+    Uses `GET /v1/activity/apps` to block delivery of batches where ChatGPT, Claude or translation tools were active during human-only tasks.
   </Accordion>
 </AccordionGroup>

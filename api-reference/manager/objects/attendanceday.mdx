@@ -1,0 +1,51 @@
+---
+title: "The Attendance Day object"
+sidebarTitle: "The Attendance Day object"
+description: "Clock-ins, absences and overtime against each employee's schedule."
+---
+
+{/* Generated from api-reference/manager/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+One employee's attendance for one day, compared with their work schedule.
+
+Every attendance endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="employeeId" type="string">
+</ResponseField>
+<ResponseField name="date" type="string (date)">
+</ResponseField>
+<ResponseField name="clockIn" type="string (date-time)">
+</ResponseField>
+<ResponseField name="clockOut" type="string (date-time)">
+</ResponseField>
+<ResponseField name="workedSeconds" type="integer">
+</ResponseField>
+<ResponseField name="status" type="enum">
+  One of `on_time`, `late`, `absent`, `time_off`.
+</ResponseField>
+<ResponseField name="overtimeSeconds" type="integer">
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/attendance` | List attendance |
+
+<ResponseExample>
+
+```json The Attendance Day object
+{
+  "employeeId": "emp_5tR7wX",
+  "date": "2026-12-07",
+  "clockIn": "2026-12-07T08:58:00Z",
+  "clockOut": "2026-12-07T17:21:00Z",
+  "workedSeconds": 28860,
+  "status": "on_time",
+  "overtimeSeconds": 1380
+}
+```
+
+</ResponseExample>

@@ -1,0 +1,32 @@
+---
+title: "Northwind Labeling"
+description: "Preference ranking and RLHF comparisons. 7 routes."
+---
+
+<Note>Mocked customer for a demo. Company name, numbers and usage are made up.</Note>
+
+Runs pairwise preference campaigns for two AI labs. Bills each lab on verified, non-idle hours and pays raters per accepted comparison.
+
+| | |
+| --- | --- |
+| **Work type** | Preference ranking and RLHF comparisons |
+| **Workforce** | 420 raters, EU and LATAM |
+| **APIs used** | Manager API |
+| **Routes** | 7 (6 on v1, 1 on v2) |
+
+## Routes
+
+| Method | Route | What they use it for | How often |
+| --- | --- | --- | --- |
+| `GET` | `/v1/employees` | Sync the rater roster into the labeling platform | Hourly |
+| `POST` | `/v1/projects` | Create one project per client campaign | Per campaign |
+| `POST` | `/v1/projects/{projectId}/tasks` | Create a task for each labeling batch | Per batch |
+| `GET` | `/v1/time-entries` | Export verified hours for invoicing | Nightly |
+| `POST` | `/v1/time-entries/{timeEntryId}/approve` | Approve hours after QA passes | Per batch |
+| `GET` | `/v1/productivity/summary` | Accepted labels per productive hour | Daily |
+| `GET` | `/v2/insights/burnout-risk` | Spot raters at risk before quality drops | Weekly |
+
+## Webhooks
+
+- `employee.clocked_in`
+- `time_entry.created`

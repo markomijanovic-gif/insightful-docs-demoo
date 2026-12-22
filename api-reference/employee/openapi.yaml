@@ -1,0 +1,557 @@
+openapi: 3.1.0
+info:
+  title: Insightful Employee API
+  version: 1.0.0
+  description: For employees. Each token sees only its owner's own data, with fewer fields than the Manager API. Mocked specification
+    for a documentation demo.
+servers:
+- url: https://api.insightful.io
+  description: Production
+- url: https://sandbox.api.insightful.io
+  description: Sandbox
+security:
+- bearerAuth: []
+tags:
+- name: Profile
+  description: Your own employee profile.
+  x-object: Profile
+- name: My time
+  description: Your tracked and manual time entries.
+  x-object: {schema: MyTimeEntry, title: Time Entry}
+- name: Time off
+  description: Your vacation and sick leave requests.
+  x-object: TimeOffRequest
+- name: My work
+  description: Projects and tasks assigned to you.
+  x-object: {schema: AssignedTask, title: Task}
+- name: My productivity
+  description: Your own productivity and app usage. Managers' notes and scores of others are never included.
+  x-object: {schema: MyProductivity, title: Productivity}
+paths:
+  /v1/me/profile:
+    get:
+      tags:
+      - Profile
+      summary: Retrieve my profile
+      description: Returns the profile of the employee who owns the token.
+      operationId: getMyProfile
+      responses:
+        '200':
+          description: Your profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    patch:
+      tags:
+      - Profile
+      summary: Update my profile
+      description: Changes the fields you are allowed to edit, currently your time zone.
+      operationId: updateMyProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileUpdate'
+      responses:
+        '200':
+          description: Your updated profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Profile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/me/time-entries:
+    get:
+      tags:
+      - My time
+      summary: List my time entries
+      description: Returns your time entries for a period, newest first.
+      operationId: listMyTimeEntries
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of your time entries.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/MyTimeEntry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      tags:
+      - My time
+      summary: Request manual time
+      description: Adds offline time, such as a meeting. It stays `pending` until your manager approves it.
+      operationId: createMyTimeEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyTimeEntryCreate'
+      responses:
+        '201':
+          description: The pending entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyTimeEntry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/me/time-off:
+    get:
+      tags:
+      - Time off
+      summary: List my time-off requests
+      description: Returns your time-off requests and their status.
+      operationId: listMyTimeOff
+      responses:
+        '200':
+          description: Your requests.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TimeOffRequest'
+    post:
+      tags:
+      - Time off
+      summary: Request time off
+      description: Sends a time-off request to your manager.
+      operationId: createMyTimeOff
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimeOffCreate'
+      responses:
+        '201':
+          description: The pending request.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeOffRequest'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/me/tasks:
+    get:
+      tags:
+      - My work
+      summary: List my tasks
+      description: Returns tasks assigned to you across all projects.
+      operationId: listMyTasks
+      parameters:
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - todo
+          - in_progress
+          - done
+        description: Filter by task status.
+      responses:
+        '200':
+          description: Your tasks.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AssignedTask'
+  /v1/me/productivity:
+    get:
+      tags:
+      - My productivity
+      summary: Get my productivity
+      description: Returns your own productive time, score and top apps for a period.
+      operationId: getMyProductivity
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      responses:
+        '200':
+          description: Your productivity.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyProductivity'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Create an API token in **Settings → API**. Send it as `Authorization: Bearer <token>`.'
+  responses:
+    BadRequest:
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: invalid_request
+              code: parameter_invalid
+              message: '`to` must be after `from`.'
+              param: to
+    Unauthorized:
+      description: The API token is missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: authentication_error
+              code: token_invalid
+              message: The API token is invalid or revoked.
+    NotFound:
+      description: The resource does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: not_found
+              code: resource_missing
+              message: No such employee.
+    RateLimited:
+      description: Too many requests. Retry after the number of seconds in `Retry-After`.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            example: 12
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: rate_limit
+              code: too_many_requests
+              message: Rate limit exceeded.
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: Number of items per page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      description: The `nextCursor` value from the previous page.
+      schema:
+        type: string
+    From:
+      name: from
+      in: query
+      required: true
+      description: Start of the range, inclusive (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+        example: '2026-12-01T00:00:00Z'
+    To:
+      name: to
+      in: query
+      required: true
+      description: End of the range, exclusive (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+        example: '2026-12-08T00:00:00Z'
+  schemas:
+    Page:
+      type: object
+      properties:
+        hasMore:
+          type: boolean
+          example: true
+        nextCursor:
+          type:
+          - string
+          - 'null'
+          example: eyJpZCI6ImVtcF81dFI3d1gifQ
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - type
+          - code
+          - message
+          properties:
+            type:
+              type: string
+              example: invalid_request
+            code:
+              type: string
+              example: parameter_invalid
+            message:
+              type: string
+            param:
+              type: string
+    Profile:
+      type: object
+      description: 'Your own employee profile. It has fewer fields than the Manager API''s Employee object: no pay rate, role
+        or device details.'
+      properties:
+        id:
+          type: string
+          example: emp_5tR7wX
+          description: Your employee ID.
+        name:
+          type: string
+          example: Ana Petrović
+          description: Your full name.
+        email:
+          type: string
+          format: email
+          example: ana.petrovic@acme.com
+          description: Your work email.
+        title:
+          type: string
+          example: Senior Product Designer
+          description: Your job title.
+        team:
+          type: object
+          description: Your team, with only its name.
+          properties:
+            id:
+              type: string
+              example: team_8fK2mQ
+            name:
+              type: string
+              example: Product Design
+        timezone:
+          type: string
+          example: Europe/Belgrade
+          description: Your time zone. You can change it.
+        trackingMode:
+          type: string
+          enum:
+          - automatic
+          - manual
+          - project_based
+          example: automatic
+          description: How your time is tracked. Set by your manager.
+    ProfileUpdate:
+      type: object
+      properties:
+        timezone:
+          type: string
+          example: Europe/Belgrade
+    MyTimeEntry:
+      type: object
+      description: One of your work sessions. Idle time is shown as a total only.
+      properties:
+        id:
+          type: string
+          example: te_4Pz8Lq
+        projectId:
+          type:
+          - string
+          - 'null'
+          example: proj_3Hq9Zt
+        source:
+          type: string
+          enum:
+          - agent
+          - manual
+          example: agent
+        start:
+          type: string
+          format: date-time
+          example: '2026-12-07T08:58:00Z'
+        end:
+          type: string
+          format: date-time
+          example: '2026-12-07T12:31:00Z'
+        durationSeconds:
+          type: integer
+          example: 12780
+        approvalStatus:
+          type: string
+          enum:
+          - approved
+          - pending
+          - rejected
+          example: approved
+          description: Manual entries wait for your manager's approval.
+    MyTimeEntryCreate:
+      type: object
+      required:
+      - start
+      - end
+      - note
+      properties:
+        projectId:
+          type: string
+          example: proj_3Hq9Zt
+        start:
+          type: string
+          format: date-time
+          example: '2026-12-07T14:00:00Z'
+        end:
+          type: string
+          format: date-time
+          example: '2026-12-07T15:30:00Z'
+        note:
+          type: string
+          example: Client workshop, offline.
+    TimeOffRequest:
+      type: object
+      description: A request for vacation, sick leave or other time off.
+      properties:
+        id:
+          type: string
+          example: to_8Hj2Kd
+        type:
+          type: string
+          enum:
+          - vacation
+          - sick
+          - personal
+          example: vacation
+        from:
+          type: string
+          format: date
+          example: '2026-12-28'
+        to:
+          type: string
+          format: date
+          example: '2027-01-02'
+        status:
+          type: string
+          enum:
+          - pending
+          - approved
+          - declined
+          example: pending
+        note:
+          type: string
+          example: Holidays with family.
+    TimeOffCreate:
+      type: object
+      required:
+      - type
+      - from
+      - to
+      properties:
+        type:
+          type: string
+          enum:
+          - vacation
+          - sick
+          - personal
+          example: vacation
+        from:
+          type: string
+          format: date
+          example: '2026-12-28'
+        to:
+          type: string
+          format: date
+          example: '2027-01-02'
+        note:
+          type: string
+          example: Holidays with family.
+    AssignedTask:
+      type: object
+      description: A task assigned to you, with its project.
+      properties:
+        id:
+          type: string
+          example: task_7Yu1Ke
+        name:
+          type: string
+          example: Design checkout flow
+        status:
+          type: string
+          enum:
+          - todo
+          - in_progress
+          - done
+          example: in_progress
+        project:
+          type: object
+          properties:
+            id:
+              type: string
+              example: proj_3Hq9Zt
+            name:
+              type: string
+              example: Website redesign
+        trackedSeconds:
+          type: integer
+          example: 41220
+          description: Your time on this task so far.
+    MyProductivity:
+      type: object
+      description: Your productivity for a period. Unlike the Manager API, there is no per-employee breakdown and no team
+        comparison.
+      properties:
+        from:
+          type: string
+          format: date-time
+          example: '2026-12-07T00:00:00Z'
+        to:
+          type: string
+          format: date-time
+          example: '2026-12-14T00:00:00Z'
+        productiveSeconds:
+          type: integer
+          example: 103320
+        totalSeconds:
+          type: integer
+          example: 129600
+        productivityScore:
+          type: number
+          example: 0.8
+        topApps:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: Figma
+              seconds:
+                type: integer
+                example: 52200

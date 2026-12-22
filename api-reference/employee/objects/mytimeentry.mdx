@@ -1,0 +1,53 @@
+---
+title: "The Time Entry object"
+sidebarTitle: "The Time Entry object"
+description: "Your tracked and manual time entries."
+---
+
+{/* Generated from api-reference/employee/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+One of your work sessions. Idle time is shown as a total only.
+
+Every my time endpoint in the Employee API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="projectId" type="string | null">
+</ResponseField>
+<ResponseField name="source" type="enum">
+  One of `agent`, `manual`.
+</ResponseField>
+<ResponseField name="start" type="string (date-time)">
+</ResponseField>
+<ResponseField name="end" type="string (date-time)">
+</ResponseField>
+<ResponseField name="durationSeconds" type="integer">
+</ResponseField>
+<ResponseField name="approvalStatus" type="enum">
+  Manual entries wait for your manager's approval. One of `approved`, `pending`, `rejected`.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/me/time-entries` | List my time entries |
+| `POST` | `/v1/me/time-entries` | Request manual time |
+
+<ResponseExample>
+
+```json The Time Entry object
+{
+  "id": "te_4Pz8Lq",
+  "projectId": "proj_3Hq9Zt",
+  "source": "agent",
+  "start": "2026-12-07T08:58:00Z",
+  "end": "2026-12-07T12:31:00Z",
+  "durationSeconds": 12780,
+  "approvalStatus": "approved"
+}
+```
+
+</ResponseExample>

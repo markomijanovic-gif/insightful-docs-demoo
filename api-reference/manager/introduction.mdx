@@ -1,0 +1,43 @@
+---
+title: "Manager API"
+description: "Full access to your organization's workforce data, for admins and managers."
+---
+
+The Manager API is organized around REST. It returns every employee, team and project in your organization, with detailed fields such as pay rates, productivity scores, device details and approval status.
+
+<CardGroup cols={2}>
+  <Card title="Base URL" icon="server">`https://api.insightful.io/v1`</Card>
+  <Card title="Who can use it" icon="user-tie">Tokens created by an **admin** or **manager**. Managers see only their own teams.</Card>
+</CardGroup>
+
+## Manager API compared with the Employee API
+
+| | Manager API | Employee API |
+| --- | --- | --- |
+| Data scope | Whole organization, or the manager's teams | Only the token owner |
+| Employee fields | All, including `hourlyRate`, `role`, `computer`, `productivityScore` | Profile only |
+| Extra endpoints | Timelines, attendance, approvals, team settings, screenshots, webhooks | Time-off requests, manual time requests |
+| Base URL | `/v1` | `/v1/me` |
+
+<Tip>Every resource starts with its object page, for example [The Employee object](/api-reference/manager/objects/employee). Click any field in a JSON example to jump to its description.</Tip>
+
+<Panel>
+  <div className="ins-ref-panel">
+    <div className="ins-ref-title">Base URLs</div>
+    <table>
+      <tbody>
+        <tr><td><b>Production</b></td><td><code>https://api.insightful.io</code></td></tr>
+        <tr><td><b>Sandbox</b></td><td><code>https://sandbox.api.insightful.io</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div className="ins-ref-panel">
+    <div className="ins-ref-title">Versions</div>
+    <table>
+      <tbody>
+        <tr><td><code>/v1</code></td><td>Stable. Employees, teams, projects, time, activity and more.</td></tr>
+        <tr><td><code>/v2</code></td><td>Beta. AI insights such as burnout risk.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</Panel>

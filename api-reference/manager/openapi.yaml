@@ -1,0 +1,1675 @@
+openapi: 3.1.0
+info:
+  title: Insightful Manager API
+  version: 1.0.0
+  description: 'For admins and managers. Full access to every employee, team and project in the organization, with detailed
+    fields such as pay rates, productivity scores, device details and approval workflows. Mocked specification for a documentation
+    demo.
+
+
+    The version is part of every path: `/v1/...` for the stable API and `/v2/...` for beta endpoints.'
+  contact:
+    name: Insightful Developer Support
+    url: https://www.insightful.io
+servers:
+- url: https://api.insightful.io
+  description: Production
+- url: https://sandbox.api.insightful.io
+  description: Sandbox
+security:
+- bearerAuth: []
+tags:
+- name: Employees
+  description: People whose work activity is tracked by Insightful.
+  x-object: Employee
+- name: Teams
+  description: Groups of employees that share settings and managers.
+  x-object: Team
+- name: Projects
+  description: Projects and tasks employees log time against.
+  x-object: Project
+- name: Time tracking
+  description: Work sessions and manual time entries.
+  x-object: TimeEntry
+- name: Activity
+  description: App and website usage collected by the Insightful agent.
+  x-object: AppUsage
+- name: Attendance
+  description: Clock-ins, absences and overtime against each employee's schedule.
+  x-object: AttendanceDay
+- name: Productivity
+  description: Aggregated productivity reports.
+  x-object: ProductivitySummary
+- name: Screenshots
+  description: Screenshots captured according to team settings.
+  x-object: Screenshot
+- name: Webhooks
+  description: Real-time notifications about events in your organization.
+  x-object: Webhook
+- name: Insights
+  description: An AI-generated observation about a team. Beta, served under `/v2`.
+  x-object: Insight
+paths:
+  /v1/employees:
+    get:
+      tags:
+      - Employees
+      summary: List employees
+      description: Returns a paginated list of employees in your organization, newest first.
+      operationId: listEmployees
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - name: teamId
+        in: query
+        description: Return only employees that belong to this team.
+        schema:
+          type: string
+          example: team_8fK2mQ
+      - name: status
+        in: query
+        description: Filter by employment status.
+        schema:
+          $ref: '#/components/schemas/EmployeeStatus'
+      responses:
+        '200':
+          description: A page of employees.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Employee'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+    post:
+      tags:
+      - Employees
+      summary: Create an employee
+      description: Invites a new employee. Insightful emails them a link to install the agent.
+      operationId: createEmployee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
+      responses:
+        '201':
+          description: The employee was created and invited.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: An employee with this email already exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                error:
+                  type: conflict
+                  code: employee_exists
+                  message: An employee with this email already exists.
+  /v1/employees/{employeeId}:
+    parameters:
+    - $ref: '#/components/parameters/EmployeeId'
+    get:
+      tags:
+      - Employees
+      summary: Retrieve an employee
+      operationId: getEmployee
+      responses:
+        '200':
+          description: The employee.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+      - Employees
+      summary: Update an employee
+      description: Updates only the fields you send. Omitted fields stay unchanged.
+      operationId: updateEmployee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeUpdate'
+      responses:
+        '200':
+          description: The updated employee.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags:
+      - Employees
+      summary: Deactivate an employee
+      description: Stops tracking and frees the seat. Historical data is kept.
+      operationId: deactivateEmployee
+      responses:
+        '204':
+          description: The employee was deactivated.
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/teams:
+    get:
+      tags:
+      - Teams
+      summary: List teams
+      operationId: listTeams
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of teams.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Team'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags:
+      - Teams
+      summary: Create a team
+      operationId: createTeam
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamCreate'
+      responses:
+        '201':
+          description: The created team.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/teams/{teamId}:
+    parameters:
+    - $ref: '#/components/parameters/TeamId'
+    get:
+      tags:
+      - Teams
+      summary: Retrieve a team
+      operationId: getTeam
+      responses:
+        '200':
+          description: The team.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+      - Teams
+      summary: Update a team
+      description: Changes a team's name, productivity target or tracking settings.
+      operationId: updateTeam
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamUpdate'
+      responses:
+        '200':
+          description: The updated team.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/projects:
+    get:
+      tags:
+      - Projects
+      summary: List projects
+      operationId: listProjects
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - name: archived
+        in: query
+        schema:
+          type: boolean
+          default: false
+        description: Include archived projects.
+      responses:
+        '200':
+          description: A page of projects.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Project'
+    post:
+      tags:
+      - Projects
+      summary: Create a project
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreate'
+      responses:
+        '201':
+          description: The created project.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/projects/{projectId}/tasks:
+    parameters:
+    - name: projectId
+      in: path
+      required: true
+      schema:
+        type: string
+        example: proj_3Hq9Zt
+    get:
+      tags:
+      - Projects
+      summary: List tasks in a project
+      operationId: listTasks
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of tasks.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Task'
+    post:
+      tags:
+      - Projects
+      summary: Create a task
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCreate'
+      responses:
+        '201':
+          description: The created task.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+  /v1/time-entries:
+    get:
+      tags:
+      - Time tracking
+      summary: List time entries
+      description: Returns tracked work sessions in a time range. The range can span at most 31 days.
+      operationId: listTimeEntries
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - name: employeeId
+        in: query
+        schema:
+          type: string
+          example: emp_5tR7wX
+      - name: projectId
+        in: query
+        schema:
+          type: string
+          example: proj_3Hq9Zt
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of time entries.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/TimeEntry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+    post:
+      tags:
+      - Time tracking
+      summary: Create a manual time entry
+      description: Adds offline time, such as a meeting, that the agent could not track.
+      operationId: createTimeEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TimeEntryCreate'
+      responses:
+        '201':
+          description: The created time entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeEntry'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/activity/apps:
+    get:
+      tags:
+      - Activity
+      summary: List app and website usage
+      description: Returns time spent per app or website, with its productivity label.
+      operationId: listAppUsage
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - name: employeeId
+        in: query
+        schema:
+          type: string
+          example: emp_5tR7wX
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum:
+          - app
+          - website
+      responses:
+        '200':
+          description: Usage grouped by app or website.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AppUsage'
+  /v1/productivity/summary:
+    get:
+      tags:
+      - Productivity
+      summary: Get a productivity summary
+      description: Aggregates productive, unproductive, neutral and idle time for a team or employee.
+      operationId: getProductivitySummary
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - name: teamId
+        in: query
+        schema:
+          type: string
+          example: team_8fK2mQ
+      - name: employeeId
+        in: query
+        schema:
+          type: string
+          example: emp_5tR7wX
+      - name: groupBy
+        in: query
+        schema:
+          type: string
+          enum:
+          - day
+          - week
+          - employee
+          - team
+          default: day
+      responses:
+        '200':
+          description: The productivity summary.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductivitySummary'
+  /v1/screenshots:
+    get:
+      tags:
+      - Screenshots
+      summary: List screenshots
+      description: Returns signed URLs to screenshots. URLs expire after 15 minutes.
+      operationId: listScreenshots
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - name: employeeId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: emp_5tR7wX
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of screenshots.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/Screenshot'
+  /v1/webhooks:
+    get:
+      tags:
+      - Webhooks
+      summary: List webhook endpoints
+      operationId: listWebhooks
+      responses:
+        '200':
+          description: Your webhook endpoints.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Webhook'
+    post:
+      tags:
+      - Webhooks
+      summary: Create a webhook endpoint
+      operationId: createWebhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookCreate'
+      responses:
+        '201':
+          description: The created endpoint. The signing secret is shown only once.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Webhook'
+                - type: object
+                  properties:
+                    secret:
+                      type: string
+                      example: whsec_9c2f7a1e4b
+  /v1/webhooks/{webhookId}:
+    parameters:
+    - name: webhookId
+      in: path
+      required: true
+      schema:
+        type: string
+        example: wh_1aB2cD
+    delete:
+      tags:
+      - Webhooks
+      summary: Delete a webhook endpoint
+      operationId: deleteWebhook
+      responses:
+        '204':
+          description: The endpoint was deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/teams/{teamId}/members:
+    parameters:
+    - $ref: '#/components/parameters/TeamId'
+    post:
+      tags:
+      - Teams
+      summary: Add team members
+      description: Moves employees into the team. They pick up its tracking settings immediately.
+      operationId: addTeamMembers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TeamMembers'
+      responses:
+        '200':
+          description: The team with its new employee count.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Team'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/employees/{employeeId}/timeline:
+    parameters:
+    - $ref: '#/components/parameters/EmployeeId'
+    get:
+      tags:
+      - Employees
+      summary: Get an activity timeline
+      description: Returns an employee's day as continuous blocks of productive, unproductive, idle and offline time.
+      operationId: getEmployeeTimeline
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      responses:
+        '200':
+          description: Timeline segments in time order.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TimelineSegment'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/time-entries/{timeEntryId}/approve:
+    parameters:
+    - $ref: '#/components/parameters/TimeEntryId'
+    post:
+      tags:
+      - Time tracking
+      summary: Approve a time entry
+      description: Approves a pending manual time entry so it counts toward payroll.
+      operationId: approveTimeEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+      responses:
+        '200':
+          description: The approved entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeEntry'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/time-entries/{timeEntryId}/reject:
+    parameters:
+    - $ref: '#/components/parameters/TimeEntryId'
+    post:
+      tags:
+      - Time tracking
+      summary: Reject a time entry
+      description: Rejects a pending manual time entry. The employee is notified.
+      operationId: rejectTimeEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Approval'
+      responses:
+        '200':
+          description: The rejected entry.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TimeEntry'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v1/attendance:
+    get:
+      tags:
+      - Attendance
+      summary: List attendance
+      description: Returns daily attendance for each employee, with late arrivals, absences and overtime.
+      operationId: listAttendance
+      parameters:
+      - $ref: '#/components/parameters/From'
+      - $ref: '#/components/parameters/To'
+      - name: teamId
+        in: query
+        schema:
+          type: string
+          example: team_8fK2mQ
+        description: Only employees in this team.
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of attendance days.
+          content:
+            application/json:
+              schema:
+                allOf:
+                - $ref: '#/components/schemas/Page'
+                - type: object
+                  properties:
+                    data:
+                      type: array
+                      items:
+                        $ref: '#/components/schemas/AttendanceDay'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /v1/screenshots/{screenshotId}:
+    parameters:
+    - $ref: '#/components/parameters/ScreenshotId'
+    delete:
+      tags:
+      - Screenshots
+      summary: Delete a screenshot
+      description: Permanently deletes a screenshot, for example at an employee's privacy request.
+      operationId: deleteScreenshot
+      responses:
+        '204':
+          description: The screenshot was deleted.
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /v2/insights:
+    get:
+      tags:
+      - Insights
+      summary: List insights
+      description: Returns AI-generated observations about a team, newest first.
+      operationId: listInsights
+      parameters:
+      - name: teamId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: team_8fK2mQ
+      - name: severity
+        in: query
+        schema:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+      responses:
+        '200':
+          description: A list of insights.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Insight'
+      x-mint:
+        metadata:
+          tag: v2
+  /v2/insights/burnout-risk:
+    get:
+      tags:
+      - Insights
+      summary: Get burnout risk
+      description: Scores each employee's burnout risk from overtime, after-hours work and focus fragmentation over the last
+        30 days.
+      operationId: getBurnoutRisk
+      parameters:
+      - name: teamId
+        in: query
+        required: true
+        schema:
+          type: string
+          example: team_8fK2mQ
+      responses:
+        '200':
+          description: Risk per employee.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        employeeId:
+                          type: string
+                          example: emp_5tR7wX
+                        score:
+                          type: number
+                          example: 0.71
+                        level:
+                          type: string
+                          enum:
+                          - low
+                          - medium
+                          - high
+                          example: high
+                        drivers:
+                          type: array
+                          items:
+                            type: string
+                          example:
+                          - 11.5 h average overtime per week
+                          - Work after 22:00 on 9 of 20 days
+      x-mint:
+        metadata:
+          tag: v2
+  /v2/insights/ask:
+    post:
+      tags:
+      - Insights
+      summary: Ask a question
+      description: Answers a plain-language question about your workforce data.
+      operationId: askInsights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - question
+              properties:
+                question:
+                  type: string
+                  example: Which team had the most focus time last week?
+                teamId:
+                  type: string
+      responses:
+        '200':
+          description: The answer.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                    example: 'Product Design had the most focus time last week: 162 hours, 18% more than the week before.'
+                  sources:
+                    type: array
+                    items:
+                      type: string
+                    example:
+                    - /v1/productivity/summary?teamId=team_8fK2mQ
+      x-mint:
+        metadata:
+          tag: v2
+webhooks:
+  employee.clocked_in:
+    post:
+      tags:
+      - Webhooks
+      summary: Employee clocked in
+      description: Sent when an employee starts a work session.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookEvent'
+      responses:
+        '200':
+          description: Return any 2xx status to acknowledge the event.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: 'Create an API token in **Settings → API**. Send it as `Authorization: Bearer <token>`.'
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      description: Number of items per page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      description: The `nextCursor` value from the previous page.
+      schema:
+        type: string
+    From:
+      name: from
+      in: query
+      required: true
+      description: Start of the range, inclusive (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+        example: '2026-12-01T00:00:00Z'
+    To:
+      name: to
+      in: query
+      required: true
+      description: End of the range, exclusive (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+        example: '2026-12-08T00:00:00Z'
+    EmployeeId:
+      name: employeeId
+      in: path
+      required: true
+      schema:
+        type: string
+        example: emp_5tR7wX
+    TeamId:
+      name: teamId
+      in: path
+      required: true
+      schema:
+        type: string
+        example: team_8fK2mQ
+    TimeEntryId:
+      name: timeEntryId
+      in: path
+      required: true
+      description: The time entry ID.
+      schema:
+        type: string
+        example: te_4Pz8Lq
+    ScreenshotId:
+      name: screenshotId
+      in: path
+      required: true
+      description: The screenshot ID.
+      schema:
+        type: string
+        example: ss_6Wn3Vb
+  responses:
+    BadRequest:
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: invalid_request
+              code: parameter_invalid
+              message: '`to` must be after `from`.'
+              param: to
+    Unauthorized:
+      description: The API token is missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: authentication_error
+              code: token_invalid
+              message: The API token is invalid or revoked.
+    NotFound:
+      description: The resource does not exist.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: not_found
+              code: resource_missing
+              message: No such employee.
+    RateLimited:
+      description: Too many requests. Retry after the number of seconds in `Retry-After`.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+            example: 12
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              type: rate_limit
+              code: too_many_requests
+              message: Rate limit exceeded.
+  schemas:
+    Page:
+      type: object
+      properties:
+        hasMore:
+          type: boolean
+          example: true
+        nextCursor:
+          type:
+          - string
+          - 'null'
+          example: eyJpZCI6ImVtcF81dFI3d1gifQ
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - type
+          - code
+          - message
+          properties:
+            type:
+              type: string
+              example: invalid_request
+            code:
+              type: string
+              example: parameter_invalid
+            message:
+              type: string
+            param:
+              type: string
+    EmployeeStatus:
+      type: string
+      enum:
+      - invited
+      - active
+      - deactivated
+      description: Employment status.
+    Employee:
+      type: object
+      properties:
+        id:
+          type: string
+          example: emp_5tR7wX
+          description: Unique identifier, prefixed `emp_`.
+        name:
+          type: string
+          example: Ana Petrović
+          description: Full name.
+        email:
+          type: string
+          format: email
+          example: ana.petrovic@acme.com
+          description: Work email, unique in the organization.
+        title:
+          type: string
+          example: Senior Product Designer
+          description: Job title.
+        teamId:
+          type: string
+          example: team_8fK2mQ
+          description: The team the employee belongs to.
+        status:
+          $ref: '#/components/schemas/EmployeeStatus'
+        timezone:
+          type: string
+          example: Europe/Belgrade
+          description: IANA time zone.
+        trackingMode:
+          type: string
+          enum:
+          - automatic
+          - manual
+          - project_based
+          example: automatic
+          description: How time is tracked for this employee.
+        createdAt:
+          type: string
+          format: date-time
+          example: '2026-03-14T09:21:00Z'
+          description: When the employee was invited.
+        role:
+          type: string
+          enum:
+          - employee
+          - manager
+          - admin
+          example: employee
+          description: Access level in the Insightful app.
+        managerId:
+          type:
+          - string
+          - 'null'
+          example: emp_2Lm4Np
+          description: The employee's direct manager.
+        hourlyRate:
+          type: object
+          description: Pay rate used for payroll exports and project costs.
+          properties:
+            amount:
+              type: number
+              example: 42.5
+            currency:
+              type: string
+              example: EUR
+        productivityScore:
+          type: number
+          example: 0.86
+          description: Share of productive time over the last 7 days, from 0 to 1.
+        lastActiveAt:
+          type: string
+          format: date-time
+          example: '2026-12-21T14:52:10Z'
+          description: Last time the agent reported activity.
+        computer:
+          type: object
+          description: The device the Insightful agent runs on.
+          properties:
+            hostname:
+              type: string
+              example: ANA-MBP
+            os:
+              type: string
+              example: macOS 15.2
+            agentVersion:
+              type: string
+              example: 8.4.1
+        workSchedule:
+          type: object
+          description: Expected working hours, used for attendance and overtime.
+          properties:
+            days:
+              type: array
+              items:
+                type: string
+              example:
+              - mon
+              - tue
+              - wed
+              - thu
+              - fri
+            start:
+              type: string
+              example: 09:00
+            end:
+              type: string
+              example: '17:00'
+      description: A person whose work is tracked by Insightful. The Manager API returns every field, including pay, device
+        and schedule details.
+    EmployeeCreate:
+      type: object
+      required:
+      - name
+      - email
+      - teamId
+      properties:
+        name:
+          type: string
+          example: Ana Petrović
+        email:
+          type: string
+          format: email
+          example: ana.petrovic@acme.com
+        teamId:
+          type: string
+          example: team_8fK2mQ
+        title:
+          type: string
+          example: Senior Product Designer
+        trackingMode:
+          type: string
+          enum:
+          - automatic
+          - manual
+          - project_based
+          default: automatic
+    EmployeeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        title:
+          type: string
+        teamId:
+          type: string
+        trackingMode:
+          type: string
+          enum:
+          - automatic
+          - manual
+          - project_based
+    Team:
+      type: object
+      properties:
+        id:
+          type: string
+          example: team_8fK2mQ
+        name:
+          type: string
+          example: Product Design
+        managerIds:
+          type: array
+          items:
+            type: string
+          example:
+          - emp_2Lm4Np
+        employeeCount:
+          type: integer
+          example: 14
+        screenshotsPerHour:
+          type: integer
+          example: 3
+        createdAt:
+          type: string
+          format: date-time
+        productivityTarget:
+          type: number
+          example: 0.75
+          description: Target productivity score for the team, from 0 to 1.
+        settings:
+          type: object
+          description: Tracking settings applied to every member.
+          properties:
+            idleThresholdMinutes:
+              type: integer
+              example: 5
+            trackApps:
+              type: boolean
+              example: true
+            trackWebsites:
+              type: boolean
+              example: true
+      description: A group of employees that share tracking settings and managers.
+    TeamCreate:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          example: Product Design
+        managerIds:
+          type: array
+          items:
+            type: string
+        screenshotsPerHour:
+          type: integer
+          minimum: 0
+          maximum: 30
+          default: 0
+    Project:
+      type: object
+      properties:
+        id:
+          type: string
+          example: proj_3Hq9Zt
+        name:
+          type: string
+          example: Website redesign
+        clientName:
+          type: string
+          example: Acme Corp
+        billable:
+          type: boolean
+          example: true
+        archived:
+          type: boolean
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+      description: Work that time can be logged against, optionally billed to a client.
+    ProjectCreate:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          example: Website redesign
+        clientName:
+          type: string
+        billable:
+          type: boolean
+          default: false
+        employeeIds:
+          type: array
+          items:
+            type: string
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          example: task_7Yu1Ke
+        projectId:
+          type: string
+          example: proj_3Hq9Zt
+        name:
+          type: string
+          example: Design checkout flow
+        status:
+          type: string
+          enum:
+          - todo
+          - in_progress
+          - done
+          example: in_progress
+        assigneeIds:
+          type: array
+          items:
+            type: string
+          example:
+          - emp_5tR7wX
+    TaskCreate:
+      type: object
+      required:
+      - name
+      properties:
+        name:
+          type: string
+          example: Design checkout flow
+        assigneeIds:
+          type: array
+          items:
+            type: string
+    TimeEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          example: te_4Pz8Lq
+        employeeId:
+          type: string
+          example: emp_5tR7wX
+        projectId:
+          type:
+          - string
+          - 'null'
+          example: proj_3Hq9Zt
+        taskId:
+          type:
+          - string
+          - 'null'
+          example: task_7Yu1Ke
+        source:
+          type: string
+          enum:
+          - agent
+          - manual
+          example: agent
+        start:
+          type: string
+          format: date-time
+          example: '2026-12-07T08:58:00Z'
+        end:
+          type: string
+          format: date-time
+          example: '2026-12-07T12:31:00Z'
+        durationSeconds:
+          type: integer
+          example: 12780
+        idleSeconds:
+          type: integer
+          example: 640
+        approvalStatus:
+          type: string
+          enum:
+          - approved
+          - pending
+          - rejected
+          example: approved
+          description: Manual entries start as `pending` until a manager approves them.
+        approvedBy:
+          type:
+          - string
+          - 'null'
+          example: emp_2Lm4Np
+          description: The manager who approved or rejected the entry.
+      description: A tracked or manual work session.
+    TimeEntryCreate:
+      type: object
+      required:
+      - employeeId
+      - start
+      - end
+      properties:
+        employeeId:
+          type: string
+          example: emp_5tR7wX
+        projectId:
+          type: string
+        taskId:
+          type: string
+        start:
+          type: string
+          format: date-time
+          example: '2026-12-07T14:00:00Z'
+        end:
+          type: string
+          format: date-time
+          example: '2026-12-07T15:00:00Z'
+        note:
+          type: string
+          example: Client workshop
+    AppUsage:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Figma
+        type:
+          type: string
+          enum:
+          - app
+          - website
+          example: app
+        category:
+          type: string
+          example: Design
+        productivity:
+          type: string
+          enum:
+          - productive
+          - unproductive
+          - neutral
+          example: productive
+        seconds:
+          type: integer
+          example: 52200
+      description: Time spent in one app or website, with its productivity label.
+    ProductivitySummary:
+      type: object
+      properties:
+        from:
+          type: string
+          format: date-time
+        to:
+          type: string
+          format: date-time
+        totals:
+          $ref: '#/components/schemas/ProductivityBucket'
+        breakdown:
+          type: array
+          items:
+            allOf:
+            - type: object
+              properties:
+                key:
+                  type: string
+                  example: '2026-12-07'
+            - $ref: '#/components/schemas/ProductivityBucket'
+      description: Productive, unproductive, neutral and idle time for a period, with a breakdown.
+    ProductivityBucket:
+      type: object
+      properties:
+        productiveSeconds:
+          type: integer
+          example: 24120
+        unproductiveSeconds:
+          type: integer
+          example: 1980
+        neutralSeconds:
+          type: integer
+          example: 3240
+        idleSeconds:
+          type: integer
+          example: 1310
+        productivityScore:
+          type: number
+          format: float
+          example: 0.82
+          description: Productive time divided by active time.
+    Screenshot:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ss_6Wn3Vb
+        employeeId:
+          type: string
+          example: emp_5tR7wX
+        takenAt:
+          type: string
+          format: date-time
+          example: '2026-12-07T10:14:33Z'
+        app:
+          type: string
+          example: Figma
+        url:
+          type: string
+          format: uri
+          example: https://cdn.insightful.io/s/ss_6Wn3Vb.webp?sig=…
+        blurred:
+          type: boolean
+          example: false
+      description: An image captured during a work session, according to team settings.
+    Webhook:
+      type: object
+      properties:
+        id:
+          type: string
+          example: wh_1aB2cD
+        url:
+          type: string
+          format: uri
+          example: https://example.com/insightful/webhooks
+        events:
+          type: array
+          items:
+            type: string
+          example:
+          - employee.clocked_in
+          - employee.clocked_out
+        active:
+          type: boolean
+          example: true
+      description: An endpoint that receives real-time events.
+    WebhookCreate:
+      type: object
+      required:
+      - url
+      - events
+      properties:
+        url:
+          type: string
+          format: uri
+          example: https://example.com/insightful/webhooks
+        events:
+          type: array
+          items:
+            type: string
+            enum:
+            - employee.clocked_in
+            - employee.clocked_out
+            - employee.created
+            - time_entry.created
+            - productivity.daily_report
+    WebhookEvent:
+      type: object
+      properties:
+        id:
+          type: string
+          example: evt_0Qa9Rk
+        type:
+          type: string
+          example: employee.clocked_in
+        createdAt:
+          type: string
+          format: date-time
+        data:
+          type: object
+          properties:
+            employeeId:
+              type: string
+              example: emp_5tR7wX
+            timestamp:
+              type: string
+              format: date-time
+    TeamUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        productivityTarget:
+          type: number
+          example: 0.8
+        settings:
+          type: object
+          properties:
+            idleThresholdMinutes:
+              type: integer
+              example: 10
+            trackWebsites:
+              type: boolean
+    TeamMembers:
+      type: object
+      required:
+      - employeeIds
+      properties:
+        employeeIds:
+          type: array
+          items:
+            type: string
+          example:
+          - emp_5tR7wX
+          - emp_9Qd2Rs
+    TimelineSegment:
+      type: object
+      description: One continuous block of activity in an employee's day.
+      properties:
+        start:
+          type: string
+          format: date-time
+          example: '2026-12-07T09:02:00Z'
+        end:
+          type: string
+          format: date-time
+          example: '2026-12-07T10:41:00Z'
+        state:
+          type: string
+          enum:
+          - productive
+          - unproductive
+          - neutral
+          - idle
+          - offline
+          example: productive
+        app:
+          type: string
+          example: Figma
+        projectId:
+          type:
+          - string
+          - 'null'
+          example: proj_3Hq9Zt
+    AttendanceDay:
+      type: object
+      description: One employee's attendance for one day, compared with their work schedule.
+      properties:
+        employeeId:
+          type: string
+          example: emp_5tR7wX
+        date:
+          type: string
+          format: date
+          example: '2026-12-07'
+        clockIn:
+          type: string
+          format: date-time
+          example: '2026-12-07T08:58:00Z'
+        clockOut:
+          type: string
+          format: date-time
+          example: '2026-12-07T17:21:00Z'
+        workedSeconds:
+          type: integer
+          example: 28860
+        status:
+          type: string
+          enum:
+          - on_time
+          - late
+          - absent
+          - time_off
+          example: on_time
+        overtimeSeconds:
+          type: integer
+          example: 1380
+    Approval:
+      type: object
+      properties:
+        note:
+          type: string
+          example: Client workshop, confirmed.
+    Insight:
+      type: object
+      properties:
+        id:
+          type: string
+          example: ins_9Dk2Lp
+        severity:
+          type: string
+          enum:
+          - info
+          - warning
+          - critical
+          example: warning
+        title:
+          type: string
+          example: Meeting load up 34% this week
+        detail:
+          type: string
+          example: Engineering spent 14.2 h per person in meetings, up from 10.6 h.
+        createdAt:
+          type: string
+          format: date-time

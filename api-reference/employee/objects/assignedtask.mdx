@@ -1,0 +1,55 @@
+---
+title: "The Task object"
+sidebarTitle: "The Task object"
+description: "Projects and tasks assigned to you."
+---
+
+{/* Generated from api-reference/employee/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+A task assigned to you, with its project.
+
+Every my work endpoint in the Employee API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="name" type="string">
+</ResponseField>
+<ResponseField name="status" type="enum">
+  One of `todo`, `in_progress`, `done`.
+</ResponseField>
+<ResponseField name="project" type="object">
+  <Expandable title="child attributes">
+    <ResponseField name="id" type="string">
+    </ResponseField>
+    <ResponseField name="name" type="string">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="trackedSeconds" type="integer">
+  Your time on this task so far.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/me/tasks` | List my tasks |
+
+<ResponseExample>
+
+```json The Task object
+{
+  "id": "task_7Yu1Ke",
+  "name": "Design checkout flow",
+  "status": "in_progress",
+  "project": {
+    "id": "proj_3Hq9Zt",
+    "name": "Website redesign"
+  },
+  "trackedSeconds": 41220
+}
+```
+
+</ResponseExample>

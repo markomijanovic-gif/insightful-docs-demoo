@@ -1,0 +1,73 @@
+---
+title: "The Team object"
+sidebarTitle: "The Team object"
+description: "Groups of employees that share settings and managers."
+---
+
+{/* Generated from api-reference/manager/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+A group of employees that share tracking settings and managers.
+
+Every teams endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="name" type="string">
+</ResponseField>
+<ResponseField name="managerIds" type="array of strings">
+</ResponseField>
+<ResponseField name="employeeCount" type="integer">
+</ResponseField>
+<ResponseField name="screenshotsPerHour" type="integer">
+</ResponseField>
+<ResponseField name="createdAt" type="string (date-time)">
+</ResponseField>
+<ResponseField name="productivityTarget" type="number">
+  Target productivity score for the team, from 0 to 1.
+</ResponseField>
+<ResponseField name="settings" type="object">
+  Tracking settings applied to every member.
+  <Expandable title="child attributes">
+    <ResponseField name="idleThresholdMinutes" type="integer">
+    </ResponseField>
+    <ResponseField name="trackApps" type="boolean">
+    </ResponseField>
+    <ResponseField name="trackWebsites" type="boolean">
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/teams` | List teams |
+| `POST` | `/v1/teams` | Create a team |
+| `GET` | `/v1/teams/{teamId}` | Retrieve a team |
+| `PATCH` | `/v1/teams/{teamId}` | Update a team |
+| `POST` | `/v1/teams/{teamId}/members` | Add team members |
+
+<ResponseExample>
+
+```json The Team object
+{
+  "id": "team_8fK2mQ",
+  "name": "Product Design",
+  "managerIds": [
+    "emp_2Lm4Np"
+  ],
+  "employeeCount": 14,
+  "screenshotsPerHour": 3,
+  "createdAt": "2026-12-07T09:00:00Z",
+  "productivityTarget": 0.75,
+  "settings": {
+    "idleThresholdMinutes": 5,
+    "trackApps": true,
+    "trackWebsites": true
+  }
+}
+```
+
+</ResponseExample>

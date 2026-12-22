@@ -1,0 +1,68 @@
+---
+title: "The Time Entry object"
+sidebarTitle: "The Time Entry object"
+description: "Work sessions and manual time entries."
+---
+
+{/* Generated from api-reference/manager/openapi.yaml by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+A tracked or manual work session.
+
+Every time tracking endpoint in the Manager API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string">
+</ResponseField>
+<ResponseField name="employeeId" type="string">
+</ResponseField>
+<ResponseField name="projectId" type="string | null">
+</ResponseField>
+<ResponseField name="taskId" type="string | null">
+</ResponseField>
+<ResponseField name="source" type="enum">
+  One of `agent`, `manual`.
+</ResponseField>
+<ResponseField name="start" type="string (date-time)">
+</ResponseField>
+<ResponseField name="end" type="string (date-time)">
+</ResponseField>
+<ResponseField name="durationSeconds" type="integer">
+</ResponseField>
+<ResponseField name="idleSeconds" type="integer">
+</ResponseField>
+<ResponseField name="approvalStatus" type="enum">
+  Manual entries start as `pending` until a manager approves them. One of `approved`, `pending`, `rejected`.
+</ResponseField>
+<ResponseField name="approvedBy" type="string | null">
+  The manager who approved or rejected the entry.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/v1/time-entries` | List time entries |
+| `POST` | `/v1/time-entries` | Create a manual time entry |
+| `POST` | `/v1/time-entries/{timeEntryId}/approve` | Approve a time entry |
+| `POST` | `/v1/time-entries/{timeEntryId}/reject` | Reject a time entry |
+
+<ResponseExample>
+
+```json The Time Entry object
+{
+  "id": "te_4Pz8Lq",
+  "employeeId": "emp_5tR7wX",
+  "projectId": "proj_3Hq9Zt",
+  "taskId": "task_7Yu1Ke",
+  "source": "agent",
+  "start": "2026-12-07T08:58:00Z",
+  "end": "2026-12-07T12:31:00Z",
+  "durationSeconds": 12780,
+  "idleSeconds": 640,
+  "approvalStatus": "approved",
+  "approvedBy": "emp_2Lm4Np"
+}
+```
+
+</ResponseExample>

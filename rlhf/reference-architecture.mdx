@@ -24,9 +24,9 @@ flowchart TB
 | Flow | Trigger | Insightful API |
 | --- | --- | --- |
 | Start labeling session | Annotator clocks in | Webhook `employee.clocked_in` |
-| Attribute time to batch | Batch assigned | `POST /projects/{projectId}/tasks` |
-| Nightly export | Scheduler | `GET /time-entries`, `GET /productivity/summary` |
-| Integrity check | Batch submitted | `GET /activity/apps`, `GET /screenshots` |
-| Invoice | Month end | `GET /time-entries` per billable project |
+| Attribute time to batch | Batch assigned | `POST /v1/projects/{projectId}/tasks` |
+| Nightly export | Scheduler | `GET /v1/time-entries`, `GET /v1/productivity/summary` |
+| Integrity check | Batch submitted | `GET /v1/activity/apps`, `GET /v1/screenshots` |
+| Invoice | Month end | `GET /v1/time-entries` per billable project |
 
 <Info>Use a sandbox token (`ins_test_`) to build the whole pipeline against generated data before you connect production.</Info>
