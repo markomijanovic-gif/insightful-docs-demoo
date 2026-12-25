@@ -27,7 +27,7 @@
     "default": "light"
   },
   "banner": {
-    "content": "**New:** API v2 (beta) adds AI-powered Insights endpoints. [See what's new →](/changelog)",
+    "content": "**New:** API v2 (beta) adds AI-powered Insights endpoints. [See what's new \u2192](/changelog)",
     "dismissible": true
   },
   "navbar": {
@@ -80,6 +80,39 @@
                   "guides/productivity-report",
                   "guides/webhooks",
                   "guides/ai-agents"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Generated API",
+            "icon": "file-code",
+            "openapi": "api-reference/generated/openapi.json",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "api-reference/generated/index"
+                ]
+              },
+              {
+                "group": "Device",
+                "pages": [
+                  "GET /api/v1/device",
+                  "GET /api/v1/device/{id}",
+                  "GET /api/v1/device/usage"
+                ]
+              },
+              {
+                "group": "Special cases",
+                "pages": [
+                  "POST /api/v1/special-cases",
+                  "DELETE /api/v1/special-cases/{id}",
+                  "PUT /api/v1/special-cases/{id}",
+                  "GET /api/v1/special-cases/{id}/report",
+                  "GET /api/v1/special-cases/count",
+                  "GET /api/v1/special-cases/export",
+                  "GET /api/v1/special-cases/paginate"
                 ]
               }
             ]
@@ -194,7 +227,7 @@
                 ]
               },
               {
-                "group": "Porudžbine",
+                "group": "Porud\u017ebine",
                 "pages": [
                   "POST /orders",
                   "GET /orders/{orderId}"

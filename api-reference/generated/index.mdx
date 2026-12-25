@@ -1,0 +1,24 @@
+---
+title: "Generated API"
+description: "OpenAPI produced by openapi:scan from the endpoint-contract example on feat/endpoint-contracts-marko."
+---
+
+This tab is not a mock. It is the `openapi.external.json` emitted by the backend scanner from Pavle's device example, after `responseByRole` × `responseByParam` (groupBy) landed on the branch.
+
+## What to look at
+
+Open **List device usage** in the Device group.
+
+One endpoint, four response shapes. Omit `groupBy` for a row per interval, or pass `employee`, `team`, or `day`. Mintlify renders that as `oneOf` tabs on the 200 body. Employee tokens drop `cost` on the default shape only; the aggregations stay the same for every role.
+
+The other Device and Special cases routes are the original example endpoints, now going through the same generator.
+
+## How the contract is declared
+
+1. **`*.endpoint.model.ts`** — fields and JSDoc once. Roles reuse the same shape with `Pick`. `groupBy` variants compose a shared fragment (`DeviceUsageMetrics`) instead of one mega-interface.
+2. **`*.endpoint.service.ts`** — chooses the schema. Variant D nests `responseByParam('groupBy', …)` inside `responseByRole`.
+3. **`*.route.ts`** — `@description` + `@external` opts the route into this document.
+
+Runtime still projects fields. Unknown `groupBy` is `422`, not a silent fallback to default.
+
+<Note>Source: `packages/services/tools/openapi/example` on `feat/endpoint-contracts-marko`. Re-scan with `pnpm --filter @insightfulio/services run openapi:scan`.</Note>
