@@ -1,0 +1,53 @@
+---
+title: "The Task object"
+sidebarTitle: "The Task object"
+description: "Tasks in the organization."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every task endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the task.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the task.
+</ResponseField>
+<ResponseField name="projectId" type="string" required>
+  The project this task belongs to.
+</ResponseField>
+<ResponseField name="assigneeId" type="string">
+  The employee assigned to the task.
+</ResponseField>
+<ResponseField name="status" type="enum" required>
+  Whether the task is open or done. One of `open`, `done`.
+</ResponseField>
+<ResponseField name="estimateMinutes" type="number">
+  Estimated work, in minutes. Hidden from employees.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/task` | List tasks |
+| `GET` | `/api/v1/task/{id}` | Get a task |
+| `PATCH` | `/api/v1/task/{id}` | Update a task |
+
+<ResponseExample>
+
+```json The Task object
+{
+  "id": "tsk_01HZX9K2MQ",
+  "name": "Design onboarding",
+  "projectId": "prj_4nM2kL",
+  "assigneeId": "emp_5tR7wXaaaaa",
+  "status": "open",
+  "estimateMinutes": 120
+}
+```
+
+</ResponseExample>

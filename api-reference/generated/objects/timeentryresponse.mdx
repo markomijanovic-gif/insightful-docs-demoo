@@ -1,0 +1,64 @@
+---
+title: "The Time entry object"
+sidebarTitle: "The Time entry object"
+description: "Work sessions and manual time entries."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every time entry endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the time entry.
+</ResponseField>
+<ResponseField name="employeeId" type="string" required>
+  The employee who tracked the time.
+</ResponseField>
+<ResponseField name="teamId" type="string" required>
+  The team of the employee.
+</ResponseField>
+<ResponseField name="projectId" type="string">
+  The project the time was logged against, if any.
+</ResponseField>
+<ResponseField name="start" type="number" required>
+  When the entry started, in milliseconds.
+</ResponseField>
+<ResponseField name="end" type="number" required>
+  When the entry ended, in milliseconds.
+</ResponseField>
+<ResponseField name="duration" type="number" required>
+  Tracked duration, in milliseconds.
+</ResponseField>
+<ResponseField name="billable" type="boolean" required>
+  Whether the entry is billable.
+</ResponseField>
+<ResponseField name="cost" type="number">
+  Billable cost in US dollars.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/time-entry` | List time entries |
+| `POST` | `/api/v1/time-entry` | Create a time entry |
+
+<ResponseExample>
+
+```json The Time entry object
+{
+  "id": "ten_01HZX9K2MQ",
+  "employeeId": "emp_5tR7wXaaaaa",
+  "teamId": "team_8fK2mQ7nP3x",
+  "projectId": "prj_4nM2kL",
+  "start": 1735689600000,
+  "end": 1735718400000,
+  "duration": 28800000,
+  "billable": true,
+  "cost": 36
+}
+```
+
+</ResponseExample>

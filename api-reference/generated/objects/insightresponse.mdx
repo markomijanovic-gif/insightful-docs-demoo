@@ -1,0 +1,53 @@
+---
+title: "The Insight object"
+sidebarTitle: "The Insight object"
+description: "AI observations about teams. Beta, under /api/v2."
+tag: "v2"
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every insights v2 endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the insight.
+</ResponseField>
+<ResponseField name="teamId" type="string" required>
+  The team the insight is about.
+</ResponseField>
+<ResponseField name="kind" type="enum" required>
+  Kind of observation. One of `workload`, `burnout`.
+</ResponseField>
+<ResponseField name="summary" type="string" required>
+  One-sentence observation.
+</ResponseField>
+<ResponseField name="score" type="number" required>
+  Confidence from 0 to 1.
+</ResponseField>
+<ResponseField name="createdAt" type="string" required>
+  When the insight was produced, as an ISO 8601 timestamp.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v2/insights` | List insights |
+| `POST` | `/api/v2/insights/ask` | Ask an insight |
+
+<ResponseExample>
+
+```json The Insight object
+{
+  "id": "ins_01HZX9K2MQ",
+  "teamId": "team_8fK2mQ7nP3x",
+  "kind": "burnout",
+  "summary": "Overtime on Belgrade design has stayed above 20% for three weeks.",
+  "score": 0.74,
+  "createdAt": "2026-12-25T12:00:00Z"
+}
+```
+
+</ResponseExample>

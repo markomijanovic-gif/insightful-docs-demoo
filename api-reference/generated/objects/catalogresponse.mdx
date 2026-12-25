@@ -1,0 +1,39 @@
+---
+title: "The Catalog object"
+sidebarTitle: "The Catalog object"
+description: "Reachability of the API. No token."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every catalog endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="status" type="enum" required>
+  Whether the API is accepting traffic. One of `ok`, `degraded`.
+</ResponseField>
+<ResponseField name="version" type="string" required>
+  Release version of the API.
+</ResponseField>
+<ResponseField name="region" type="string" required>
+  Region that answered the request.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/catalog` | Get API status |
+
+<ResponseExample>
+
+```json The Catalog object
+{
+  "status": "ok",
+  "version": "1.6.198",
+  "region": "eu-central-1"
+}
+```
+
+</ResponseExample>

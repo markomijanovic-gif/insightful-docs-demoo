@@ -1,17 +1,20 @@
 ---
 title: "Generated API"
-description: "OpenAPI from openapi:scan on the endpoint-contract example. Same page layout as the Manager API reference."
+description: "Catalog of every response shape openapi:scan can emit, from the endpoint-contract example."
 ---
 
-This is not a mock. The spec is `openapi.external.json` from `pnpm --filter @insightfulio/services run openapi:scan` on `feat/endpoint-contracts-marko`.
+This is the `openapi.external.json` from `openapi:scan` on `feat/endpoint-contracts-marko`. Each resource is a mocked example, not production. The sidebar is the same generator as the Manager API: object page, then endpoints.
 
-The sidebar is built the same way as the Manager API: one group per OpenAPI tag, an object page from `x-object`, then the endpoints.
+| Resource | What it exercises |
+| --- | --- |
+| Catalog | Unauthenticated GET, one schema for everyone |
+| Device | `responseByRole`, nested `groupBy`, `@deprecated`, `@internal` write-off |
+| Team | Pagination, POST 201, PATCH, DELETE, nested create body, role Picks |
+| Time entry | Standalone `responseByParam('groupBy')` (no roles), POST 201 |
+| Task | `responseByRole` × `view=summary`, employee drops `estimateMinutes` |
+| Screenshot | Feature permission, nullable GET, deprecated DELETE |
+| Webhook | Same fields for every role, POST body, secret never sent |
+| Insights | v2 badge, POST body question |
+| Special cases | Pagination, CSV, 207, count, PUT, recursive, `any` allowances |
 
-<CardGroup cols={2}>
-  <Card title="Base URL" icon="server">`https://app.insightful.io`</Card>
-  <Card title="Who can use it" icon="key">API tokens. The public document shows the `api` view of `responseByRole`.</Card>
-</CardGroup>
-
-<Tip>Start at [The Device object](/api-reference/generated/objects/deviceresponse). `GET /api/v1/device/usage` is the groupBy example: the 200 body is a `oneOf` of Default, employee, team and day.</Tip>
-
-<Note>`Special cases` is the generator's catalogue (pagination, CSV, 207, PUT, DELETE). It is not a product API.</Note>
+<Tip>Compare a generated object page with [The Employee object](/api-reference/manager/objects/employee). Then open List device usage and List time entries for `oneOf` tabs, and List tasks for `view=summary`.</Tip>

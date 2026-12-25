@@ -67,12 +67,28 @@
                 "group": "Core resources",
                 "pages": [
                   {
+                    "group": "Catalog",
+                    "pages": [
+                      "api-reference/generated/objects/catalogresponse",
+                      "GET /api/v1/catalog"
+                    ]
+                  },
+                  {
                     "group": "Device",
                     "pages": [
                       "api-reference/generated/objects/deviceresponse",
                       "GET /api/v1/device",
                       "GET /api/v1/device/{id}",
                       "GET /api/v1/device/usage"
+                    ]
+                  },
+                  {
+                    "group": "Screenshot",
+                    "pages": [
+                      "api-reference/generated/objects/screenshotresponse",
+                      "GET /api/v1/screenshot",
+                      "GET /api/v1/screenshot/{id}",
+                      "DELETE /api/v1/screenshot/{id}"
                     ]
                   },
                   {
@@ -85,6 +101,52 @@
                       "GET /api/v1/special-cases/count",
                       "GET /api/v1/special-cases/export",
                       "GET /api/v1/special-cases/paginate"
+                    ]
+                  },
+                  {
+                    "group": "Task",
+                    "pages": [
+                      "api-reference/generated/objects/taskresponse",
+                      "GET /api/v1/task",
+                      "GET /api/v1/task/{id}",
+                      "PATCH /api/v1/task/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Team",
+                    "pages": [
+                      "api-reference/generated/objects/teamresponse",
+                      "GET /api/v1/team",
+                      "POST /api/v1/team",
+                      "GET /api/v1/team/{id}",
+                      "PATCH /api/v1/team/{id}",
+                      "DELETE /api/v1/team/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Time entry",
+                    "pages": [
+                      "api-reference/generated/objects/timeentryresponse",
+                      "GET /api/v1/time-entry",
+                      "POST /api/v1/time-entry"
+                    ]
+                  },
+                  {
+                    "group": "Webhook",
+                    "pages": [
+                      "api-reference/generated/objects/webhookresponse",
+                      "GET /api/v1/webhook",
+                      "POST /api/v1/webhook",
+                      "DELETE /api/v1/webhook/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Insights v2",
+                    "tag": "v2",
+                    "pages": [
+                      "api-reference/generated/objects/insightresponse",
+                      "GET /api/v2/insights",
+                      "POST /api/v2/insights/ask"
                     ]
                   }
                 ]

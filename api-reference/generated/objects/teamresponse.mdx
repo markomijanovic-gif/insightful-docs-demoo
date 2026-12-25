@@ -1,0 +1,55 @@
+---
+title: "The Team object"
+sidebarTitle: "The Team object"
+description: "Teams in the organization."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every team endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the team.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the team.
+</ResponseField>
+<ResponseField name="status" type="enum" required>
+  Whether the team is active or archived. One of `active`, `archived`.
+</ResponseField>
+<ResponseField name="timezone" type="string" required>
+  IANA time zone of the team.
+</ResponseField>
+<ResponseField name="memberCount" type="number" required>
+  How many employees belong to the team.
+</ResponseField>
+<ResponseField name="hourlyCost" type="number">
+  Blended hourly cost of the team, in US dollars. API and admin only.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/team` | List teams |
+| `POST` | `/api/v1/team` | Create a team |
+| `GET` | `/api/v1/team/{id}` | Get a team |
+| `PATCH` | `/api/v1/team/{id}` | Update a team |
+| `DELETE` | `/api/v1/team/{id}` | Delete a team |
+
+<ResponseExample>
+
+```json The Team object
+{
+  "id": "team_8fK2mQ7nP3x",
+  "name": "Belgrade design",
+  "status": "active",
+  "timezone": "Europe/Belgrade",
+  "memberCount": 12,
+  "hourlyCost": 42.5
+}
+```
+
+</ResponseExample>

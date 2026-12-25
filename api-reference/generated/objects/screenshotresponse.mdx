@@ -1,0 +1,53 @@
+---
+title: "The Screenshot object"
+sidebarTitle: "The Screenshot object"
+description: "Screenshots in the organization."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every screenshot endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the screenshot.
+</ResponseField>
+<ResponseField name="employeeId" type="string" required>
+  The employee the screenshot belongs to.
+</ResponseField>
+<ResponseField name="takenAt" type="number" required>
+  When the screenshot was taken, in milliseconds.
+</ResponseField>
+<ResponseField name="url" type="string" required>
+  URL of the image.
+</ResponseField>
+<ResponseField name="blurred" type="boolean" required>
+  Whether the image is blurred.
+</ResponseField>
+<ResponseField name="activityScore" type="number">
+  Activity score from 0 to 1. Employees do not receive it.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/screenshot` | List screenshots |
+| `GET` | `/api/v1/screenshot/{id}` | Get a screenshot |
+| `DELETE` | `/api/v1/screenshot/{id}` | Delete a screenshot |
+
+<ResponseExample>
+
+```json The Screenshot object
+{
+  "id": "scr_01HZX9K2MQ",
+  "employeeId": "emp_5tR7wXaaaaa",
+  "takenAt": 1735689600000,
+  "url": "https://cdn.insightful.io/scr/01HZX9K2MQ.png",
+  "blurred": false,
+  "activityScore": 0.82
+}
+```
+
+</ResponseExample>

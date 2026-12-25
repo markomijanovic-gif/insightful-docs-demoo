@@ -1,0 +1,48 @@
+---
+title: "The Webhook object"
+sidebarTitle: "The Webhook object"
+description: "Webhooks in the organization."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every webhook endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the webhook.
+</ResponseField>
+<ResponseField name="url" type="string" required>
+  The URL Insightful POSTs events to.
+</ResponseField>
+<ResponseField name="events" type="array of strings" required>
+  Event names this webhook subscribes to.
+</ResponseField>
+<ResponseField name="active" type="boolean" required>
+  Whether the webhook is enabled.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/webhook` | List webhooks |
+| `POST` | `/api/v1/webhook` | Create a webhook |
+| `DELETE` | `/api/v1/webhook/{id}` | Delete a webhook |
+
+<ResponseExample>
+
+```json The Webhook object
+{
+  "id": "wh_01HZX9K2MQ11",
+  "url": "https://example.com/hooks/insightful",
+  "events": [
+    "employee.clocked_in",
+    "time_entry.created"
+  ],
+  "active": true
+}
+```
+
+</ResponseExample>
