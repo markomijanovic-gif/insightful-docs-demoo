@@ -1,0 +1,3044 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Insightful API",
+    "version": "1.6.198"
+  },
+  "servers": [
+    {
+      "url": "https://app.insightful.io"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Device",
+      "x-object": {
+        "schema": "DeviceResponse",
+        "title": "Device"
+      },
+      "description": "Devices in the organization."
+    },
+    {
+      "name": "Special cases"
+    }
+  ],
+  "paths": {
+    "/api/v1/device": {
+      "get": {
+        "operationId": "getApiV1Device",
+        "summary": "List devices",
+        "description": "Retrieves the devices of your organization, sorted by name. The first sentence is the title of the page, the rest is its text.\n\nAccess: employee, admin, manager, client, api. Feature permissions: Productivity. The subscription of the organization must be active.",
+        "deprecated": true,
+        "tags": [
+          "Device"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only devices with this status.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "lost"
+              ],
+              "example": "active",
+              "examples": [
+                "active"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most devices to return.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "sortOrder",
+            "in": "query",
+            "required": false,
+            "description": "The order of the devices by name.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "example": "asc",
+              "examples": [
+                "asc"
+              ]
+            }
+          },
+          {
+            "name": "select",
+            "in": "query",
+            "required": false,
+            "description": "Comma-separated fields to return. Only the selected fields are returned, even if others are marked as required.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "id,name"
+              ],
+              "example": "id,name"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "description": "Only devices whose name has this text.",
+            "schema": {
+              "type": "string",
+              "deprecated": true,
+              "minLength": 2
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceResponseForApi"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing identity!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing identity!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing token!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing token!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required: the subscription of the organization has expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "Account expired. Identity: {identityId}. Organization: {organizationId}",
+                    "value": {
+                      "type": "<set at run time>",
+                      "message": "Account expired. Identity: {identityId}. Organization: {organizationId}"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AccessError": {
+                    "summary": "Missing feature permission",
+                    "value": {
+                      "type": "AccessError",
+                      "message": "Missing feature permission"
+                    }
+                  },
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "IdentityTypeError": {
+                    "summary": "Invalid identity type",
+                    "value": {
+                      "type": "IdentityTypeError",
+                      "message": "Invalid identity type"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing permissions!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing permissions!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing status!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing status!"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api"
+          ],
+          "featurePermissions": [
+            "Productivity"
+          ],
+          "activeSubscription": true
+        }
+      }
+    },
+    "/api/v1/device/{id}": {
+      "get": {
+        "operationId": "getApiV1DeviceById",
+        "summary": "Get a device",
+        "description": "Access: employee, admin, manager, client, api.",
+        "tags": [
+          "Device"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the device.",
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "Device not found",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Device not found"
+                    }
+                  },
+                  "EntityNotFound #3": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a path parameter that is not valid percent-encoding (UNABLE_DECODE_PARAM); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api"
+          ]
+        }
+      }
+    },
+    "/api/v1/device/usage": {
+      "get": {
+        "operationId": "getApiV1DeviceUsage",
+        "summary": "List device usage",
+        "description": "Retrieves usage of the devices of your organization. The shape of each row depends on groupBy: omit it for one row per interval, or pass employee, team or day.\n\nAccess: employee, admin, manager, client, api. Feature permissions: Productivity. The subscription of the organization must be active.",
+        "tags": [
+          "Device"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "description": "Group the usage by this dimension. Omit to list individual usage rows. Only the matching response shape is returned.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "employee",
+                "team",
+                "day"
+              ],
+              "example": "employee",
+              "examples": [
+                "employee"
+              ]
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "description": "The start of the window, as an ISO 8601 date.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2026-01-01"
+              ],
+              "example": "2026-01-01"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "description": "The end of the window, as an ISO 8601 date.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2026-01-31"
+              ],
+              "example": "2026-01-31"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "title": "Default",
+                      "description": "Returned when groupBy is omitted.",
+                      "allOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DeviceUsageResponse"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "title": "groupBy=day",
+                      "description": "Returned when groupBy is day.",
+                      "allOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DeviceUsageByDayResponse"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "title": "groupBy=employee",
+                      "description": "Returned when groupBy is employee.",
+                      "allOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DeviceUsageByEmployeeResponse"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "title": "groupBy=team",
+                      "description": "Returned when groupBy is team.",
+                      "allOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/DeviceUsageByTeamResponse"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing identity!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing identity!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing token!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing token!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required: the subscription of the organization has expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "Account expired. Identity: {identityId}. Organization: {organizationId}",
+                    "value": {
+                      "type": "<set at run time>",
+                      "message": "Account expired. Identity: {identityId}. Organization: {organizationId}"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AccessError": {
+                    "summary": "Missing feature permission",
+                    "value": {
+                      "type": "AccessError",
+                      "message": "Missing feature permission"
+                    }
+                  },
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "IdentityTypeError": {
+                    "summary": "Invalid identity type",
+                    "value": {
+                      "type": "IdentityTypeError",
+                      "message": "Invalid identity type"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing permissions!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing permissions!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing status!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing status!"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api"
+          ],
+          "featurePermissions": [
+            "Productivity"
+          ],
+          "activeSubscription": true
+        }
+      }
+    },
+    "/api/v1/special-cases": {
+      "post": {
+        "operationId": "postApiV1SpecialCases",
+        "summary": "Add a device",
+        "description": "When an accessory cannot be added, the device still is, and the status is 207.\n\nAccess: admin, api. Privileges: write on employee.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceCreateParams"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceResponse"
+                }
+              }
+            }
+          },
+          "207": {
+            "description": "The body is DeviceCreatePartialResponse.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceCreatePartialResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing identity!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing identity!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing token!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing token!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "PrivilegeError": {
+                    "summary": "{startCase} {privilege} permission required",
+                    "value": {
+                      "type": "PrivilegeError",
+                      "message": "{startCase} {privilege} permission required"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing permissions!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing permissions!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing status!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing status!"
+                    }
+                  },
+                  "UserTypeError": {
+                    "summary": "Invalid user type",
+                    "value": {
+                      "type": "UserTypeError",
+                      "message": "Invalid user type"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "admin",
+            "api"
+          ],
+          "privileges": [
+            {
+              "privilege": "write",
+              "scope": "employee"
+            }
+          ]
+        }
+      }
+    },
+    "/api/v1/special-cases/{id}": {
+      "delete": {
+        "operationId": "deleteApiV1SpecialCasesById",
+        "summary": "Delete a device",
+        "description": "Access: admin, api.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the device.",
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with an empty body."
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing identity!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing identity!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing token!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing token!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing permissions!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing permissions!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing status!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing status!"
+                    }
+                  },
+                  "UserTypeError": {
+                    "summary": "Invalid user type",
+                    "value": {
+                      "type": "UserTypeError",
+                      "message": "Invalid user type"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a path parameter that is not valid percent-encoding (UNABLE_DECODE_PARAM); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "admin",
+            "api"
+          ]
+        }
+      },
+      "put": {
+        "operationId": "putApiV1SpecialCasesById",
+        "summary": "Update a device",
+        "description": "Changes only the fields the request sends.\n\nAccess: admin, api.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the device.",
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 15
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The new name of the device."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing identity!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing identity!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing token!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing token!"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "TokenError": {
+                    "summary": "Missing permissions!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing permissions!"
+                    }
+                  },
+                  "TokenError #2": {
+                    "summary": "Missing status!",
+                    "value": {
+                      "type": "TokenError",
+                      "message": "Missing status!"
+                    }
+                  },
+                  "UserTypeError": {
+                    "summary": "Invalid user type",
+                    "value": {
+                      "type": "UserTypeError",
+                      "message": "Invalid user type"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a path parameter that is not valid percent-encoding (UNABLE_DECODE_PARAM); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "admin",
+            "api"
+          ]
+        }
+      }
+    },
+    "/api/v1/special-cases/{id}/report": {
+      "get": {
+        "operationId": "getApiV1SpecialCasesByIdReport",
+        "summary": "Get the last report of a device",
+        "description": "Null when the device has not reported yet.\n\nAccess: account, employee, admin, manager, client, api, parentAdmin, parentProductivityManager, parentFinanceManager, parentItManager.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the device.",
+            "schema": {
+              "type": "string",
+              "minLength": 15,
+              "maxLength": 15
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DeviceReportResponse"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a path parameter that is not valid percent-encoding (UNABLE_DECODE_PARAM); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "account",
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api",
+            "parentAdmin",
+            "parentProductivityManager",
+            "parentFinanceManager",
+            "parentItManager"
+          ]
+        }
+      }
+    },
+    "/api/v1/special-cases/count": {
+      "get": {
+        "operationId": "getApiV1SpecialCasesCount",
+        "summary": "Count devices",
+        "description": "The number of devices of your organization.\n\nAccess: account, employee, admin, manager, client, api, parentAdmin, parentProductivityManager, parentFinanceManager, parentItManager.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "account",
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api",
+            "parentAdmin",
+            "parentProductivityManager",
+            "parentFinanceManager",
+            "parentItManager"
+          ]
+        }
+      }
+    },
+    "/api/v1/special-cases/export": {
+      "get": {
+        "operationId": "getApiV1SpecialCasesExport",
+        "summary": "Export devices",
+        "description": "A CSV file with one row for each device.\n\nAccess: account, employee, admin, manager, client, api, parentAdmin, parentProductivityManager, parentFinanceManager, parentItManager.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. The body is a file: text/csv.",
+            "headers": {
+              "Content-Disposition": {
+                "description": "Set to: attachment; filename=\"devices.csv\"",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "account",
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api",
+            "parentAdmin",
+            "parentProductivityManager",
+            "parentFinanceManager",
+            "parentItManager"
+          ]
+        }
+      }
+    },
+    "/api/v1/special-cases/paginate": {
+      "get": {
+        "operationId": "getApiV1SpecialCasesPaginate",
+        "summary": "List devices in pages",
+        "description": "Retrieves the devices of your organization, 50 on a page.\n\nAccess: account, employee, admin, manager, client, api, parentAdmin, parentProductivityManager, parentFinanceManager, parentItManager.",
+        "tags": [
+          "Special cases"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "description": "The token of the page, from `next` of the previous one.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isUnused",
+            "in": "query",
+            "required": false,
+            "description": "`true` to return only devices without an owner.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "example": "true",
+              "examples": [
+                "true"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "A filter by name.",
+            "schema": {
+              "$ref": "#/components/schemas/DeviceNameFilter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IPaginateResponseDeviceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: the token is missing, invalid or expired.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "INVALID_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "INVALID_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  },
+                  "NO_TOKEN": {
+                    "summary": "Unauthorized",
+                    "value": {
+                      "type": "NO_TOKEN",
+                      "message": "Unauthorized"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: the caller may not do this.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EmployeeDeactivated": {
+                    "summary": "Your account has been deactivated",
+                    "value": {
+                      "type": "EmployeeDeactivated",
+                      "message": "Your account has been deactivated"
+                    }
+                  },
+                  "insufficient_scope": {
+                    "summary": "Insufficient OAuth scope",
+                    "value": {
+                      "type": "insufficient_scope",
+                      "message": "Insufficient OAuth scope"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityNotFound": {
+                    "summary": "Could not load tracking settings for employee '{id}'",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "Could not load tracking settings for employee '{id}'"
+                    }
+                  },
+                  "EntityNotFound #2": {
+                    "summary": "{modelName} doesn't exist.",
+                    "value": {
+                      "type": "EntityNotFound",
+                      "message": "{modelName} doesn't exist."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "EntityConflict": {
+                    "summary": "Filter for getting {modelName} is invalid.",
+                    "value": {
+                      "type": "EntityConflict",
+                      "message": "Filter for getting {modelName} is invalid."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable entity. The request is refused before it is answered, for one of these reasons: params that do not match the request schema (VALIDATION_ERROR); a JSON body that does not parse, or is neither an object nor an array (entity.parse.failed); a body larger than 100kb (entity.too.large); a body compressed in an encoding other than gzip, deflate or br (encoding.unsupported); a JSON or form body in a charset the parser does not read (charset.unsupported). Outside test environments every one of them answers 422 with an empty body, so the answer does not tell which check failed; test environments answer with the status of the check (400, 413, 415, 422) and an error body."
+          },
+          "429": {
+            "description": "Too many requests.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "no type": {
+                    "summary": "You have exceed your API limit",
+                    "value": {
+                      "type": "",
+                      "message": "You have exceed your API limit"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error. Outside test environments, an unexpected error gets this status with an empty body."
+          },
+          "504": {
+            "description": "Gateway timeout.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "REQUEST_TIMEOUT": {
+                    "summary": "The request timed out before it could be completed.",
+                    "value": {
+                      "type": "REQUEST_TIMEOUT",
+                      "message": "The request timed out before it could be completed."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-api-version": "v1",
+        "x-audience": "external",
+        "x-access": {
+          "authenticated": true,
+          "levels": [
+            "account",
+            "employee",
+            "admin",
+            "manager",
+            "client",
+            "api",
+            "parentAdmin",
+            "parentProductivityManager",
+            "parentFinanceManager",
+            "parentItManager"
+          ]
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "AllFieldsDeviceMeasurements": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {}
+          },
+          {
+            "$ref": "#/components/schemas/DeviceMeasurements"
+          }
+        ]
+      },
+      "DeviceAccessoryFailure": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the accessory that was not added."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why the accessory was not added."
+          }
+        },
+        "required": [
+          "name",
+          "reason"
+        ]
+      },
+      "DeviceAccessoryParams": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the accessory."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceComponent": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the component."
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceComponent"
+            },
+            "description": "The components this one is made of."
+          }
+        },
+        "required": [
+          "name",
+          "components"
+        ]
+      },
+      "DeviceCreateParams": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "x-validation": {
+              "trim": true
+            },
+            "description": "The name of the device."
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^dev-\\d+$",
+            "description": "The inventory code of the device.",
+            "examples": [
+              "dev-12"
+            ],
+            "example": "dev-12"
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "The price of the device in US dollars."
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "uniqueItems": true,
+            "description": "The labels of the device."
+          },
+          "invoiceEmail": {
+            "type": "string",
+            "format": "email",
+            "description": "The email address the invoice goes to."
+          },
+          "vendorUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "The address of the page of the device at its vendor."
+          },
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Your own ID of the request: a repeated one adds nothing."
+          },
+          "customFields": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Key-value data of your own about the device."
+          },
+          "accessories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceAccessoryParams"
+            },
+            "description": "The accessories to add with the device."
+          }
+        },
+        "required": [
+          "name",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceCreatePartialResponse": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "$ref": "#/components/schemas/DeviceResponse",
+            "description": "The device that was added."
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceAccessoryFailure"
+            },
+            "description": "The accessories that were not added."
+          }
+        },
+        "required": [
+          "device",
+          "failed"
+        ]
+      },
+      "DeviceMeasurements": {
+        "type": "object",
+        "properties": {
+          "battery": {
+            "type": "number",
+            "description": "The battery charge, in percent."
+          }
+        },
+        "required": [
+          "battery"
+        ]
+      },
+      "DeviceNameFilter": {
+        "type": "object",
+        "properties": {
+          "startsWith": {
+            "type": "string",
+            "description": "Only devices whose name starts with this text."
+          }
+        },
+        "required": []
+      },
+      "DeviceReporter": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the employee who sent the report."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the employee who sent the report."
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "DeviceReportResponse": {
+        "type": "object",
+        "properties": {
+          "device": {
+            "$ref": "#/components/schemas/DeviceResponse",
+            "description": "The device the report is about."
+          },
+          "reporter": {
+            "$ref": "#/components/schemas/DeviceReporter",
+            "description": "The employee who sent the report."
+          },
+          "usageByDay": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "The hours the device was used, by date.",
+            "examples": [
+              {
+                "2026-01-31": 7.5
+              }
+            ],
+            "example": {
+              "2026-01-31": 7.5
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceComponent"
+            },
+            "description": "The components of the device."
+          },
+          "settings": {
+            "description": "The settings of the device, as its vendor sent them."
+          },
+          "measurements": {
+            "$ref": "#/components/schemas/AllFieldsDeviceMeasurements",
+            "description": "The values the desktop agent measured; more of them than are listed here can be sent."
+          },
+          "lastSeen": {
+            "type": "object",
+            "properties": {
+              "room": {
+                "type": "string",
+                "description": "The name of the room."
+              },
+              "floor": {
+                "type": "number",
+                "description": "The number of the floor."
+              }
+            },
+            "required": [
+              "room",
+              "floor"
+            ],
+            "description": "Where the device was last seen."
+          },
+          "error": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The error of the last report; null when there was none."
+          },
+          "reportedAt": {
+            "type": "string",
+            "description": "When the report was made, in ISO 8601.",
+            "examples": [
+              "2026-01-31T00:00:00.000Z"
+            ],
+            "example": "2026-01-31T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "device",
+          "usageByDay",
+          "components",
+          "measurements",
+          "lastSeen",
+          "error",
+          "reportedAt"
+        ]
+      },
+      "DeviceResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the device.",
+            "examples": [
+              "dvc_8fK2mQ7nP3x"
+            ],
+            "example": "dvc_8fK2mQ7nP3x"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the device.",
+            "examples": [
+              "Belgrade office laptop"
+            ],
+            "example": "Belgrade office laptop"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeviceStatus",
+            "description": "The status of the device.",
+            "examples": [
+              "active"
+            ],
+            "example": "active"
+          },
+          "owner": {
+            "type": "string",
+            "description": "The name of the employee who uses the device.",
+            "examples": [
+              "Ana Petrović"
+            ],
+            "example": "Ana Petrović"
+          },
+          "serialNumber": {
+            "type": "string",
+            "deprecated": true,
+            "description": "The serial number of the device.",
+            "examples": [
+              "SN-10482"
+            ],
+            "example": "SN-10482"
+          },
+          "price": {
+            "type": "number",
+            "description": "The price of the device in US dollars.",
+            "examples": [
+              1299
+            ],
+            "example": 1299
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "owner",
+          "serialNumber"
+        ]
+      },
+      "DeviceResponseForApi": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the device.",
+            "examples": [
+              "dvc_8fK2mQ7nP3x"
+            ],
+            "example": "dvc_8fK2mQ7nP3x"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the device.",
+            "examples": [
+              "Belgrade office laptop"
+            ],
+            "example": "Belgrade office laptop"
+          },
+          "status": {
+            "$ref": "#/components/schemas/DeviceStatus",
+            "description": "The status of the device.",
+            "examples": [
+              "active"
+            ],
+            "example": "active"
+          },
+          "owner": {
+            "type": "string",
+            "description": "The name of the employee who uses the device.",
+            "examples": [
+              "Ana Petrović"
+            ],
+            "example": "Ana Petrović"
+          },
+          "serialNumber": {
+            "type": "string",
+            "deprecated": true,
+            "description": "The serial number of the device.",
+            "examples": [
+              "SN-10482"
+            ],
+            "example": "SN-10482"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "owner",
+          "serialNumber"
+        ]
+      },
+      "DeviceStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "lost"
+        ],
+        "example": "active",
+        "examples": [
+          "active"
+        ]
+      },
+      "DeviceUsageByDayResponse": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "description": "Total usage duration, in milliseconds.",
+            "examples": [
+              28800000
+            ],
+            "example": 28800000
+          },
+          "overage": {
+            "type": "number",
+            "description": "Duration beyond the included allowance, in milliseconds.",
+            "examples": [
+              3600000
+            ],
+            "example": 3600000
+          },
+          "day": {
+            "type": "number",
+            "description": "Day of the usage, as a Unix timestamp.",
+            "examples": [
+              1735689600000
+            ],
+            "example": 1735689600000
+          }
+        },
+        "required": [
+          "duration",
+          "overage",
+          "day"
+        ]
+      },
+      "DeviceUsageByEmployeeResponse": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "description": "Total usage duration, in milliseconds.",
+            "examples": [
+              28800000
+            ],
+            "example": 28800000
+          },
+          "overage": {
+            "type": "number",
+            "description": "Duration beyond the included allowance, in milliseconds.",
+            "examples": [
+              3600000
+            ],
+            "example": 3600000
+          },
+          "employeeId": {
+            "type": "string",
+            "description": "The employee these rows belong to.",
+            "examples": [
+              "emp_5tR7wX"
+            ],
+            "example": "emp_5tR7wX"
+          }
+        },
+        "required": [
+          "duration",
+          "overage",
+          "employeeId"
+        ]
+      },
+      "DeviceUsageByTeamResponse": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "number",
+            "description": "Total usage duration, in milliseconds.",
+            "examples": [
+              28800000
+            ],
+            "example": 28800000
+          },
+          "overage": {
+            "type": "number",
+            "description": "Duration beyond the included allowance, in milliseconds.",
+            "examples": [
+              3600000
+            ],
+            "example": 3600000
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team these rows belong to.",
+            "examples": [
+              "team_8fK2mQ"
+            ],
+            "example": "team_8fK2mQ"
+          }
+        },
+        "required": [
+          "duration",
+          "overage",
+          "teamId"
+        ]
+      },
+      "DeviceUsageResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the usage row.",
+            "examples": [
+              "usg_01HZX9K2MQ"
+            ],
+            "example": "usg_01HZX9K2MQ"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "The device that was used.",
+            "examples": [
+              "dvc_8fK2mQ7nP3x"
+            ],
+            "example": "dvc_8fK2mQ7nP3x"
+          },
+          "employeeId": {
+            "type": "string",
+            "description": "The employee who used the device.",
+            "examples": [
+              "emp_5tR7wX"
+            ],
+            "example": "emp_5tR7wX"
+          },
+          "teamId": {
+            "type": "string",
+            "description": "The team of the employee.",
+            "examples": [
+              "team_8fK2mQ"
+            ],
+            "example": "team_8fK2mQ"
+          },
+          "start": {
+            "type": "number",
+            "description": "When the usage started, in milliseconds.",
+            "examples": [
+              1735689600000
+            ],
+            "example": 1735689600000
+          },
+          "end": {
+            "type": "number",
+            "description": "When the usage ended, in milliseconds.",
+            "examples": [
+              1735718400000
+            ],
+            "example": 1735718400000
+          },
+          "duration": {
+            "type": "number",
+            "description": "Usage duration, in milliseconds.",
+            "examples": [
+              28800000
+            ],
+            "example": 28800000
+          },
+          "cost": {
+            "type": "number",
+            "description": "Billable cost of the usage, in US dollars.",
+            "examples": [
+              4.5
+            ],
+            "example": 4.5
+          }
+        },
+        "required": [
+          "id",
+          "deviceId",
+          "employeeId",
+          "teamId",
+          "start",
+          "end",
+          "duration"
+        ]
+      },
+      "IPaginateResponseDeviceResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceResponse"
+            },
+            "description": "The items of the page."
+          },
+          "next": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "The token of the next page, to send as `next`; absent or null on the last page."
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "The body of an error response.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "What kind of error it is: the field to branch on. Empty for an error without a type."
+          },
+          "message": {
+            "type": "string",
+            "description": "A text for people."
+          },
+          "details": {
+            "description": "More about the error, for the error types that disclose it."
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ]
+      }
+    }
+  }
+}

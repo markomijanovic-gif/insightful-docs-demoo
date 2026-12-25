@@ -2,15 +2,31 @@
   "$comment": "Which OpenAPI files become API reference tabs. Read by scripts/generate-api-docs.py. See README, section 'Generated API reference'.",
   "apis": [
     {
+      "spec": "api-reference/generated/openapi.json",
+      "product": "Generated API",
+      "tab": "API reference",
+      "name": "Generated API",
+      "overview": [
+        "api-reference/generated/introduction"
+      ],
+      "resourcesGroup": "Core resources",
+      "objectsDir": "api-reference/generated/objects"
+    },
+    {
       "spec": "api-reference/manager/openapi.yaml",
       "product": "Manager API",
       "tab": "API reference",
       "name": "Manager API",
-      "overview": ["api-reference/manager/introduction"],
+      "overview": [
+        "api-reference/manager/introduction"
+      ],
       "resourcesGroup": "Core resources",
       "objectsDir": "api-reference/manager/objects",
       "versions": {
-        "v2": { "name": "Manager API v2 (beta)", "objectsDir": "api-reference/manager-v2/objects" }
+        "v2": {
+          "name": "Manager API v2 (beta)",
+          "objectsDir": "api-reference/manager-v2/objects"
+        }
       }
     },
     {
@@ -18,7 +34,9 @@
       "product": "Employee API",
       "tab": "API reference",
       "name": "Employee API",
-      "overview": ["api-reference/employee/introduction"],
+      "overview": [
+        "api-reference/employee/introduction"
+      ],
       "resourcesGroup": "Core resources",
       "objectsDir": "api-reference/employee/objects"
     }
