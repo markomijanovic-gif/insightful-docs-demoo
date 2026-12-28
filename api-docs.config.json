@@ -10,7 +10,13 @@
         "api-reference/generated/introduction"
       ],
       "resourcesGroup": "Core resources",
-      "objectsDir": "api-reference/generated/objects"
+      "objectsDir": "api-reference/generated/objects",
+      "versions": {
+        "v2": {
+          "name": "Generated API v2",
+          "objectsDir": "api-reference/generated-v2/objects"
+        }
+      }
     },
     {
       "spec": "api-reference/manager/openapi.yaml",

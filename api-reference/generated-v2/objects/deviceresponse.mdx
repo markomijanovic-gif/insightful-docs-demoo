@@ -1,0 +1,52 @@
+---
+title: "The Device v2 object"
+sidebarTitle: "The Device v2 object"
+description: "The device v2 object and its endpoints."
+tag: "v2"
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every device v2 endpoint in the Generated API v2 returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the device.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the device.
+</ResponseField>
+<ResponseField name="status" type="enum" required>
+  The status of the device. One of `active`, `lost`.
+</ResponseField>
+<ResponseField name="owner" type="string" required>
+  The name of the employee who uses the device.
+</ResponseField>
+<ResponseField name="serialNumber" type="string" required>
+  The serial number of the device.
+</ResponseField>
+<ResponseField name="price" type="number">
+  The price of the device in US dollars.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v2/device` | List devices in pages |
+
+<ResponseExample>
+
+```json The Device v2 object
+{
+  "id": "dvc_8fK2mQ7nP3x",
+  "name": "Belgrade office laptop",
+  "status": "active",
+  "owner": "Ana Petrović",
+  "serialNumber": "SN-10482",
+  "price": 1299
+}
+```
+
+</ResponseExample>

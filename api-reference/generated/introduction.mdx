@@ -1,20 +1,22 @@
 ---
 title: "Generated API"
-description: "Catalog of every response shape openapi:scan can emit, from the endpoint-contract example."
+description: "Catalog of the response shapes openapi:scan can document, from the endpoint-contract example."
 ---
 
-This is the `openapi.external.json` from `openapi:scan` on `feat/endpoint-contracts-marko`. Each resource is a mocked example, not production. The sidebar is the same generator as the Manager API: object page, then endpoints.
+The backend scanner writes this reference from TypeScript types and JSDoc. The sidebar works like the one of the Manager API: object page, then endpoints.
 
-| Resource | What it exercises |
+<Note>Every resource here is an example that shows what the generator can document. These endpoints are not part of the Insightful API, so you cannot call them.</Note>
+
+| Resource | What it shows |
 | --- | --- |
-| Catalog | Unauthenticated GET, one schema for everyone |
-| Device | `responseByRole`, nested `groupBy`, `@deprecated`, `@internal` write-off |
-| Team | Pagination, POST 201, PATCH, DELETE, nested create body, role Picks |
-| Time entry | Standalone `responseByParam('groupBy')` (no roles), POST 201 |
-| Task | `responseByRole` × `view=summary`, employee drops `estimateMinutes` |
-| Screenshot | Feature permission, nullable GET, deprecated DELETE |
-| Webhook | Same fields for every role, POST body, secret never sent |
-| Insights | v2 badge, POST body question |
-| Special cases | Pagination, CSV, 207, count, PUT, recursive, `any` allowances |
+| Catalog | GET without authentication, one response for everyone |
+| Device | Response by role, nested objects, a deprecated endpoint, a v2 endpoint |
+| Screenshot | Feature permission, a response that can be null, a deprecated DELETE |
+| Special cases | `groupBy` tabs, rows of several kinds, one of several bodies, redirect, CSV, 207 |
+| Task | Response by `view` and by role together |
+| Team | Pages, POST 201, PATCH, DELETE, nested request body |
+| Time entry | Response by `groupBy`, the same for every role |
+| Webhook | The same fields for every role, a secret that is never sent |
+| Insights | v2 badge, POST with a question in the body |
 
-<Tip>Compare a generated object page with [The Employee object](/api-reference/manager/objects/employee). Then open List device usage and List time entries for `oneOf` tabs, and List tasks for `view=summary`.</Tip>
+<Tip>Open **List the use of devices**, **List time entries** and **List tasks** to see a tab for each value of a parameter. Compare an object page with [The Employee object](/api-reference/manager/objects/employee).</Tip>
