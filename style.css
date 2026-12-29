@@ -1511,3 +1511,9 @@ html.ins-text-mode:not(#ins-x) .ins-cl-upgrade { background: transparent !import
 html.ins-text-mode:not(#ins-x) .ins-cl-table th { background: transparent !important; }
 html.ins-text-mode:not(#ins-x) .ins-cl-seg button[aria-pressed="true"] { background: transparent !important; color: var(--az-link) !important; font-weight: 700; }
 html.ins-text-mode:not(#ins-x) .ins-cl-links a, html.ins-text-mode:not(#ins-x) .ins-cl-clear { color: var(--az-link) !important; }
+.ins-cl-table td:nth-child(2) code { white-space: nowrap; }
+html.ins-text-mode:not(#ins-x) .ins-cl-dot.is-new { background: #0e9f6e !important; }
+html.ins-text-mode:not(#ins-x) .ins-cl-dot.is-improvement { background: #635bff !important; }
+html.ins-text-mode:not(#ins-x) .ins-cl-dot.is-fix { background: #0284c7 !important; }
+html.ins-text-mode:not(#ins-x) .ins-cl-dot.is-deprecation { background: #d97706 !important; }
+html.ins-text-mode:not(#ins-x) .ins-cl-dot.is-breaking { background: #e11d48 !important; }
