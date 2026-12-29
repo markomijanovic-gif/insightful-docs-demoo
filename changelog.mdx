@@ -1,33 +1,308 @@
 ---
 title: "Changelog"
-description: "New features and changes to the Insightful API."
-rss: true
+description: "Every change to the Insightful API, by release. Filter by API, type or version, and link to any entry."
+mode: "wide"
 ---
 
-<Update label="December 2026" tags={["New", "Beta"]}>
-  ## API v2 beta: Insights
+export const RELEASES = [
+  { id: "2026-12-15", date: "December 15, 2026", label: "v2 beta", note: "First beta release of API v2. v1 is unchanged." },
+  { id: "2026-11-18", date: "November 18, 2026", label: "v1" },
+  { id: "2026-10-21", date: "October 21, 2026", label: "v1" },
+  { id: "2026-09-16", date: "September 16, 2026", label: "v1" },
+  { id: "2026-08-19", date: "August 19, 2026", label: "v1" },
+];
 
-  - New `GET /v2/insights` returns AI-generated observations about team workload.
-  - New `GET /v2/insights/burnout-risk` flags employees with sustained overtime.
-  - New `POST /v2/insights/ask` answers questions about your data in plain language.
+export const ENTRIES = [
+  {
+    id: "insights-beta", release: "2026-12-15", type: "new", apis: ["manager"], version: "v2",
+    title: "Insights API (beta)",
+    summary: "New `GET /v2/insights` returns AI-generated observations about team workload, focus and overtime.",
+    changes: [
+      ["Added", "`GET /v2/insights`", "Lists insights for your organization, newest first."],
+      ["Added", "The Insight object", "Fields `id`, `severity`, `title`, `detail`, `createdAt`."],
+    ],
+    upgrade: "Call the new endpoint with your existing token. v1 endpoints keep working.",
+    links: [["Insights overview", "/v2/index"], ["The Insight object", "/api-reference/manager-v2/objects/insight"]],
+  },
+  {
+    id: "burnout-risk", release: "2026-12-15", type: "new", apis: ["manager"], version: "v2",
+    title: "Burnout risk per employee",
+    summary: "New `GET /v2/insights/burnout-risk` flags employees with sustained overtime and short breaks.",
+    changes: [["Added", "`GET /v2/insights/burnout-risk`", "Scores each employee from 0 to 1, with the reasons."]],
+    links: [["Get burnout risk", "/api-reference/insights/get-burnout-risk"]],
+  },
+  {
+    id: "ask-insights", release: "2026-12-15", type: "new", apis: ["manager"], version: "v2",
+    title: "Ask questions about your data",
+    summary: "New `POST /v2/insights/ask` answers a question in plain language, with the numbers behind the answer.",
+    changes: [["Added", "`POST /v2/insights/ask`", "Takes `question`, returns `answer` and `sources`."]],
+    links: [["Ask a question", "/api-reference/insights/ask-a-question"]],
+  },
+  {
+    id: "insight-severity", release: "2026-12-15", type: "breaking", apis: ["manager"], version: "v2",
+    title: "`severity` replaces `level` on insights",
+    summary: "Insights from the private preview had a numeric `level`. The beta uses `severity` with named values.",
+    changes: [
+      ["Removed", "`level`", "Was an integer from 1 to 3."],
+      ["Added", "`severity`", "One of `info`, `warning`, `critical`."],
+    ],
+    upgrade: "Map `1` to `info`, `2` to `warning` and `3` to `critical`. Only preview users are affected.",
+  },
+  {
+    id: "webhook-signatures", release: "2026-11-18", type: "new", apis: ["manager"], version: "v1",
+    title: "Signed webhooks",
+    summary: "Every webhook request now carries an `Insightful-Signature` header, so you can check it came from Insightful.",
+    changes: [["Added", "`Insightful-Signature` header", "HMAC-SHA256 of the body with your endpoint secret."]],
+    upgrade: "Verify the signature before you trust the payload. Unsigned checks keep working until you turn verification on.",
+    links: [["Webhooks guide", "/guides/webhooks"]],
+  },
+  {
+    id: "approve-time", release: "2026-11-18", type: "new", apis: ["manager"], version: "v1",
+    title: "Approve and reject time entries",
+    summary: "Managers can approve or reject manual time entries through the API.",
+    changes: [
+      ["Added", "`POST /v1/time-entries/{timeEntryId}/approve`", "Marks the entry approved."],
+      ["Added", "`POST /v1/time-entries/{timeEntryId}/reject`", "Rejects it, with an optional `reason`."],
+    ],
+    links: [["The Time Entry object", "/api-reference/manager/objects/timeentry"]],
+  },
+  {
+    id: "employee-time-off", release: "2026-11-18", type: "new", apis: ["employee"], version: "v1",
+    title: "Time-off requests in the Employee API",
+    summary: "Employees can list and create their own vacation and sick leave requests.",
+    changes: [
+      ["Added", "`GET /v1/me/time-off`", "Your requests and their status."],
+      ["Added", "`POST /v1/me/time-off`", "Creates a request for a date range."],
+    ],
+    links: [["The Time Off Request object", "/api-reference/employee/objects/timeoffrequest"]],
+  },
+  {
+    id: "request-id", release: "2026-11-18", type: "improvement", apis: ["manager", "employee"], version: "v1",
+    title: "`requestId` on every error",
+    summary: "Error responses now include `requestId`. Send it to support and we can find the request at once.",
+    changes: [["Added", "`error.requestId`", "Also returned in the `Request-Id` header."]],
+    links: [["Errors", "/concepts/errors"]],
+  },
+  {
+    id: "page-size-200", release: "2026-10-21", type: "improvement", apis: ["manager", "employee"], version: "v1",
+    title: "Larger pages on list endpoints",
+    summary: "List endpoints accept `limit` up to 200, up from 100.",
+    changes: [["Changed", "`limit`", "Maximum raised from 100 to 200. The default stays 20."]],
+    links: [["Pagination", "/concepts/pagination"]],
+  },
+  {
+    id: "activity-timeline", release: "2026-10-21", type: "new", apis: ["manager"], version: "v1",
+    title: "Activity timeline for an employee",
+    summary: "New `GET /v1/employees/{employeeId}/timeline` returns the day as segments of active, idle and break time.",
+    changes: [["Added", "`GET /v1/employees/{employeeId}/timeline`", "One segment per state change, for a single day."]],
+    links: [["Get an activity timeline", "/api-reference/employees/get-an-activity-timeline"]],
+  },
+  {
+    id: "attendance-night-shift", release: "2026-10-21", type: "fix", apis: ["manager"], version: "v1",
+    title: "Overtime for night shifts",
+    summary: "`GET /v1/attendance` counted night shifts that cross midnight as two days, which doubled overtime. Shifts now belong to the day they start.",
+    changes: [["Fixed", "`overtimeMinutes`", "Correct for shifts that cross midnight."]],
+  },
+  {
+    id: "websites-deprecated", release: "2026-09-16", type: "deprecation", apis: ["manager"], version: "v1",
+    title: "`GET /v1/activity/websites` is deprecated",
+    summary: "Use `GET /v1/activity/apps?type=website`. The old endpoint stops working on March 1, 2027.",
+    changes: [["Deprecated", "`GET /v1/activity/websites`", "Returns a `Deprecation` header until it is removed."]],
+    upgrade: "Replace the call with `GET /v1/activity/apps?type=website`. The response has the same fields.",
+  },
+  {
+    id: "rate-limit-headers", release: "2026-09-16", type: "improvement", apis: ["manager", "employee"], version: "v1",
+    title: "Rate limit headers",
+    summary: "Every response tells you how many requests you have left in the current minute.",
+    changes: [
+      ["Added", "`X-RateLimit-Limit`", "Requests allowed per minute."],
+      ["Added", "`X-RateLimit-Remaining`", "Requests left in the current window."],
+    ],
+    links: [["Rate limits", "/concepts/rate-limits"]],
+  },
+  {
+    id: "employee-api", release: "2026-08-19", type: "new", apis: ["employee"], version: "v1",
+    title: "Employee API",
+    summary: "A new API for apps that act for a single employee: their profile, time, tasks and productivity.",
+    changes: [
+      ["Added", "`GET /v1/me/profile`", "The signed-in employee."],
+      ["Added", "`GET /v1/me/time-entries`", "Their tracked and manual time."],
+      ["Added", "`GET /v1/me/productivity`", "Their own productivity, never others'."],
+    ],
+    links: [["Employee API introduction", "/api-reference/employee/introduction"]],
+  },
+];
 
-  [Read the v2 overview](/v2/index)
-</Update>
+export const Changelog = ({ releases, entries }) => {
+  const TYPES = [
+    { id: "new", label: "New" },
+    { id: "improvement", label: "Improvement" },
+    { id: "fix", label: "Fix" },
+    { id: "deprecation", label: "Deprecation" },
+    { id: "breaking", label: "Breaking" },
+  ];
+  const APIS = [{ id: "manager", label: "Manager API" }, { id: "employee", label: "Employee API" }];
+  const VERSIONS = [{ id: "all", label: "All" }, { id: "v1", label: "v1" }, { id: "v2", label: "v2 beta" }];
 
-<Update label="November 2026" tags={["New"]}>
-  ## Webhook signatures
+  const [query, setQuery] = useState("");
+  const [types, setTypes] = useState([]);
+  const [apis, setApis] = useState([]);
+  const [version, setVersion] = useState("all");
+  const [open, setOpen] = useState({});
+  const [copied, setCopied] = useState("");
 
-  Every webhook now includes an `Insightful-Signature` header. See [Webhooks](/guides/webhooks).
-</Update>
+  useEffect(() => {
+    const id = decodeURIComponent((window.location.hash || "").slice(1));
+    if (!id) return;
+    const hit = entries.find((e) => e.id === id);
+    if (!hit) return;
+    setOpen((o) => ({ ...o, [id]: true }));
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1600); }
+    }, 300);
+  }, []);
 
-<Update label="October 2026" tags={["Improvement"]}>
-  ## Higher page size
+  const toggle = (list, set, v) => set(list.includes(v) ? list.filter((x) => x !== v) : list.concat(v));
+  const q = query.trim().toLowerCase();
+  const shown = entries.filter((e) =>
+    (!types.length || types.includes(e.type)) &&
+    (!apis.length || e.apis.some((a) => apis.includes(a))) &&
+    (version === "all" || e.version === version) &&
+    (!q || (e.title + " " + e.summary + " " + (e.changes || []).map((c) => c.join(" ")).join(" ")).toLowerCase().includes(q))
+  );
+  const filtered = q || types.length || apis.length || version !== "all";
+  const clear = () => { setQuery(""); setTypes([]); setApis([]); setVersion("all"); };
 
-  List endpoints accept `limit` up to 200 (was 100).
-</Update>
+  const inline = (text) => {
+    const out = [];
+    String(text).split(/(`[^`]+`)/g).forEach((part, i) => {
+      if (part.startsWith("`") && part.endsWith("`") && part.length > 1) out.push(<code key={i}>{part.slice(1, -1)}</code>);
+      else if (part) out.push(<span key={i}>{part}</span>);
+    });
+    return out;
+  };
+  const typeLabel = (t) => (TYPES.find((x) => x.id === t) || {}).label || t;
+  const apiLabel = (a) => (APIS.find((x) => x.id === a) || {}).label || a;
+  const copy = (id) => {
+    const url = window.location.origin + window.location.pathname + "#" + id;
+    try { navigator.clipboard.writeText(url); } catch (err) {}
+    window.history.replaceState(null, "", "#" + id);
+    setCopied(id);
+    setTimeout(() => setCopied(""), 1400);
+  };
 
-<Update label="September 2026" tags={["Deprecation"]}>
-  ## `GET /v1/activity/websites` is deprecated
+  return (
+    <div className="not-prose ins-cl">
+      <aside className="ins-cl-filters">
+        <input className="ins-cl-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search the changelog" aria-label="Search the changelog" />
+        <div className="ins-cl-fgroup">
+          <div className="ins-cl-ftitle">API</div>
+          {APIS.map((a) => (
+            <label key={a.id} className="ins-cl-check">
+              <input type="checkbox" checked={apis.includes(a.id)} onChange={() => toggle(apis, setApis, a.id)} />
+              {a.label}
+            </label>
+          ))}
+        </div>
+        <div className="ins-cl-fgroup">
+          <div className="ins-cl-ftitle">Type</div>
+          {TYPES.map((t) => (
+            <label key={t.id} className="ins-cl-check">
+              <input type="checkbox" checked={types.includes(t.id)} onChange={() => toggle(types, setTypes, t.id)} />
+              <span className={"ins-cl-dot is-" + t.id} />
+              {t.label}
+            </label>
+          ))}
+        </div>
+        <div className="ins-cl-fgroup">
+          <div className="ins-cl-ftitle">Version</div>
+          <div className="ins-cl-seg">
+            {VERSIONS.map((v) => (
+              <button key={v.id} type="button" aria-pressed={version === v.id} onClick={() => setVersion(v.id)}>{v.label}</button>
+            ))}
+          </div>
+        </div>
+        <div className="ins-cl-count">
+          {shown.length} of {entries.length} changes
+          {filtered ? <button type="button" className="ins-cl-clear" onClick={clear}>Clear filters</button> : null}
+        </div>
+      </aside>
 
-  Use `GET /v1/activity/apps?type=website`. The old endpoint stops working on March 1, 2027.
-</Update>
+      <div className="ins-cl-list">
+        {releases.map((r) => {
+          const items = shown.filter((e) => e.release === r.id);
+          if (!items.length) return null;
+          return (
+            <section key={r.id} className="ins-cl-release" id={"release-" + r.id}>
+              <header className="ins-cl-rhead">
+                <span className="ins-cl-rname">{r.id}</span>
+                <span className={"ins-cl-rlabel" + (r.label !== "v1" ? " is-beta" : "")}>{r.label}</span>
+                <span className="ins-cl-rdate">{r.date}</span>
+              </header>
+              {r.note ? <p className="ins-cl-rnote">{r.note}</p> : null}
+              {items.map((e) => {
+                const isOpen = !!open[e.id];
+                return (
+                  <article key={e.id} id={e.id} className={"ins-cl-entry" + (isOpen ? " is-open" : "")}>
+                    <div className="ins-cl-row">
+                      <button type="button" className="ins-cl-title" aria-expanded={isOpen} onClick={() => setOpen((o) => ({ ...o, [e.id]: !o[e.id] }))}>
+                        <svg className="ins-cl-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        <span>{inline(e.title)}</span>
+                      </button>
+                      <button type="button" className="ins-cl-link" onClick={() => copy(e.id)} aria-label="Copy link to this change">
+                        {copied === e.id ? "Copied" : "Copy link"}
+                      </button>
+                    </div>
+                    <div className="ins-cl-badges">
+                      <span className={"ins-cl-type is-" + e.type}>{typeLabel(e.type)}</span>
+                      {e.apis.map((a) => <span key={a} className="ins-cl-pill">{apiLabel(a)}</span>)}
+                      {e.version !== "v1" ? <span className="ins-cl-pill is-version">{e.version} beta</span> : null}
+                    </div>
+                    <p className="ins-cl-summary">{inline(e.summary)}</p>
+                    {isOpen ? (
+                      <div className="ins-cl-detail">
+                        {e.changes && e.changes.length ? (
+                          <table className="ins-cl-table">
+                            <thead><tr><th>Change</th><th>What</th><th>Details</th></tr></thead>
+                            <tbody>
+                              {e.changes.map((c, i) => (
+                                <tr key={i}>
+                                  <td><span className={"ins-cl-kind is-" + c[0].toLowerCase()}>{c[0]}</span></td>
+                                  <td>{inline(c[1])}</td>
+                                  <td>{inline(c[2])}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        ) : null}
+                        {e.upgrade ? (
+                          <div className="ins-cl-upgrade">
+                            <div className="ins-cl-ftitle">{e.type === "breaking" ? "How to upgrade" : "What to do"}</div>
+                            <p>{inline(e.upgrade)}</p>
+                          </div>
+                        ) : null}
+                        {e.links && e.links.length ? (
+                          <div className="ins-cl-links">
+                            {e.links.map((l) => <a key={l[1]} href={l[1]}>{l[0]} →</a>)}
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </section>
+          );
+        })}
+        {!shown.length ? (
+          <div className="ins-cl-empty">
+            No changes match these filters. <button type="button" className="ins-cl-clear" onClick={clear}>Clear filters</button>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+<Changelog releases={RELEASES} entries={ENTRIES} />
