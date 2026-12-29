@@ -50,7 +50,7 @@
     "products": [
       {
         "product": "Generated API",
-        "description": "Projects, tasks and teams, from the backend code",
+        "description": "Endpoints generated from the backend code",
         "icon": "code",
         "tabs": [
           {
@@ -118,6 +118,32 @@
                       "PUT /api/v2/task/{id}",
                       "POST /api/v2/task/{id}/employees",
                       "DELETE /api/v2/task/{id}/employees"
+                    ]
+                  },
+                  {
+                    "group": "Merge",
+                    "pages": [
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/employee-counters",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/manager-counters",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-employee-ids",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-user-ids",
+                      "POST /api/v1/merge/integrations/hris/{integrationName}/org-group-sync/preview"
+                    ]
+                  },
+                  {
+                    "group": "Work intelligence v2",
+                    "tag": "v2",
+                    "pages": [
+                      "GET /api/v2/work-intelligence/chats",
+                      "DELETE /api/v2/work-intelligence/chats/{id}",
+                      "GET /api/v2/work-intelligence/reports",
+                      "DELETE /api/v2/work-intelligence/reports/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Calendar integration",
+                    "pages": [
+                      "POST /api/v1/calendar-integration/{id}/sync"
                     ]
                   }
                 ]

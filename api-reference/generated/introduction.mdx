@@ -1,9 +1,9 @@
 ---
 title: "Generated API"
-description: "Projects, tasks and teams of the Insightful API, generated from the backend code."
+description: "Projects, tasks, teams, HRIS, Work Intelligence and calendar sync, generated from the backend code."
 ---
 
-The backend scanner writes this reference from the TypeScript types of the endpoints. Each resource has an object page, followed by its endpoints.
+The backend scanner writes this reference from the TypeScript types of the endpoints. Projects, tasks and teams start with an object page, followed by their endpoints.
 
 | Resource | What you can do |
 | --- | --- |
@@ -11,5 +11,8 @@ The backend scanner writes this reference from the TypeScript types of the endpo
 | Task | List, count, read, create, update and delete tasks |
 | Team | List, read, create, update and delete teams |
 | Project v2, Task v2 | Update the properties, and add or remove employees without sending the full list |
+| Merge | Count and list the people matched with an HRIS, and preview the organization group sync |
+| Work intelligence v2 | List and archive your chats and reports |
+| Calendar integration | Start a calendar sync |
 
 <Note>Send your API token as `Authorization: Bearer <token>`. Every endpoint page names the roles and permissions it needs.</Note>
