@@ -1,0 +1,68 @@
+---
+title: "The Personal settings object"
+sidebarTitle: "The Personal settings object"
+description: "The personal settings object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every personal settings endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the personal settings.
+</ResponseField>
+<ResponseField name="identityId" type="string" required>
+  The ID of the account the settings belong to, or of the employee when the employee has no account.
+</ResponseField>
+<ResponseField name="identityType" type="enum" required>
+  Whether the settings belong to an account or to an employee. One of `account`, `employee`, `user`, `parentUser`.
+</ResponseField>
+<ResponseField name="clockType" type="enum" required>
+  Whether times are shown on a 12-hour or a 24-hour clock. One of `24-hour`, `12-hour`.
+</ResponseField>
+<ResponseField name="timeFormat" type="enum" required>
+  Whether durations are written in the long or the short form. One of `long`, `short`.
+</ResponseField>
+<ResponseField name="language" type="enum" required>
+  The language of the application. One of `en`, `es`.
+</ResponseField>
+<ResponseField name="timezoneType" type="enum">
+  Whether times are shown in the timezone of the organization or of the employee. One of `organizational`, `employee`.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the settings were created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the settings were last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/personal-settings` | Get your personal settings |
+| `PUT` | `/api/v1/personal-settings/{id}` | Update your personal settings |
+
+<ResponseExample>
+
+```json The Personal settings object
+{
+  "id": "string",
+  "identityId": "string",
+  "identityType": "account",
+  "clockType": "24-hour",
+  "timeFormat": "long",
+  "language": "en",
+  "timezoneType": "organizational",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

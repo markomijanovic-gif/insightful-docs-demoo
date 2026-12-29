@@ -67,15 +67,204 @@
                 "group": "Core resources",
                 "pages": [
                   {
+                    "group": "Agent",
+                    "pages": [
+                      "GET /api/v1/agent/alert",
+                      "GET /api/v1/agent/always-active",
+                      "GET /api/v1/agent/atm",
+                      "POST /api/v1/agent/icon",
+                      "GET /api/v1/agent/organization",
+                      "GET /api/v1/agent/personal-settings",
+                      "GET /api/v1/agent/settings",
+                      "GET /api/v1/agent/time-limit"
+                    ]
+                  },
+                  {
+                    "group": "Alert",
+                    "pages": [
+                      "api-reference/generated/objects/alertresponse",
+                      "PUT /api/v1/alert/activate-many",
+                      "POST /api/v1/alert/check-if-name-exists",
+                      "PUT /api/v1/alert/deactivate-many",
+                      "DELETE /api/v1/alert/delete-many",
+                      "POST /api/v1/alert/generate-name",
+                      "PUT /api/v1/alert/restore-from-audit"
+                    ]
+                  },
+                  {
+                    "group": "Analytics",
+                    "pages": [
+                      "GET /api/v1/analytics/adoption-reports/{category}",
+                      "GET /api/v1/analytics/adoption-reports/{category}/trend",
+                      "GET /api/v1/analytics/adoption-reports/{category}/usage-by-team-and-app"
+                    ]
+                  },
+                  {
+                    "group": "App category",
+                    "pages": [
+                      "api-reference/generated/objects/appcategoryresponse",
+                      "GET /api/v1/app-category"
+                    ]
+                  },
+                  {
+                    "group": "App org",
+                    "pages": [
+                      "GET /api/v1/app-org/count",
+                      "GET /api/v1/app-org/grouping-review/{jobId}",
+                      "GET /api/v1/app-org/unreviewed/count"
+                    ]
+                  },
+                  {
+                    "group": "App tag",
+                    "pages": [
+                      "api-reference/generated/objects/apptagresponse",
+                      "POST /api/v1/app-tag",
+                      "PUT /api/v1/app-tag/{id}",
+                      "POST /api/v1/app-tag/merge"
+                    ]
+                  },
+                  {
+                    "group": "Calendar integration",
+                    "pages": [
+                      "POST /api/v1/calendar-integration/{id}/sync"
+                    ]
+                  },
+                  {
+                    "group": "Deployment health",
+                    "pages": [
+                      "GET /api/v1/deployment-health/filters",
+                      "GET /api/v1/deployment-health/summary"
+                    ]
+                  },
+                  {
+                    "group": "Expected time",
+                    "pages": [
+                      "POST /api/v1/expected-time/create-many"
+                    ]
+                  },
+                  {
+                    "group": "Insights",
+                    "pages": [
+                      "GET /api/v1/insights/adoption-reports/{category}",
+                      "GET /api/v1/insights/adoption-reports/{category}/trend",
+                      "GET /api/v1/insights/adoption-reports/{category}/usage-by-team-and-app"
+                    ]
+                  },
+                  {
+                    "group": "Insights v2",
+                    "tag": "v2",
+                    "pages": [
+                      "GET /api/v2/insights/attendance/summary/day",
+                      "GET /api/v2/insights/communication/day",
+                      "GET /api/v2/insights/communication/load",
+                      "GET /api/v2/insights/communication/summary"
+                    ]
+                  },
+                  {
+                    "group": "Merge",
+                    "pages": [
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/employee-counters",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/manager-counters",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-employee-ids",
+                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-user-ids",
+                      "POST /api/v1/merge/integrations/hris/{integrationName}/org-group-sync/preview"
+                    ]
+                  },
+                  {
+                    "group": "Notification",
+                    "pages": [
+                      "GET /api/v1/notification/count",
+                      "PUT /api/v1/notification/mark-as-read/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Organization",
+                    "pages": [
+                      "api-reference/generated/objects/organizationresponse",
+                      "GET /api/v1/organization"
+                    ]
+                  },
+                  {
+                    "group": "Personal settings",
+                    "pages": [
+                      "api-reference/generated/objects/personalsettingsresponse",
+                      "GET /api/v1/personal-settings",
+                      "PUT /api/v1/personal-settings/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Product public",
+                    "pages": [
+                      "GET /api/v1/product-public"
+                    ]
+                  },
+                  {
                     "group": "Project",
                     "pages": [
                       "api-reference/generated/objects/projectresponse",
+                      "PUT /api/v1/project/agent-statuses",
                       "GET /api/v1/project",
                       "POST /api/v1/project",
                       "GET /api/v1/project/{id}",
                       "PUT /api/v1/project/{id}",
                       "DELETE /api/v1/project/{id}",
                       "GET /api/v1/project/find-paginate"
+                    ]
+                  },
+                  {
+                    "group": "Project client",
+                    "pages": [
+                      "api-reference/generated/objects/projectclientresponse",
+                      "GET /api/v1/project-client",
+                      "POST /api/v1/project-client",
+                      "GET /api/v1/project-client/{id}",
+                      "PUT /api/v1/project-client/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Project label",
+                    "pages": [
+                      "api-reference/generated/objects/projectlabelresponse",
+                      "POST /api/v1/project-label",
+                      "GET /api/v1/project-label/{id}",
+                      "PUT /api/v1/project-label/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Project tracking settings",
+                    "pages": [
+                      "POST /api/v1/project-tracking-settings/{id}/projects"
+                    ]
+                  },
+                  {
+                    "group": "Project v2",
+                    "tag": "v2",
+                    "pages": [
+                      "POST /api/v2/project/{id}/employees",
+                      "DELETE /api/v2/project/{id}/employees",
+                      "PUT /api/v2/project/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Role",
+                    "pages": [
+                      "api-reference/generated/objects/roleresponse",
+                      "GET /api/v1/role",
+                      "GET /api/v1/role/{id}",
+                      "DELETE /api/v1/role/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Scheduled shift",
+                    "pages": [
+                      "DELETE /api/v1/scheduled-shift/delete-by-range",
+                      "DELETE /api/v1/scheduled-shift/delete-many"
+                    ]
+                  },
+                  {
+                    "group": "Subtask",
+                    "pages": [
+                      "POST /api/v1/subtask/{id}/employees"
                     ]
                   },
                   {
@@ -92,6 +281,26 @@
                     ]
                   },
                   {
+                    "group": "Task label",
+                    "pages": [
+                      "api-reference/generated/objects/tasklabelresponse",
+                      "GET /api/v1/task-label",
+                      "POST /api/v1/task-label",
+                      "GET /api/v1/task-label/{id}",
+                      "PUT /api/v1/task-label/{id}",
+                      "DELETE /api/v1/task-label/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Task v2",
+                    "tag": "v2",
+                    "pages": [
+                      "POST /api/v2/task/{id}/employees",
+                      "DELETE /api/v2/task/{id}/employees",
+                      "PUT /api/v2/task/{id}"
+                    ]
+                  },
+                  {
                     "group": "Team",
                     "pages": [
                       "api-reference/generated/objects/teamresponse",
@@ -103,31 +312,38 @@
                     ]
                   },
                   {
-                    "group": "Project v2",
-                    "tag": "v2",
+                    "group": "Tfa",
                     "pages": [
-                      "PUT /api/v2/project/{id}",
-                      "POST /api/v2/project/{id}/employees",
-                      "DELETE /api/v2/project/{id}/employees"
+                      "POST /api/v1/tfa"
                     ]
                   },
                   {
-                    "group": "Task v2",
-                    "tag": "v2",
+                    "group": "Time limit",
                     "pages": [
-                      "PUT /api/v2/task/{id}",
-                      "POST /api/v2/task/{id}/employees",
-                      "DELETE /api/v2/task/{id}/employees"
+                      "GET /api/v1/time-limit",
+                      "POST /api/v1/time-limit",
+                      "GET /api/v1/time-limit/{id}",
+                      "PUT /api/v1/time-limit/{id}",
+                      "DELETE /api/v1/time-limit/{id}",
+                      "DELETE /api/v1/time-limit/delete-many"
                     ]
                   },
                   {
-                    "group": "Merge",
+                    "group": "Time off type",
                     "pages": [
-                      "GET /api/v1/merge/integrations/hris/{integrationName}/employee-counters",
-                      "GET /api/v1/merge/integrations/hris/{integrationName}/manager-counters",
-                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-employee-ids",
-                      "GET /api/v1/merge/integrations/hris/{integrationName}/matched-user-ids",
-                      "POST /api/v1/merge/integrations/hris/{integrationName}/org-group-sync/preview"
+                      "api-reference/generated/objects/timeofftyperesponse",
+                      "POST /api/v1/time-off-type",
+                      "GET /api/v1/time-off-type/{id}",
+                      "PUT /api/v1/time-off-type/{id}",
+                      "DELETE /api/v1/time-off-type/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Utilization settings",
+                    "pages": [
+                      "GET /api/v1/utilization-settings/check-job-status",
+                      "POST /api/v1/utilization-settings/check-name-availability",
+                      "GET /api/v1/utilization-settings/team-ids-for-organization"
                     ]
                   },
                   {
@@ -141,9 +357,13 @@
                     ]
                   },
                   {
-                    "group": "Calendar integration",
+                    "group": "Workflows",
                     "pages": [
-                      "POST /api/v1/calendar-integration/{id}/sync"
+                      "GET /api/v1/workflows/{id}/available-filters",
+                      "GET /api/v1/workflows/{id}/has-activity",
+                      "PUT /api/v1/workflows/{id}/has-activity",
+                      "GET /api/v1/workflows/{workflowId}/metadata",
+                      "GET /api/v1/workflows/metrics"
                     ]
                   }
                 ]

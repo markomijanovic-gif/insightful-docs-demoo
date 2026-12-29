@@ -1,0 +1,61 @@
+---
+title: "The App tag object"
+sidebarTitle: "The App tag object"
+description: "The app tag object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every app tag endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the tag.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the tag.
+</ResponseField>
+<ResponseField name="color" type="string" required>
+  The color of the tag, in hexadecimal.
+</ResponseField>
+<ResponseField name="creatorId" type="string">
+  The ID of the user who created the tag.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the tag was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the tag was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/v1/app-tag` | Create an app tag |
+| `PUT` | `/api/v1/app-tag/{id}` | Update an app tag |
+| `POST` | `/api/v1/app-tag/merge` | Merge two app tags |
+
+<ResponseExample>
+
+```json The App tag object
+{
+  "id": "string",
+  "organizationId": "string",
+  "name": "string",
+  "color": "string",
+  "creatorId": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

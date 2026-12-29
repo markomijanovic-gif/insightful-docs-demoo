@@ -1,0 +1,61 @@
+---
+title: "The Project label object"
+sidebarTitle: "The Project label object"
+description: "The project label object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every project label endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the label.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="projectId" type="string" required>
+  The ID of the project the label belongs to.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the label.
+</ResponseField>
+<ResponseField name="color" type="string" required>
+  The color of the label.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the label was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number">
+  When the label was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/v1/project-label` | Create a project label |
+| `GET` | `/api/v1/project-label/{id}` | Get a project label |
+| `PUT` | `/api/v1/project-label/{id}` | Update a project label |
+
+<ResponseExample>
+
+```json The Project label object
+{
+  "id": "string",
+  "organizationId": "string",
+  "projectId": "string",
+  "name": "string",
+  "color": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

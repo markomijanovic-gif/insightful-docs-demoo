@@ -1,0 +1,35 @@
+---
+title: "The App category object"
+sidebarTitle: "The App category object"
+description: "The app category object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every app category endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the category.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the category.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/app-category` | List the app categories |
+
+<ResponseExample>
+
+```json The App category object
+{
+  "id": "string",
+  "name": "string"
+}
+```
+
+</ResponseExample>

@@ -1,0 +1,339 @@
+---
+title: "The Organization object"
+sidebarTitle: "The Organization object"
+description: "The organization object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every organization endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the organization.
+</ResponseField>
+<ResponseField name="accountId" type="string" required>
+  The ID of the account that registered the organization.
+</ResponseField>
+<ResponseField name="firstDataAt" type="number">
+  When the first data of an employee arrived, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="version" type="string">
+  The version of the agent the organization is kept on. Without a value it gets the latest one.
+</ResponseField>
+<ResponseField name="workspace" type="string" required>
+  The unique name of the workspace of the organization.
+</ResponseField>
+<ResponseField name="ruleId" type="string">
+  The ID of the rule that applies to the organization.
+</ResponseField>
+<ResponseField name="size" type="string">
+  The size of the organization.
+</ResponseField>
+<ResponseField name="industry" type="string">
+  The industry of the organization.
+</ResponseField>
+<ResponseField name="status" type="object" required>
+  The state of the trial or the subscription.
+  <Expandable title="child attributes">
+    <ResponseField name="ttl" type="number" required>
+      When access to the application ends, in milliseconds since 1 January 1970.
+    </ResponseField>
+    <ResponseField name="warning" type="number">
+      When the trial or the subscription ends, in milliseconds since 1 January 1970.
+    </ResponseField>
+    <ResponseField name="type" type="enum" required>
+      The state of the trial or the subscription. `TrialExpired` and `Expired` are also set before the end date. One of `TrialExpired`, `Expired`.
+    </ResponseField>
+    <ResponseField name="trialStarted" type="boolean">
+      Whether the trial has started. It starts with the first data of the organization.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="productIds" type="array of strings" required>
+  The IDs of the products the organization has.
+</ResponseField>
+<ResponseField name="pricingIds" type="array of strings" required>
+  The IDs of the pricings the organization has.
+</ResponseField>
+<ResponseField name="coupon" type="string">
+  The coupon applied to the subscription.
+</ResponseField>
+<ResponseField name="trackBillableEmployeeDays" type="boolean">
+  Whether billable employee days are counted even without a product priced by usage.
+</ResponseField>
+<ResponseField name="additionalFeatures" type="array of strings">
+  The features the organization has in addition to those of its products.
+</ResponseField>
+<ResponseField name="excludedFeatures" type="array of strings">
+  The features of its products the organization does not have.
+</ResponseField>
+<ResponseField name="featurePermissions" type="array of strings" required>
+  The features the organization has.
+</ResponseField>
+<ResponseField name="referrer" type="string">
+  The page the organization came from when it signed up.
+</ResponseField>
+<ResponseField name="landing" type="string">
+  The first page visited before the sign-up.
+</ResponseField>
+<ResponseField name="partner" type="string">
+  The partner the organization signed up through.
+</ResponseField>
+<ResponseField name="ip" type="string">
+  The IP address the organization was registered from.
+</ResponseField>
+<ResponseField name="gaid" type="string">
+  The Google Analytics ID from the sign-up.
+</ResponseField>
+<ResponseField name="_index" type="string">
+  The group of search indices the data of the organization is stored in.
+</ResponseField>
+<ResponseField name="hipaaCompliance" type="boolean">
+  Whether the organization needs HIPAA compliance.
+</ResponseField>
+<ResponseField name="limit" type="number">
+  The highest number of active employees. Without a value or with `0` there is no limit.
+</ResponseField>
+<ResponseField name="parentId" type="string">
+  The ID of the parent organization.
+</ResponseField>
+<ResponseField name="isTestingOrganization" type="boolean">
+  Whether the organization was created by an automated test.
+</ResponseField>
+<ResponseField name="addOns" type="object">
+  The add-ons of the organization.
+</ResponseField>
+<ResponseField name="defaultPersonalSettings" type="object" required>
+  The personal settings a user or an employee starts with.
+</ResponseField>
+<ResponseField name="billingAddress" type="object">
+  The billing address of the organization.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the organization was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the organization was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+<ResponseField name="settings" type="object" required>
+  The settings of the organization.
+  <Expandable title="child attributes">
+    <ResponseField name="oauthScopeSettings" type="object">
+      The OAuth scopes, such as `mcp:read`, and whether each of them is enabled.
+    </ResponseField>
+    <ResponseField name="currency" type="enum" required>
+      The currency of the organization. One of `AED`, `AFN`, `ALL`, `AMD`, `ANG`, `AOA`, `ARS`, `AUD`, `AWG`, `AZN`, `BAM`, `BBD`, `BDT`, `BGN`, `BHD`, `BIF`, `BMD`, `BND`, `BOB`, `BRL`, `BSD`, `BTN`, `BWP`, `BYN`, `BZD`, `CAD`, `CDF`, `CHF`, `CKD`, `CLP`, `CNY`, `COP`, `CRC`, `CUC`, `CUP`, `CVE`, `CZK`, `DJF`, `DKK`, `DOP`, `DZD`, `EGP`, `ERN`, `ETB`, `EUR`, `FJD`, `FKP`, `FOK`, `GBP`, `GEL`, `GGP`, `GHS`, `GIP`, `GMD`, `GNF`, `GTQ`, `GYD`, `HKD`, `HNL`, `HRK`, `HTG`, `HUF`, `IDR`, `ILS`, `IMP`, `INR`, `IQD`, `IRR`, `ISK`, `JEP`, `JMD`, `JOD`, `JPY`, `KES`, `KGS`, `KHR`, `KID`, `KMF`, `KPW`, `KRW`, `KWD`, `KYD`, `KZT`, `LAK`, `LBP`, `LKR`, `LRD`, `LSL`, `LYD`, `MAD`, `MDL`, `MGA`, `MKD`, `MMK`, `MNT`, `MOP`, `MRU`, `MUR`, `MVR`, `MWK`, `MXN`, `MYR`, `MZN`, `NAD`, `NGN`, `NIO`, `NOK`, `NPR`, `NZD`, `OMR`, `PAB`, `PEN`, `PGK`, `PHP`, `PKR`, `PLN`, `PND`, `PRB`, `PYG`, `QAR`, `RON`, `RSD`, `RUB`, `RWF`, `SAR`, `SBD`, `SCR`, `SDG`, `SEK`, `SGD`, `SHP`, `SLL`, `SLS`, `SOS`, `SRD`, `SSP`, `STN`, `SYP`, `SZL`, `THB`, `TJS`, `TMT`, `TND`, `TOP`, `TRY`, `TTD`, `TVD`, `TWD`, `TZS`, `UAH`, `UGX`, `USD`, `UYU`, `UZS`, `VES`, `VND`, `VUV`, `WST`, `XAF`, `XCD`, `XOF`, `XPF`, `YER`, `ZAR`, `ZMW`, `ZWL`.
+    </ResponseField>
+    <ResponseField name="strictTime" type="boolean" required>
+      Whether strict time is on.
+    </ResponseField>
+    <ResponseField name="shiftTreshold" type="number" required>
+      How long after the last activity an open shift counts as finished, in milliseconds.
+    </ResponseField>
+    <ResponseField name="inactivityDialogs" type="boolean" required>
+      Whether inactivity dialogs are on.
+    </ResponseField>
+    <ResponseField name="intercomChat" type="boolean">
+      Whether the Intercom chat is on.
+    </ResponseField>
+    <ResponseField name="pseudonymizationEnabled" type="boolean">
+      Whether the names of employees are replaced by pseudonyms.
+    </ResponseField>
+    <ResponseField name="overrideTrackingSettings" type="boolean">
+      Whether an employee who is moved to a team gets the tracking settings of the team in place of their own.
+    </ResponseField>
+    <ResponseField name="hrisAliasIdSyncEnabled" type="boolean">
+      Whether the alias IDs of employees are synchronized from the HR system.
+    </ResponseField>
+    <ResponseField name="hrisManagerScopeSyncEnabled" type="boolean">
+      Whether the employees and teams of a manager are synchronized from the HR system.
+    </ResponseField>
+    <ResponseField name="appProductGrouping" type="boolean">
+      Whether apps are grouped into products.
+    </ResponseField>
+    <ResponseField name="productivityVersion" type="number">
+      The version of the utilization formula.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedAt" type="number">
+      When the utilization formula was last changed, in milliseconds since 1 January 1970.
+    </ResponseField>
+    <ResponseField name="productivityVersionNext" type="number">
+      The version of the new utilization formula. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedAtNext" type="number">
+      When the new utilization formula was set, in milliseconds since 1 January 1970. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="updatingProductivityStatus" type="enum">
+      The current step of the recalculation of past days. Present only while a recalculation runs. One of `employeeDay`, `shiftAggregated`, `replaceActualExpired`.
+    </ResponseField>
+    <ResponseField name="updatingProductivityError" type="string">
+      Why the last recalculation failed.
+    </ResponseField>
+    <ResponseField name="updatingProductivitySettingsId" type="string">
+      The ID of the utilization settings that are being applied.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedBy" type="string">
+      The ID of the user who last changed the utilization formula.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedByEmail" type="string">
+      The email address of the user who last changed the utilization formula.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedByName" type="string">
+      The name of the user who last changed the utilization formula.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedByNext" type="string">
+      The ID of the user who set the new utilization formula. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedByEmailNext" type="string">
+      The email address of the user who set the new utilization formula. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="productivityUpdatedByNameNext" type="string">
+      The name of the user who set the new utilization formula. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="autoLabeling" type="enum" required>
+      How apps and websites are labeled: `0` by hand, `1` with recommendations, `2` automatically. One of `0`, `1`, `2`.
+    </ResponseField>
+    <ResponseField name="engagementLevel" type="boolean" required>
+      Whether the engagement level is on.
+    </ResponseField>
+    <ResponseField name="identification" type="object" required>
+      What employees and their computers are identified by.
+    </ResponseField>
+    <ResponseField name="privacy" type="object" required>
+      What is hidden from the collected activity.
+    </ResponseField>
+    <ResponseField name="productivity" type="object" required>
+      The formula utilization is calculated with. While a change is applied to past days this is the new formula.
+    </ResponseField>
+    <ResponseField name="productivityNext" type="object">
+      The new utilization formula. Present only while a change of the formula is applied to past days.
+    </ResponseField>
+    <ResponseField name="workloadMargins" type="object" required>
+      The limits between underutilized, well utilized and overutilized employees.
+    </ResponseField>
+    <ResponseField name="locationMargins" type="object" required>
+      The limits between office, hybrid and remote days.
+    </ResponseField>
+    <ResponseField name="notificationFrequency" type="object" required>
+      How often notifications are sent.
+    </ResponseField>
+    <ResponseField name="alert" type="object" required>
+      The settings of alerts.
+    </ResponseField>
+    <ResponseField name="timezone" type="object" required>
+      The timezone of the organization.
+    </ResponseField>
+    <ResponseField name="enforceSystemPermissions" type="object">
+      The macOS permissions the agent requires.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/organization` | Get your organization |
+
+<ResponseExample>
+
+```json The Organization object
+{
+  "id": "string",
+  "name": "string",
+  "accountId": "string",
+  "firstDataAt": 0,
+  "version": "string",
+  "workspace": "string",
+  "ruleId": "string",
+  "size": "string",
+  "industry": "string",
+  "status": {
+    "ttl": 0,
+    "warning": 0,
+    "type": "TrialExpired",
+    "trialStarted": true
+  },
+  "productIds": [
+    "string"
+  ],
+  "pricingIds": [
+    "string"
+  ],
+  "coupon": "string",
+  "trackBillableEmployeeDays": true,
+  "additionalFeatures": [
+    "*"
+  ],
+  "excludedFeatures": [
+    "*"
+  ],
+  "featurePermissions": [
+    "*"
+  ],
+  "referrer": "string",
+  "landing": "string",
+  "partner": "string",
+  "ip": "string",
+  "gaid": "string",
+  "_index": "string",
+  "hipaaCompliance": true,
+  "limit": 0,
+  "parentId": "string",
+  "isTestingOrganization": true,
+  "addOns": "string",
+  "defaultPersonalSettings": "string",
+  "billingAddress": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string",
+  "settings": {
+    "oauthScopeSettings": {},
+    "currency": "AED",
+    "strictTime": true,
+    "shiftTreshold": 0,
+    "inactivityDialogs": true,
+    "intercomChat": true,
+    "pseudonymizationEnabled": true,
+    "overrideTrackingSettings": true,
+    "hrisAliasIdSyncEnabled": true,
+    "hrisManagerScopeSyncEnabled": true,
+    "appProductGrouping": true,
+    "productivityVersion": 0,
+    "productivityUpdatedAt": 0,
+    "productivityVersionNext": 0,
+    "productivityUpdatedAtNext": 0,
+    "updatingProductivityStatus": "employeeDay",
+    "updatingProductivityError": "string",
+    "updatingProductivitySettingsId": "string",
+    "productivityUpdatedBy": "string",
+    "productivityUpdatedByEmail": "string",
+    "productivityUpdatedByName": "string",
+    "productivityUpdatedByNext": "string",
+    "productivityUpdatedByEmailNext": "string",
+    "productivityUpdatedByNameNext": "string",
+    "autoLabeling": 0,
+    "engagementLevel": true,
+    "identification": "string",
+    "privacy": "string",
+    "productivity": "string",
+    "productivityNext": "string",
+    "workloadMargins": "string",
+    "locationMargins": "string",
+    "notificationFrequency": "string",
+    "alert": "string",
+    "timezone": "string",
+    "enforceSystemPermissions": "string"
+  }
+}
+```
+
+</ResponseExample>

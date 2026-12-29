@@ -1,0 +1,80 @@
+---
+title: "The Role object"
+sidebarTitle: "The Role object"
+description: "The role object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every role endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the role.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization the role belongs to.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the role, unique in the organization.
+</ResponseField>
+<ResponseField name="description" type="string">
+  What the role is for.
+</ResponseField>
+<ResponseField name="systemKey" type="enum">
+  Which of the system roles this is. Absent for a role your organization created. One of `it-manager`, `billing-manager`, `team-manager`, `project-auditor`.
+</ResponseField>
+<ResponseField name="permissions" type="object" required>
+  What the role grants to the users who hold it.
+  <Expandable title="child attributes">
+    <ResponseField name="features" type="array of strings" required>
+      The features the role gives access to.
+    </ResponseField>
+    <ResponseField name="organization" type="array of strings" required>
+      What the role allows in the organization itself, such as billing or inviting users.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the role was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the role was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/role` | List the roles |
+| `GET` | `/api/v1/role/{id}` | Get a role |
+| `DELETE` | `/api/v1/role/{id}` | Remove a role |
+
+<ResponseExample>
+
+```json The Role object
+{
+  "id": "string",
+  "organizationId": "string",
+  "name": "string",
+  "description": "string",
+  "systemKey": "it-manager",
+  "permissions": {
+    "features": [
+      "*"
+    ],
+    "organization": [
+      "info"
+    ]
+  },
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

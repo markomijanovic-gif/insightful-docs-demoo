@@ -1,0 +1,59 @@
+---
+title: "The Task label object"
+sidebarTitle: "The Task label object"
+description: "The task label object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every task label endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the label.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the label.
+</ResponseField>
+<ResponseField name="archivedAt" type="object" required>
+  When the label was archived, in milliseconds since 1 January 1970, or null when it is not archived.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the label was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the label was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/task-label` | List the task labels |
+| `POST` | `/api/v1/task-label` | Create a task label |
+| `GET` | `/api/v1/task-label/{id}` | Get a task label |
+| `PUT` | `/api/v1/task-label/{id}` | Update a task label |
+| `DELETE` | `/api/v1/task-label/{id}` | Remove a task label |
+
+<ResponseExample>
+
+```json The Task label object
+{
+  "id": "string",
+  "organizationId": "string",
+  "name": "string",
+  "archivedAt": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

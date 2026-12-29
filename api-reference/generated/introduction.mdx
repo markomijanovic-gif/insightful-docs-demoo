@@ -1,18 +1,45 @@
 ---
 title: "Generated API"
-description: "Projects, tasks, teams, HRIS, Work Intelligence and calendar sync, generated from the backend code."
+description: "The external endpoints of the Insightful API, generated from the backend code."
 ---
 
-The backend scanner writes this reference from the TypeScript types of the endpoints. Projects, tasks and teams start with an object page, followed by their endpoints.
+The backend scanner writes this reference from the TypeScript types of the endpoints. Some resources start with an object page, followed by their endpoints.
 
-| Resource | What you can do |
-| --- | --- |
-| Project | List, read, create, update and delete projects |
-| Task | List, count, read, create, update and delete tasks |
-| Team | List, read, create, update and delete teams |
-| Project v2, Task v2 | Update the properties, and add or remove employees without sending the full list |
-| Merge | Count and list the people matched with an HRIS, and preview the organization group sync |
-| Work intelligence v2 | List and archive your chats and reports |
-| Calendar integration | Start a calendar sync |
+| Resource | Endpoints | What you can do |
+| --- | --- | --- |
+| Agent | 8 | List your alerts; List the always active apps of your team; List your automated time mapping rules … |
+| Alert | 6 | Activate alerts; Check whether an alert name is taken; Deactivate alerts … |
+| Analytics | 3 | Get the adoption report summary; Get the adoption report by day; Get the adoption report by team and tool |
+| App category | 1 | List the app categories |
+| App org | 3 | Count the apps of your organization; Get the status of an app grouping review; Count the apps without a review |
+| App tag | 3 | Create an app tag; Update an app tag; Merge two app tags |
+| Calendar integration | 1 | Start a calendar sync |
+| Deployment health | 2 | List the deployment health filters; Get the deployment health summary |
+| Expected time | 1 | Create expected times in bulk |
+| Insights | 3 | Get the adoption report summary; Get the adoption report by day; Get the adoption report by team and tool |
+| Insights v2 | 4 | Get attendance by day; Get communication by day; Get the communication load … |
+| Merge | 5 | Count the employees of an HRIS integration; Count the managers of an HRIS integration; List the matched employees of an HRIS integration … |
+| Notification | 2 | Count your notifications; Mark a notification as read |
+| Organization | 1 | Get your organization |
+| Personal settings | 2 | Get your personal settings; Update your personal settings |
+| Product public | 1 | List the products on offer |
+| Project | 7 | Update the statuses the agent shows; List projects; Create a project … |
+| Project client | 4 | List the project clients; Create a project client; Get a project client … |
+| Project label | 3 | Create a project label; Get a project label; Update a project label |
+| Project tracking settings | 1 | Assign projects to project tracking settings |
+| Project v2 | 3 | Assign employees to a project; Remove employees from a project; Update a project |
+| Role | 3 | List the roles; Remove a role; Get a role |
+| Scheduled shift | 2 | Remove the scheduled shifts of a period; Remove scheduled shifts by ID |
+| Subtask | 1 | Assign employees to a subtask |
+| Task | 7 | List tasks; Create a task; Delete a task … |
+| Task label | 5 | List the task labels; Create a task label; Remove a task label … |
+| Task v2 | 3 | Assign employees to a task; Remove employees from a task; Update a task |
+| Team | 5 | List teams; Create a team; Delete a team … |
+| Tfa | 1 | Set up two-factor authentication |
+| Time limit | 6 | List the time limits; Create a time limit; Remove a time limit … |
+| Time off type | 4 | Create a time-off type; Remove a time-off type; Get a time-off type … |
+| Utilization settings | 3 | Check whether utilization is being recalculated; Check whether a name is free for utilization settings; List the teams without utilization settings |
+| Work intelligence v2 | 4 | List your Work Intelligence chats; Archive a Work Intelligence chat; List your Work Intelligence reports … |
+| Workflows | 5 | List the filters of a workflow; Check whether a workflow has activity; Mark a workflow as having activity … |
 
 <Note>Send your API token as `Authorization: Bearer <token>`. Every endpoint page names the roles and permissions it needs.</Note>

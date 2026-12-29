@@ -1,0 +1,78 @@
+---
+title: "The Time off type object"
+sidebarTitle: "The Time off type object"
+description: "The time off type object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every time off type endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the time-off type.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the time-off type.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="creatorId" type="string" required>
+  The ID of the user who created the type, or `system` for a default type.
+</ResponseField>
+<ResponseField name="externalId" type="string">
+  The ID of the type in the system of the organization.
+</ResponseField>
+<ResponseField name="active" type="boolean" required>
+  Whether the type can be used. A removed type is not active.
+</ResponseField>
+<ResponseField name="category" type="enum" required>
+  The category of the time-off type. One of `paid_time_off`, `leave`, `holiday`, `unpaid_time_off`, `other`.
+</ResponseField>
+<ResponseField name="default" type="boolean" required>
+  Whether this is a type every organization has. It cannot be changed or removed.
+</ResponseField>
+<ResponseField name="remoteMeta" type="object">
+  The HR integration the type comes from. Such a type cannot be changed or removed.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the type was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the type was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `POST` | `/api/v1/time-off-type` | Create a time-off type |
+| `GET` | `/api/v1/time-off-type/{id}` | Get a time-off type |
+| `PUT` | `/api/v1/time-off-type/{id}` | Update a time-off type |
+| `DELETE` | `/api/v1/time-off-type/{id}` | Remove a time-off type |
+
+<ResponseExample>
+
+```json The Time off type object
+{
+  "id": "string",
+  "name": "string",
+  "organizationId": "string",
+  "creatorId": "string",
+  "externalId": "string",
+  "active": true,
+  "category": "paid_time_off",
+  "default": true,
+  "remoteMeta": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

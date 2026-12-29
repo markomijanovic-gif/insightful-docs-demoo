@@ -1,0 +1,58 @@
+---
+title: "The Project client object"
+sidebarTitle: "The Project client object"
+description: "The project client object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every project client endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the client.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the client.
+</ResponseField>
+<ResponseField name="archived" type="boolean" required>
+  Whether the client is archived.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the client was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the client was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/project-client` | List the project clients |
+| `POST` | `/api/v1/project-client` | Create a project client |
+| `GET` | `/api/v1/project-client/{id}` | Get a project client |
+| `PUT` | `/api/v1/project-client/{id}` | Update a project client |
+
+<ResponseExample>
+
+```json The Project client object
+{
+  "id": "string",
+  "organizationId": "string",
+  "name": "string",
+  "archived": true,
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>

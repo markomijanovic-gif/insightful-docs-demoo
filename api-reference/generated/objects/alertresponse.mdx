@@ -1,0 +1,148 @@
+---
+title: "The Alert object"
+sidebarTitle: "The Alert object"
+description: "The alert object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every alert endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the alert.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the alert.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization the alert belongs to.
+</ResponseField>
+<ResponseField name="creatorName" type="string" required>
+  The name of the user who created the alert.
+</ResponseField>
+<ResponseField name="creatorId" type="string" required>
+  The ID of the user who created the alert.
+</ResponseField>
+<ResponseField name="active" type="boolean" required>
+  Whether the alert is on.
+</ResponseField>
+<ResponseField name="isRemoved" type="boolean" required>
+  Whether the alert is removed.
+</ResponseField>
+<ResponseField name="removedAt" type="number" required>
+  When the alert was removed, in milliseconds since 1 January 1970, or `0` when it is not removed.
+</ResponseField>
+<ResponseField name="ordinal" type="number" required>
+  The number used in the generated name of the alert.
+</ResponseField>
+<ResponseField name="adminIds" type="array of strings" required>
+  The IDs of the administrators who are notified. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="managerIds" type="array of strings" required>
+  The IDs of the managers who are notified. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="recipients" type="enum" required>
+  Who is notified: all administrators, specific users or only the user who created the alert. One of `allAdmins`, `specificUsers`, `onlyMe`.
+</ResponseField>
+<ResponseField name="employeeIds" type="array of strings" required>
+  The IDs of the employees the alert applies to. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="teamIds" type="array of strings" required>
+  The IDs of the teams the alert applies to. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="projectIds" type="array of strings" required>
+  The IDs of the projects the alert applies to. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="projectMatch" type="enum">
+  Whether the alert applies to the employees assigned to the projects or only to those working on them at the moment. Without a value it applies to the assigned ones. One of `assigned`, `working`.
+</ResponseField>
+<ResponseField name="orgGroupIds" type="array of strings" required>
+  The IDs of the organization groups the alert applies to. `*` stands for all of them.
+</ResponseField>
+<ResponseField name="userType" type="enum" required>
+  The type of the user who created the alert. One of `admin`, `manager`, `api`.
+</ResponseField>
+<ResponseField name="trigger" type="enum" required>
+  Whether the agent on the computer of the employee or the server triggers the alert. One of `agent`, `backend`.
+</ResponseField>
+<ResponseField name="category" type="enum" required>
+  Whether the alert is about security or about attendance. One of `security`, `attendance`.
+</ResponseField>
+<ResponseField name="deliveryMethod" type="enum" required>
+  Whether the notification is sent in the application, by email or both. One of `InApp`, `InMail`, `All`.
+</ResponseField>
+<ResponseField name="settings" type="object" required>
+  What triggers the alert. The fields depend on the type.
+</ResponseField>
+<ResponseField name="days" type="object" required>
+  The days of the week the alert is active on.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the alert was created, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number" required>
+  When the alert was last updated, in milliseconds since 1 January 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of record this is.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `PUT` | `/api/v1/alert/activate-many` | Activate alerts |
+| `POST` | `/api/v1/alert/check-if-name-exists` | Check whether an alert name is taken |
+| `PUT` | `/api/v1/alert/deactivate-many` | Deactivate alerts |
+| `DELETE` | `/api/v1/alert/delete-many` | Remove alerts |
+| `POST` | `/api/v1/alert/generate-name` | Suggest a name for a new alert |
+| `PUT` | `/api/v1/alert/restore-from-audit` | Restore a removed alert from the audit log |
+
+<ResponseExample>
+
+```json The Alert object
+{
+  "id": "string",
+  "name": "string",
+  "organizationId": "string",
+  "creatorName": "string",
+  "creatorId": "string",
+  "active": true,
+  "isRemoved": true,
+  "removedAt": 0,
+  "ordinal": 0,
+  "adminIds": [
+    "string"
+  ],
+  "managerIds": [
+    "string"
+  ],
+  "recipients": "allAdmins",
+  "employeeIds": [
+    "string"
+  ],
+  "teamIds": [
+    "string"
+  ],
+  "projectIds": [
+    "string"
+  ],
+  "projectMatch": "assigned",
+  "orgGroupIds": [
+    "string"
+  ],
+  "userType": "admin",
+  "trigger": "agent",
+  "category": "security",
+  "deliveryMethod": "InApp",
+  "settings": "string",
+  "days": "string",
+  "createdAt": 0,
+  "updatedAt": 0,
+  "modelName": "string"
+}
+```
+
+</ResponseExample>
