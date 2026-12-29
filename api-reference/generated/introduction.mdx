@@ -1,22 +1,15 @@
 ---
 title: "Generated API"
-description: "Catalog of the response shapes openapi:scan can document, from the endpoint-contract example."
+description: "Projects, tasks and teams of the Insightful API, generated from the backend code."
 ---
 
-The backend scanner writes this reference from TypeScript types and JSDoc. The sidebar works like the one of the Manager API: object page, then endpoints.
+The backend scanner writes this reference from the TypeScript types of the endpoints. Each resource has an object page, followed by its endpoints.
 
-<Note>Every resource here is an example that shows what the generator can document. These endpoints are not part of the Insightful API, so you cannot call them.</Note>
-
-| Resource | What it shows |
+| Resource | What you can do |
 | --- | --- |
-| Catalog | GET without authentication, one response for everyone |
-| Device | Response by role, nested objects, a deprecated endpoint, a v2 endpoint |
-| Screenshot | Feature permission, a response that can be null, a deprecated DELETE |
-| Special cases | `groupBy` tabs, rows of several kinds, one of several bodies, redirect, CSV, 207 |
-| Task | Response by `view` and by role together |
-| Team | Pages, POST 201, PATCH, DELETE, nested request body |
-| Time entry | Response by `groupBy`, the same for every role |
-| Webhook | The same fields for every role, a secret that is never sent |
-| Insights | v2 badge, POST with a question in the body |
+| Project | List, read, create, update and delete projects |
+| Task | List, count, read, create, update and delete tasks |
+| Team | List, read, create, update and delete teams |
+| Project v2, Task v2 | Update the properties, and add or remove employees without sending the full list |
 
-<Tip>Open **List the use of devices**, **List time entries** and **List tasks** to see a tab for each value of a parameter. Compare an object page with [The Employee object](/api-reference/manager/objects/employee).</Tip>
+<Note>Send your API token as `Authorization: Bearer <token>`. Every endpoint page names the roles and permissions it needs.</Note>

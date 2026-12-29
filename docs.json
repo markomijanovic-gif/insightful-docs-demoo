@@ -50,7 +50,7 @@
     "products": [
       {
         "product": "Generated API",
-        "description": "From openapi:scan on the endpoint-contract example",
+        "description": "Projects, tasks and teams, from the backend code",
         "icon": "code",
         "tabs": [
           {
@@ -67,44 +67,15 @@
                 "group": "Core resources",
                 "pages": [
                   {
-                    "group": "Catalog",
+                    "group": "Project",
                     "pages": [
-                      "api-reference/generated/objects/catalogresponse",
-                      "GET /api/v1/catalog"
-                    ]
-                  },
-                  {
-                    "group": "Device",
-                    "pages": [
-                      "api-reference/generated/objects/deviceresponse",
-                      "GET /api/v1/device",
-                      "GET /api/v1/device/{id}",
-                      "GET /api/v1/device/{id}/details"
-                    ]
-                  },
-                  {
-                    "group": "Screenshot",
-                    "pages": [
-                      "api-reference/generated/objects/screenshotresponse",
-                      "GET /api/v1/screenshot",
-                      "GET /api/v1/screenshot/{id}",
-                      "DELETE /api/v1/screenshot/{id}"
-                    ]
-                  },
-                  {
-                    "group": "Special cases",
-                    "pages": [
-                      "POST /api/v1/special-cases",
-                      "PUT /api/v1/special-cases/{id}",
-                      "DELETE /api/v1/special-cases/{id}",
-                      "POST /api/v1/special-cases/{id}/assign",
-                      "GET /api/v1/special-cases/{id}/report",
-                      "GET /api/v1/special-cases/{id}/vendor-page",
-                      "GET /api/v1/special-cases/count",
-                      "GET /api/v1/special-cases/events",
-                      "GET /api/v1/special-cases/export",
-                      "GET /api/v1/special-cases/paginate",
-                      "GET /api/v1/special-cases/usage"
+                      "api-reference/generated/objects/projectresponse",
+                      "GET /api/v1/project",
+                      "POST /api/v1/project",
+                      "GET /api/v1/project/{id}",
+                      "PUT /api/v1/project/{id}",
+                      "DELETE /api/v1/project/{id}",
+                      "GET /api/v1/project/find-paginate"
                     ]
                   },
                   {
@@ -112,8 +83,12 @@
                     "pages": [
                       "api-reference/generated/objects/taskresponse",
                       "GET /api/v1/task",
+                      "POST /api/v1/task",
                       "GET /api/v1/task/{id}",
-                      "PATCH /api/v1/task/{id}"
+                      "PUT /api/v1/task/{id}",
+                      "DELETE /api/v1/task/{id}",
+                      "GET /api/v1/task/count-by-project",
+                      "GET /api/v1/task/find-paginate"
                     ]
                   },
                   {
@@ -123,42 +98,26 @@
                       "GET /api/v1/team",
                       "POST /api/v1/team",
                       "GET /api/v1/team/{id}",
-                      "PATCH /api/v1/team/{id}",
+                      "PUT /api/v1/team/{id}",
                       "DELETE /api/v1/team/{id}"
                     ]
                   },
                   {
-                    "group": "Time entry",
-                    "pages": [
-                      "api-reference/generated/objects/timeentryresponse",
-                      "GET /api/v1/time-entry",
-                      "POST /api/v1/time-entry"
-                    ]
-                  },
-                  {
-                    "group": "Webhook",
-                    "pages": [
-                      "api-reference/generated/objects/webhookresponse",
-                      "GET /api/v1/webhook",
-                      "POST /api/v1/webhook",
-                      "DELETE /api/v1/webhook/{id}"
-                    ]
-                  },
-                  {
-                    "group": "Device v2",
+                    "group": "Project v2",
                     "tag": "v2",
                     "pages": [
-                      "api-reference/generated-v2/objects/deviceresponse",
-                      "GET /api/v2/device"
+                      "PUT /api/v2/project/{id}",
+                      "POST /api/v2/project/{id}/employees",
+                      "DELETE /api/v2/project/{id}/employees"
                     ]
                   },
                   {
-                    "group": "Insights v2",
+                    "group": "Task v2",
                     "tag": "v2",
                     "pages": [
-                      "api-reference/generated-v2/objects/insightresponse",
-                      "GET /api/v2/insights",
-                      "POST /api/v2/insights/ask"
+                      "PUT /api/v2/task/{id}",
+                      "POST /api/v2/task/{id}/employees",
+                      "DELETE /api/v2/task/{id}/employees"
                     ]
                   }
                 ]

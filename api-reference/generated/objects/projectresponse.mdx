@@ -1,0 +1,200 @@
+---
+title: "The Project object"
+sidebarTitle: "The Project object"
+description: "The project object and its endpoints."
+---
+
+{/* Generated from api-reference/generated/openapi.json by scripts/generate-api-docs.py. Edit the OpenAPI file, not this page. */}
+
+Every project endpoint in the Generated API returns or accepts this object. Click a field in the example to jump to its description.
+
+## Attributes
+
+<ResponseField name="id" type="string" required>
+  The ID of the project.
+</ResponseField>
+<ResponseField name="name" type="string" required>
+  The name of the project.
+</ResponseField>
+<ResponseField name="type" type="enum" required>
+  Where the project comes from: created in Insightful, synced from an integration, or created from ticketing data. One of `atm`, `insightful`, `integrated`.
+</ResponseField>
+<ResponseField name="description" type="string">
+  The description of the project.
+</ResponseField>
+<ResponseField name="creatorId" type="string" required>
+  The ID of the user who created the project.
+</ResponseField>
+<ResponseField name="organizationId" type="string" required>
+  The ID of the organization the project belongs to.
+</ResponseField>
+<ResponseField name="templateId" type="string">
+  The ID of the template of the project.
+</ResponseField>
+<ResponseField name="employees" type="array of strings" required>
+  The IDs of the employees assigned to the project.
+</ResponseField>
+<ResponseField name="teams" type="array of strings" required>
+  The IDs of the teams of the assigned employees.
+</ResponseField>
+<ResponseField name="ticketTypes" type="array of strings">
+  The types a ticket of the project can have, for a project of an integration.
+</ResponseField>
+<ResponseField name="statuses" type="array of strings" required>
+  The statuses a task of the project can have.
+</ResponseField>
+<ResponseField name="agentStatuses" type="array of strings">
+  The statuses whose tasks employees see in the desktop application. When the list is empty or absent, tasks are not limited by status.
+</ResponseField>
+<ResponseField name="priorities" type="array of strings" required>
+  The priorities a task of the project can have.
+</ResponseField>
+<ResponseField name="billable" type="boolean" required>
+  Whether work on the project is billable.
+</ResponseField>
+<ResponseField name="labels" type="array of strings">
+  The labels of the project.
+</ResponseField>
+<ResponseField name="deadline" type="number">
+  The deadline of the project, in milliseconds since 1970.
+</ResponseField>
+<ResponseField name="integrationId" type="string">
+  The ID of the integration the project is synced from.
+</ResponseField>
+<ResponseField name="mergeResourceId" type="string">
+  The ID of the project at the integration provider.
+</ResponseField>
+<ResponseField name="mergeRemoteId" type="string">
+  The ID of the project in the application it is synced from.
+</ResponseField>
+<ResponseField name="integrationName" type="string">
+  The name of the application the project is synced from.
+</ResponseField>
+<ResponseField name="payroll" type="object">
+  The billing rates of the project by the ID of the employee; `*` holds the rate of everyone without one of their own.
+</ResponseField>
+<ResponseField name="archived" type="boolean" required>
+  Whether the project is archived.
+</ResponseField>
+<ResponseField name="isReadonly" type="boolean">
+  Whether the project cannot be deleted.
+</ResponseField>
+<ResponseField name="atmProjectId" type="string">
+  The ID of the project in the ticketing data it was created from.
+</ResponseField>
+<ResponseField name="atmCreatedAt" type="number">
+  When the project was created in the ticketing data, in milliseconds since 1970.
+</ResponseField>
+<ResponseField name="atmSourceId" type="enum">
+  The ticketing application the project was created from. One of `salesforce`, `freshdesk`, `carehub`, `zendesk`, `default`.
+</ResponseField>
+<ResponseField name="dataPopulationMethod" type="object">
+  How the project receives its data; `atm` for a project created from ticketing data.
+</ResponseField>
+<ResponseField name="screenshotSettings" type="object" required>
+  The screenshot settings of the project.
+  <Expandable title="child attributes">
+    <ResponseField name="screenshotEnabled" type="boolean" required>
+      Whether screenshots are taken while an employee works on the project.
+    </ResponseField>
+    <ResponseField name="screenshotFrequency" type="enum">
+      The number of seconds between two screenshots. One of `0`, `30`, `36`, `40`, `60`, `120`, `150`, `300`, `600`, `1200`, `3600`.
+    </ResponseField>
+    <ResponseField name="screenshotBlurScale" type="enum">
+      How strongly screenshots are blurred, from 0 for not at all to 5. One of `0`, `1`, `2`, `3`, `4`, `5`.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+<ResponseField name="trackingSettingsId" type="string">
+  The ID of the tracking settings assigned to the project.
+</ResponseField>
+<ResponseField name="createdAt" type="number" required>
+  When the project was created, in milliseconds since 1970.
+</ResponseField>
+<ResponseField name="updatedAt" type="number">
+  When the project was last changed, in milliseconds since 1970.
+</ResponseField>
+<ResponseField name="modelName" type="string">
+  The kind of the record, always `Project`.
+</ResponseField>
+
+## Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/project` | List projects |
+| `POST` | `/api/v1/project` | Create a project |
+| `GET` | `/api/v1/project/{id}` | Get a project |
+| `PUT` | `/api/v1/project/{id}` | Update a project and its employees |
+| `DELETE` | `/api/v1/project/{id}` | Delete a project |
+| `GET` | `/api/v1/project/find-paginate` | List projects in pages |
+
+<ResponseExample>
+
+```json The Project object
+{
+  "id": "wk59h7b0cq8b1oq",
+  "name": "Website redesign",
+  "type": "atm",
+  "description": "New landing pages for the spring campaign",
+  "creatorId": "w0r8q1x5n2k7m3c",
+  "organizationId": "wbcz3n9t4e6y1ha",
+  "templateId": "string",
+  "employees": [
+    "wd4k8s2v6p0j5lu"
+  ],
+  "teams": [
+    "wq7m1f3z9r5x2gt"
+  ],
+  "ticketTypes": [
+    "string"
+  ],
+  "statuses": [
+    "To do",
+    "On hold",
+    "In progress",
+    "Done"
+  ],
+  "agentStatuses": [
+    "To do",
+    "In progress"
+  ],
+  "priorities": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "billable": true,
+  "labels": [
+    "string"
+  ],
+  "deadline": 1798675200000,
+  "integrationId": "string",
+  "mergeResourceId": "string",
+  "mergeRemoteId": "string",
+  "integrationName": "string",
+  "payroll": {
+    "*": {
+      "billRate": 25,
+      "overtimeBillRate": 40
+    }
+  },
+  "archived": false,
+  "isReadonly": true,
+  "atmProjectId": "string",
+  "atmCreatedAt": 0,
+  "atmSourceId": "salesforce",
+  "dataPopulationMethod": "string",
+  "screenshotSettings": {
+    "screenshotEnabled": true,
+    "screenshotFrequency": 0,
+    "screenshotBlurScale": 0
+  },
+  "trackingSettingsId": "string",
+  "createdAt": 1796083200000,
+  "updatedAt": 1796169600000,
+  "modelName": "Project"
+}
+```
+
+</ResponseExample>
