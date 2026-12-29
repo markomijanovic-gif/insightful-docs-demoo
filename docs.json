@@ -100,6 +100,12 @@
                     ]
                   },
                   {
+                    "group": "Api token",
+                    "pages": [
+                      "GET /api/v1/api-token/limit"
+                    ]
+                  },
+                  {
                     "group": "App category",
                     "pages": [
                       "api-reference/generated/objects/appcategoryresponse",
@@ -137,6 +143,14 @@
                     ]
                   },
                   {
+                    "group": "Employee",
+                    "pages": [
+                      "POST /api/v1/employee/bulk",
+                      "POST /api/v1/employee/mergeEmployees",
+                      "GET /api/v1/employee/online-statuses"
+                    ]
+                  },
+                  {
                     "group": "Expected time",
                     "pages": [
                       "POST /api/v1/expected-time/create-many"
@@ -151,13 +165,10 @@
                     ]
                   },
                   {
-                    "group": "Insights v2",
-                    "tag": "v2",
+                    "group": "Manager",
                     "pages": [
-                      "GET /api/v2/insights/attendance/summary/day",
-                      "GET /api/v2/insights/communication/day",
-                      "GET /api/v2/insights/communication/load",
-                      "GET /api/v2/insights/communication/summary"
+                      "POST /api/v1/manager/{id}/reinvite",
+                      "GET /api/v1/manager/count"
                     ]
                   },
                   {
@@ -175,6 +186,12 @@
                     "pages": [
                       "GET /api/v1/notification/count",
                       "PUT /api/v1/notification/mark-as-read/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Org group",
+                    "pages": [
+                      "POST /api/v1/org-group/check-name-availability"
                     ]
                   },
                   {
@@ -196,19 +213,6 @@
                     "group": "Product public",
                     "pages": [
                       "GET /api/v1/product-public"
-                    ]
-                  },
-                  {
-                    "group": "Project",
-                    "pages": [
-                      "api-reference/generated/objects/projectresponse",
-                      "PUT /api/v1/project/agent-statuses",
-                      "GET /api/v1/project",
-                      "POST /api/v1/project",
-                      "GET /api/v1/project/{id}",
-                      "PUT /api/v1/project/{id}",
-                      "DELETE /api/v1/project/{id}",
-                      "GET /api/v1/project/find-paginate"
                     ]
                   },
                   {
@@ -237,12 +241,9 @@
                     ]
                   },
                   {
-                    "group": "Project v2",
-                    "tag": "v2",
+                    "group": "Project",
                     "pages": [
-                      "POST /api/v2/project/{id}/employees",
-                      "DELETE /api/v2/project/{id}/employees",
-                      "PUT /api/v2/project/{id}"
+                      "PUT /api/v1/project/agent-statuses"
                     ]
                   },
                   {
@@ -268,19 +269,6 @@
                     ]
                   },
                   {
-                    "group": "Task",
-                    "pages": [
-                      "api-reference/generated/objects/taskresponse",
-                      "GET /api/v1/task",
-                      "POST /api/v1/task",
-                      "GET /api/v1/task/{id}",
-                      "PUT /api/v1/task/{id}",
-                      "DELETE /api/v1/task/{id}",
-                      "GET /api/v1/task/count-by-project",
-                      "GET /api/v1/task/find-paginate"
-                    ]
-                  },
-                  {
                     "group": "Task label",
                     "pages": [
                       "api-reference/generated/objects/tasklabelresponse",
@@ -289,26 +277,6 @@
                       "GET /api/v1/task-label/{id}",
                       "PUT /api/v1/task-label/{id}",
                       "DELETE /api/v1/task-label/{id}"
-                    ]
-                  },
-                  {
-                    "group": "Task v2",
-                    "tag": "v2",
-                    "pages": [
-                      "POST /api/v2/task/{id}/employees",
-                      "DELETE /api/v2/task/{id}/employees",
-                      "PUT /api/v2/task/{id}"
-                    ]
-                  },
-                  {
-                    "group": "Team",
-                    "pages": [
-                      "api-reference/generated/objects/teamresponse",
-                      "GET /api/v1/team",
-                      "POST /api/v1/team",
-                      "GET /api/v1/team/{id}",
-                      "PUT /api/v1/team/{id}",
-                      "DELETE /api/v1/team/{id}"
                     ]
                   },
                   {
@@ -329,6 +297,12 @@
                     ]
                   },
                   {
+                    "group": "Time off importer",
+                    "pages": [
+                      "POST /api/v1/time-off-importer/delete-many"
+                    ]
+                  },
+                  {
                     "group": "Time off type",
                     "pages": [
                       "api-reference/generated/objects/timeofftyperesponse",
@@ -336,6 +310,13 @@
                       "GET /api/v1/time-off-type/{id}",
                       "PUT /api/v1/time-off-type/{id}",
                       "DELETE /api/v1/time-off-type/{id}"
+                    ]
+                  },
+                  {
+                    "group": "Time off",
+                    "pages": [
+                      "DELETE /api/v1/time-off/delete-by-range",
+                      "DELETE /api/v1/time-off/delete-many"
                     ]
                   },
                   {
@@ -347,16 +328,6 @@
                     ]
                   },
                   {
-                    "group": "Work intelligence v2",
-                    "tag": "v2",
-                    "pages": [
-                      "GET /api/v2/work-intelligence/chats",
-                      "DELETE /api/v2/work-intelligence/chats/{id}",
-                      "GET /api/v2/work-intelligence/reports",
-                      "DELETE /api/v2/work-intelligence/reports/{id}"
-                    ]
-                  },
-                  {
                     "group": "Workflows",
                     "pages": [
                       "GET /api/v1/workflows/{id}/available-filters",
@@ -364,6 +335,40 @@
                       "PUT /api/v1/workflows/{id}/has-activity",
                       "GET /api/v1/workflows/{workflowId}/metadata",
                       "GET /api/v1/workflows/metrics"
+                    ]
+                  },
+                  {
+                    "group": "Insights v2",
+                    "tag": "v2",
+                    "pages": [
+                      "GET /api/v2/insights/attendance/summary/day",
+                      "GET /api/v2/insights/communication/day",
+                      "GET /api/v2/insights/communication/load",
+                      "GET /api/v2/insights/communication/summary"
+                    ]
+                  },
+                  {
+                    "group": "Project v2",
+                    "tag": "v2",
+                    "pages": [
+                      "POST /api/v2/project/{id}/employees"
+                    ]
+                  },
+                  {
+                    "group": "Task v2",
+                    "tag": "v2",
+                    "pages": [
+                      "POST /api/v2/task/{id}/employees"
+                    ]
+                  },
+                  {
+                    "group": "Work intelligence v2",
+                    "tag": "v2",
+                    "pages": [
+                      "GET /api/v2/work-intelligence/chats",
+                      "DELETE /api/v2/work-intelligence/chats/{id}",
+                      "GET /api/v2/work-intelligence/reports",
+                      "DELETE /api/v2/work-intelligence/reports/{id}"
                     ]
                   }
                 ]
