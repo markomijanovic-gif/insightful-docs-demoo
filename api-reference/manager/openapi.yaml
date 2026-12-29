@@ -90,6 +90,9 @@ paths:
         '429':
           $ref: '#/components/responses/RateLimited'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Employees
       summary: Create an employee
@@ -143,6 +146,9 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
     patch:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Employees
       summary: Update an employee
@@ -166,6 +172,9 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
     delete:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Employees
       summary: Deactivate an employee
@@ -202,6 +211,9 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Teams
       summary: Create a team
@@ -239,6 +251,9 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
     patch:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Teams
       summary: Update a team
@@ -291,6 +306,9 @@ paths:
                       items:
                         $ref: '#/components/schemas/Project'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Projects
       summary: Create a project
@@ -341,6 +359,9 @@ paths:
                       items:
                         $ref: '#/components/schemas/Task'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Projects
       summary: Create a task
@@ -397,6 +418,9 @@ paths:
         '400':
           $ref: '#/components/responses/BadRequest'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Time tracking
       summary: Create a manual time entry
@@ -539,6 +563,9 @@ paths:
                     items:
                       $ref: '#/components/schemas/Webhook'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Webhooks
       summary: Create a webhook endpoint
@@ -571,6 +598,9 @@ paths:
         type: string
         example: wh_1aB2cD
     delete:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Webhooks
       summary: Delete a webhook endpoint
@@ -584,6 +614,9 @@ paths:
     parameters:
     - $ref: '#/components/parameters/TeamId'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Teams
       summary: Add team members
@@ -636,6 +669,9 @@ paths:
     parameters:
     - $ref: '#/components/parameters/TimeEntryId'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Time tracking
       summary: Approve a time entry
@@ -660,6 +696,9 @@ paths:
     parameters:
     - $ref: '#/components/parameters/TimeEntryId'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Time tracking
       summary: Reject a time entry
@@ -718,6 +757,9 @@ paths:
     parameters:
     - $ref: '#/components/parameters/ScreenshotId'
     delete:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Screenshots
       summary: Delete a screenshot
@@ -856,6 +898,7 @@ paths:
                     - /v1/productivity/summary?teamId=team_8fK2mQ
       x-mint:
         metadata:
+          playground: simple
           tag: v2
 webhooks:
   employee.clocked_in:

@@ -11,6 +11,7 @@ on:
       - "**/openapi.json"
       - "api-docs.config.json"
       - "scripts/generate-api-docs.py"
+      - "scripts/set-write-playground.py"
       - "scripts/build-search-index.py"
       - ".github/workflows/generate-api-docs.yml"
   workflow_dispatch:
@@ -35,6 +36,9 @@ jobs:
 
       - name: Install Python dependencies
         run: pip install pyyaml
+
+      - name: Turn off Try it for endpoints that change data
+        run: python3 scripts/set-write-playground.py
 
       - name: Generate menu and object pages
         run: python3 scripts/generate-api-docs.py

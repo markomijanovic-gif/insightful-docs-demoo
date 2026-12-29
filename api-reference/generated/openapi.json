@@ -1337,6 +1337,11 @@
           "featurePermissions": [
             "ScreenshotsRemove"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       },
       "get": {
@@ -1825,6 +1830,11 @@
               "scope": "employee"
             }
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -2043,6 +2053,11 @@
             "admin",
             "api"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       },
       "put": {
@@ -2299,6 +2314,11 @@
             "admin",
             "api"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -2544,6 +2564,11 @@
             "admin",
             "api"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -4803,6 +4828,11 @@
           "organizationPermissions": [
             "team"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -5329,6 +5359,11 @@
           "organizationPermissions": [
             "team"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -5561,6 +5596,11 @@
           "organizationPermissions": [
             "team"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       },
       "get": {
@@ -6022,6 +6062,11 @@
           "organizationPermissions": [
             "team"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -6610,6 +6655,11 @@
             "manager",
             "api"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -7065,6 +7115,11 @@
           "organizationPermissions": [
             "info"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -7300,6 +7355,11 @@
           "organizationPermissions": [
             "info"
           ]
+        },
+        "x-mint": {
+          "metadata": {
+            "playground": "simple"
+          }
         }
       }
     },
@@ -8018,7 +8078,8 @@
         },
         "x-mint": {
           "metadata": {
-            "tag": "v2"
+            "tag": "v2",
+            "playground": "simple"
           }
         }
       }

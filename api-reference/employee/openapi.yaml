@@ -45,6 +45,9 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
     patch:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Profile
       summary: Update my profile
@@ -94,6 +97,9 @@ paths:
         '400':
           $ref: '#/components/responses/BadRequest'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - My time
       summary: Request manual time
@@ -134,6 +140,9 @@ paths:
                     items:
                       $ref: '#/components/schemas/TimeOffRequest'
     post:
+      x-mint:
+        metadata:
+          playground: simple
       tags:
       - Time off
       summary: Request time off

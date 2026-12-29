@@ -13,13 +13,15 @@ The API reference is built from the OpenAPI files. You change the YAML; everythi
 | Endpoint pages (parameters, body, responses, cURL, Try it) | Mintlify, straight from the OpenAPI file |
 | Sidebar menu of the API reference tab (`docs.json`) | `scripts/generate-api-docs.py`, one group per OpenAPI tag |
 | Object pages, such as "The Team object" | `scripts/generate-api-docs.py`, from the schema named by the tag's `x-object` |
+| "Try it" only on endpoints that read data | `scripts/set-write-playground.py`, for every POST, PUT, PATCH and DELETE |
 | Search index (`search-index.js`) | `scripts/build-search-index.py` |
 
-On every push that changes an OpenAPI file, `.github/workflows/generate-api-docs.yml` runs both
+On every push that changes an OpenAPI file, `.github/workflows/generate-api-docs.yml` runs these
 scripts, checks the site with `mint validate` and commits the result. To run it yourself:
 
 ```bash
 pip install pyyaml
+python3 scripts/set-write-playground.py   # no Try it for writes
 python3 scripts/generate-api-docs.py      # menu + object pages (--check only reports)
 python3 scripts/build-search-index.py     # search index
 npx mint@latest validate
