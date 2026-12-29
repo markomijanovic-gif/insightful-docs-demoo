@@ -374,6 +374,12 @@
                 ]
               }
             ]
+          },
+          {
+            "tab": "Changelog",
+            "pages": [
+              "changelog"
+            ]
           }
         ]
       },
